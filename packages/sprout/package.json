@@ -526,7 +526,7 @@
     "thinking-orbs": "0.3.2"
   },
   "devDependencies": {
-    "@types/react": "19.3.0",
+    "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "nuqs": "2.10.3",
     "react": "19.3.1",
