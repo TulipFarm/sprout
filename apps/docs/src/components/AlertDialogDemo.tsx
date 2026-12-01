@@ -281,7 +281,6 @@ const destinations = [
 ] as const;
 type Destination = (typeof destinations)[number]['value'];
 
-/** A pending choice opens the dialog; Cancel clears it in `onClick`. */
 function PermissionDestination({ onDone }: { onDone: (text: string) => void }) {
   const [team, setTeam] = useState<Destination>('field');
   const [nextTeam, setNextTeam] = useState<Destination | null>(null);
@@ -439,7 +438,6 @@ function CancelEvents({ fail, onDone }: { fail: boolean; onDone: (text: string) 
 type RowOutcome = 'accepted' | 'rejected' | 'uncertain';
 type RowWrite = 'idle' | 'sending' | 'rejected' | 'uncertain';
 
-/** Mounted only while open, like Cloud's row delete. */
 function RowDelete({
   outcome,
   close,

@@ -17,9 +17,6 @@ function packageCopy(fromDir, name) {
   }
 }
 
-// Docs loads Sprout's dist through /@fs, so its bare imports such as `three` resolve as
-// plain ids and Vite never matches a nested `@tulipfarm/sprout > three` entry. A late
-// discovery re-optimizes and serves two React copies, so docs must share every package.
 function sproutSpecifier(specifier) {
   const name = rootName(specifier);
   const shared = packageCopy(docsDir, name);
@@ -47,8 +44,6 @@ function bareImports(packageDir, toId) {
   return found;
 }
 
-// Component work keeps importing new Base UI parts. Pre-bundling its whole
-// export map keeps the list stable, so an edit never forces a mid-session re-optimize.
 const wholeSurface = ['@base-ui/react'];
 
 function exportedEntries(name) {
@@ -58,8 +53,6 @@ function exportedEntries(name) {
     .map(key => (key === '.' ? name : `${name}/${key.slice(2)}`));
 }
 
-// Vite otherwise discovers these lazily, re-optimizes, and answers islands already
-// loading with 504 Outdated Optimize Dep, leaving stale transforms until restart.
 export function docsOptimizedDeps() {
   const scanned = [...bareImports(sproutDir, sproutSpecifier), ...bareImports(docsDir, specifier => specifier)].filter(
     specifier => !wholeSurface.includes(rootName(specifier)),

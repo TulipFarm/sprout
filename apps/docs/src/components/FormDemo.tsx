@@ -27,10 +27,6 @@ import { StatePanel } from '@tulipfarm/sprout/state-panel';
 import DocsSelect from './DocsSelect';
 import '../styles/form-demo.css';
 
-/* Sample adapters. Saving, routing, and data are docs-only stand-ins for the
-   Cloud write hooks and router links. Sprout has no Textarea yet, so a
-   docs-only textarea reads the Field through useFieldControl. */
-
 function SampleTextarea(props: ComponentProps<'textarea'>) {
   const field = useFieldControl(props);
   return <textarea rows={3} {...field} className="form-demo-textarea" />;
@@ -125,8 +121,6 @@ function TeamSelect({
     </Select>
   );
 }
-
-/* Playground */
 
 type PlaygroundState = 'ready' | 'busy' | 'blocked' | 'jump' | 'action' | 'link';
 type PlaygroundCancel = 'none' | 'reset' | 'leave';
@@ -393,8 +387,6 @@ export function FormPlayground() {
   );
 }
 
-/* Validation and recovery (compaction policy) */
-
 export function FormValidation() {
   const saved = { threshold: '80', keep: '12' };
   const [draft, setDraft] = useState(saved);
@@ -497,8 +489,6 @@ export function FormValidation() {
     </Frame>
   );
 }
-
-/* Footer layouts */
 
 function IntervalForm() {
   const [saved, setSaved] = useState('60');
@@ -701,8 +691,6 @@ export function FormLayouts() {
     </div>
   );
 }
-
-/* Submit states */
 
 function DestinationForm() {
   const [team, setTeam] = useState('');
@@ -909,8 +897,6 @@ export function FormSubmitStates() {
   );
 }
 
-/* Sections */
-
 const tools = [
   {
     id: 'read',
@@ -985,8 +971,6 @@ export function FormSections() {
     </div>
   );
 }
-
-/* Compositions */
 
 const steps = ['Basics', 'Access', 'Triggers', 'Schedules', 'Review'] as const;
 

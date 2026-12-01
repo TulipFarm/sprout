@@ -348,7 +348,6 @@ export function RecordListPlayground() {
     setTickets(remaining);
     setPage(current => Math.min(current, Math.max(1, Math.ceil(remaining.length / PAGE_SIZE))));
     setLog(`Deleted ${ticket.key}.`);
-    // The row and its menu button are gone, so keep focus in the list.
     requestAnimationFrame(() => list.current?.focusFirst());
   };
   const status = shown === 'error' ? 'error' : shown === 'loading' || paging ? 'loading' : 'ready';

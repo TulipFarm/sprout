@@ -77,7 +77,6 @@ const item = (name: string | RegExp) => page.getByRole('menuitem', { name });
 const content = () => document.querySelector('[data-slot="context-menu-content"]')!;
 const subContent = () => document.querySelector('[data-slot="context-menu-sub-content"]')!;
 
-/** The menu stays in the viewport, and nothing inside it spills sideways. */
 function contained(menu: Element) {
   const box = menu.getBoundingClientRect();
   return {
@@ -91,7 +90,6 @@ function contained(menu: Element) {
 }
 const fits = { inViewport: true, inside: true, noScroll: true };
 
-/** Right-clicks the trigger at an offset and returns the page point. */
 async function rightClick(x = 40, y = 40) {
   const box = trigger().element().getBoundingClientRect();
   await trigger().click({ button: 'right', position: { x, y } });

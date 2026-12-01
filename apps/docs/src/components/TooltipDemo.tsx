@@ -42,10 +42,6 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@tulip
 import { Example } from './dialog-demo-parts';
 import '../styles/tooltip-demo.css';
 
-/* ------------------------------------------------------------------ */
-/* Placement                                                           */
-/* ------------------------------------------------------------------ */
-
 const sides = ['top', 'right', 'bottom', 'left'] as const;
 const aligns = ['start', 'center', 'end'] as const;
 
@@ -84,10 +80,6 @@ export function TooltipPlayground() {
     </section>
   );
 }
-
-/* ------------------------------------------------------------------ */
-/* Composer toolbar                                                    */
-/* ------------------------------------------------------------------ */
 
 const modes = [
   { value: 'normal', label: 'Normal' },
@@ -285,7 +277,6 @@ export function TooltipComposer() {
             <ModeSelect value={mode} disabled={sending} onChange={setMode} />
             <div className="tooltip-demo-composer-end">
               <ModelPicker disabled={sending} />
-              {/* Keyed so React swaps the node instead of turning Stop into a submit mid-click. */}
               {sending ? (
                 <Tooltip key="stop">
                   <TooltipTrigger
@@ -337,10 +328,6 @@ export function TooltipComposer() {
     </Example>
   );
 }
-
-/* ------------------------------------------------------------------ */
-/* Column hints                                                        */
-/* ------------------------------------------------------------------ */
 
 const headings: (string | { label: string; hint: string })[] = [
   'Model',
@@ -439,10 +426,6 @@ export function TooltipColumnHints() {
   );
 }
 
-/* ------------------------------------------------------------------ */
-/* Brand stacks                                                        */
-/* ------------------------------------------------------------------ */
-
 const prompts: { title: string; brands: { brand: Brand; name: string }[] }[] = [
   {
     title: "Summarize this week's launches",
@@ -487,10 +470,6 @@ export function TooltipBrands() {
     </Example>
   );
 }
-
-/* ------------------------------------------------------------------ */
-/* Collapsed sidebar                                                   */
-/* ------------------------------------------------------------------ */
 
 const pages = [
   { label: 'Home', icon: <HomeIcon size="md" aria-hidden="true" /> },

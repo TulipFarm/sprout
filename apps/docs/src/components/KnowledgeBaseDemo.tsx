@@ -130,7 +130,6 @@ const scenarioLabels: Record<Scenario, string> = {
 
 const integrationHash = (id: string) => `#integrations/${id}`;
 
-/** A knowledge base with live sources, an integrations page behind Connect, and settings. */
 export function KnowledgeBasePlayground() {
   const [scenario, setScenario] = useState<Scenario>('indexing');
   const [sources, setSources] = useState<KnowledgeBaseSource[]>(scenarios.indexing);
@@ -147,7 +146,6 @@ export function KnowledgeBasePlayground() {
       const match = /^#integrations\/(.+)$/.exec(window.location.hash);
       setRoute(match && integrations[match[1]!] ? match[1]! : null);
     };
-    // Astro's router moves to same-page hashes with pushState, which fires no hashchange.
     const afterClick = () => window.setTimeout(read);
     read();
     window.addEventListener('hashchange', read);
@@ -164,7 +162,6 @@ export function KnowledgeBasePlayground() {
     if (route) panel.current?.scrollIntoView({ block: 'nearest' });
   }, [route]);
 
-  // Syncs advance; connected sources keep receiving a trickle of new chunks.
   useEffect(() => {
     let beat = 0;
     const timer = window.setInterval(() => {

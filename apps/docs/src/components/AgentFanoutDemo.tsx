@@ -53,7 +53,6 @@ const retry = (id: string) => (runs: Runs, now: number) => {
   return [...finish(id, 'stopped')(runs, now), next];
 };
 
-/** The run in the reference video, in ms from the start. */
 const script: [number, (runs: Runs, now: number) => Runs][] = [
   [
     0,

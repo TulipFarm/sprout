@@ -24,7 +24,6 @@ function Example({ title, description, children }: { title: string; description:
   );
 }
 
-// Sample adapter: first, last, and the pages around the current one.
 function pageWindow(page: number, total: number): (number | 'gap')[] {
   const keep = [1, total, page - 1, page, page + 1]
     .filter(n => n >= 1 && n <= total)

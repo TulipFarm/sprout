@@ -6,12 +6,7 @@ import { stateClassName } from '../internal/classes.js';
 export type SliderValue = number | readonly number[];
 
 export interface SliderProps<Value extends SliderValue = SliderValue> extends BaseSlider.Root.Props<Value> {
-  /**
-   * Names each thumb. Defaults to the root `aria-label`, with "minimum" and
-   * "maximum" added to the two thumbs of a range.
-   */
   getAriaLabel?: ((index: number) => string) | undefined;
-  /** Text a screen reader reads for each thumb's value. */
   getAriaValueText?: ((formattedValue: string, value: number, index: number) => string) | undefined;
 }
 
@@ -22,11 +17,6 @@ function thumbLabel(label: string | undefined, count: number) {
   return (index: number) => `${label} ${index + 1}`;
 }
 
-/**
- * A track with one thumb for a number, or one thumb per entry for a range.
- * Pass a number or an array to `value` or `defaultValue`. Name it with
- * `aria-label`, `aria-labelledby`, or `getAriaLabel`.
- */
 export function Slider<Value extends SliderValue = SliderValue>({
   className,
   defaultValue,

@@ -34,25 +34,16 @@ export interface ToolActivityItem {
   id: string;
   label: string;
   status: ToolActivityStatus;
-  /** A 14px icon or `BrandIcon size="inline"` for the tool or app. */
   visual: ReactNode;
-  /** One line under the label. Red when the item is `failed` or `blocked`. */
   detail?: string | undefined;
-  /** Extra content under the row, lined up with the label, such as a details toggle. */
   details?: ReactNode;
-  /** A compact control on the label line, such as an icon button with an `aria-label` and tooltip. */
   action?: ReactNode;
-  /** Web pages the tool read. Shown as source chips. */
   urls?: readonly string[] | undefined;
-  /** Pages that could not be read. Their chips show a warning. */
   failedUrls?: readonly string[] | undefined;
-  /** The search text a web search used. */
   query?: string | undefined;
-  /** Titles for `urls`. Chips without a title show the address. */
   sources?: readonly ToolActivitySource[] | undefined;
 }
 
-/** Returns an image address for a page's icon, or nothing to show the site's first letter. */
 export type ToolActivitySourceIcon = WebSourceIcon;
 
 const statusText: Record<ToolActivityStatus, string> = {
@@ -69,22 +60,14 @@ const statusText: Record<ToolActivityStatus, string> = {
 const visibleSourceCount = 4;
 
 export interface ActivityPanelProps {
-  /** Shows a spinner and “Working…”. Otherwise the trigger reads “Worked”. */
   working: boolean;
-  /** What is happening now, shown beside “Working…”. */
   activityLabel?: string | null | undefined;
-  /** Draws a line under the panel when a result follows it. */
   hasResult?: boolean | undefined;
-  /** Closes the panel once work stops, and reopens it when work restarts. */
   collapseWhenDone?: boolean | undefined;
   className?: string | undefined;
   children: ReactNode;
 }
 
-/**
- * A collapsible frame for live agent work. It holds a scrolling timeline,
- * usually a stepper `ToolActivity`, and is at most 40% of its parent's height.
- */
 export function ActivityPanel({
   working,
   activityLabel,
@@ -124,7 +107,6 @@ export function ActivityPanel({
         {working && activityLabel && <span className="sprout-activity-panel-label">{activityLabel}</span>}
         <ChevronDownIcon size="sm" aria-hidden="true" data-slot="collapsible-indicator" />
       </CollapsibleTrigger>
-      {/* Button children are presentational, so the live region sits beside the trigger. */}
       <span role="status" className="sprout-tool-activity-sr-only">
         {working ? 'Working…' : 'Worked'}
       </span>
@@ -195,36 +177,20 @@ const statusStates = {
 
 export interface ToolActivityProps {
   items: ToolActivityItem[];
-  /** The reply is still working, even if no item is running. */
   active?: boolean | undefined;
-  /** The accessible name of the list. */
   label?: string | undefined;
-  /** What is happening now. `transcript` shows it after “Working…”. */
   activityLabel?: string | null | undefined;
-  /** Called when someone opens or closes the list. */
   onToggle?: (() => void) | undefined;
-  /**
-   * `collapsible` opens while work is pending and closes when it settles.
-   * `stepper` is always open, oldest first, and follows the newest row in an
-   * `ActivityPanel`. `transcript` starts closed under a chat reply.
-   */
   variant?: ToolActivityVariant | undefined;
-  /** Stepper only: loads older rows when the top of the panel scrolls in. */
   onLoadOlder?: (() => void) | undefined;
-  /** Stepper only: retries a failed older load. */
   onRetryOlder?: (() => void) | undefined;
   hasOlder?: boolean | undefined;
   loadingOlder?: boolean | undefined;
   olderError?: boolean | undefined;
-  /** Resolves an icon image for a source chip. Defaults to `webSourceIcon`. */
   sourceIcon?: ToolActivitySourceIcon | undefined;
   className?: string | undefined;
 }
 
-/**
- * A timeline of the tools an agent used, with a status mark per row,
- * web sources, and a summary trigger that counts problems.
- */
 export function ToolActivity({
   items,
   active = false,

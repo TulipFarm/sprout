@@ -100,7 +100,6 @@ const cards = () => document.querySelectorAll('[data-slot="sql-table"]');
 const node = (id: string) => document.querySelector<HTMLElement>(`.react-flow__node[data-id="${id}"]`)!;
 const joinBar = () => document.querySelector<HTMLElement>('[data-slot="sql-viewer-joins"]');
 
-/** Waits for xyflow to measure the cards, draw the joins, and run its first fit. */
 async function ready(count: number) {
   await expect.poll(() => cards().length).toBe(count);
   await expect

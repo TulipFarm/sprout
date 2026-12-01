@@ -28,44 +28,28 @@ import { Status, type StatusState } from './status.js';
 export interface TaskTreeTask {
   id: string;
   title: ReactNode;
-  /**
-   * What the task is doing. Defaults to `"pending"`. Leave it out on a task
-   * with children and its mark follows them.
-   */
   state?: StatusState | undefined;
-  /** How much of a `"running"` task is done, from 0 to 100. */
   value?: number | null | undefined;
-  /** Short muted text at the end of the row, such as “12s” or “3 files”. */
   detail?: ReactNode;
-  /**
-   * The task's parts. One part continues in the same column with a straight
-   * line; two or more branch into the next column.
-   */
   children?: readonly TaskTreeTask[] | undefined;
 }
 
 export interface TaskTreeProps extends Omit<ComponentProps<'section'>, 'title' | 'children'> {
-  /** Tasks in order. Each top-level task starts its own tree. The count covers tasks without parts. */
   tasks: readonly TaskTreeTask[];
-  /** The heading. Defaults to “Tasks”. */
   title?: ReactNode;
-  /** Replaces the “3 of 8 done” count. Pass `null` to hide it. */
   summary?: ReactNode;
-  /** Shown when there are no tasks. Defaults to “No tasks yet.” */
   empty?: ReactNode;
 }
 
 interface Mark {
   state: StatusState;
   value: number | null | undefined;
-  /** Finished leaves under this task, or the task itself when it has none. */
   done: number;
   leaves: number;
 }
 
 const finished = new Set<StatusState>(['success', 'warning', 'skipped']);
 
-// A group without its own state follows its parts: failed beats running, running beats paused, and so on.
 function rollUp(parts: Mark[]): StatusState {
   const has = (state: StatusState) => parts.some(part => part.state === state);
   if (has('error')) return 'error';
@@ -99,7 +83,6 @@ function measure(tasks: readonly TaskTreeTask[], marks = new Map<string, Mark>()
 
 const rowHeight = 32;
 const indent = 24;
-// The 16px mark sits 8px from the row's top and left, so its centre is 8px in and 16px down.
 const markCenter = 8;
 const markTop = 8;
 const markBottom = 24;
@@ -110,9 +93,7 @@ type TaskNodeData = {
   task: TaskTreeTask;
   mark: Mark;
   width: number;
-  /** Added after the tree first appeared, so the row fades in. */
   entering: boolean;
-  /** Lines a change travels before it reaches this mark: 0 for a task with its own state, one more than its slowest part otherwise. */
   hops: number;
 };
 type TaskNode = Node<TaskNodeData, 'task'>;
@@ -129,7 +110,6 @@ function branchPath(from: TaskNode, to: TaskNode) {
   return `M ${x} ${from.position.y + markBottom + gap} V ${y - radius} Q ${x} ${y} ${x + radius} ${y} H ${to.position.x - gap - 1}`;
 }
 
-// How long a part's green line takes to reach its parent.
 const lineTravel = 280;
 const rowEnter = 220;
 
@@ -140,13 +120,11 @@ function hopsOf(task: TaskTreeTask): number {
 }
 
 interface History {
-  /** False until the tree has first appeared; what is there already shows without motion. */
   primed: boolean;
   doneAt: Map<string, number>;
   addedAt: Map<string, number>;
 }
 
-// Places each task on its own row. One part stays in its parent's column; several move one column in.
 function place(tasks: readonly TaskTreeTask[], marks: Map<string, Mark>, width: number, history: History) {
   const { primed, doneAt, addedAt } = history;
   const now = typeof performance === 'undefined' ? 0 : performance.now();
@@ -196,7 +174,6 @@ function place(tasks: readonly TaskTreeTask[], marks: Map<string, Mark>, width: 
   return { nodes, edges };
 }
 
-// A task that follows its parts waits for the green line from a newly finished part to reach it. Other changes show at once.
 function useArrival(mark: Mark, hops: number) {
   const [shown, setShown] = useState(mark);
   const timers = useRef(new Set<ReturnType<typeof setTimeout>>());
@@ -212,7 +189,6 @@ function useArrival(mark: Mark, hops: number) {
       setShown(mark);
       return;
     }
-    // Each arrival keeps its own timer, so quick successes land in order instead of resetting each other.
     const timer = setTimeout(() => {
       timers.current.delete(timer);
       setShown(mark);
@@ -254,12 +230,9 @@ function TaskRow({ data }: NodeProps<TaskNode>) {
   );
 }
 
-// The muted line is always drawn; a green copy grows over it from the child up to the parent once the child succeeds,
-// after any lines below the child have arrived.
 function TaskLink({ data }: EdgeProps<TaskEdge>) {
   const { path, hops, doneAt } = data!;
   const done = useRef<SVGPathElement>(null);
-  // Timed from when the task finished, so a remount after a resize picks up where it was instead of replaying.
   useLayoutEffect(() => {
     const element = done.current;
     if (!element || doneAt === null || typeof element.animate !== 'function') return;
@@ -282,7 +255,6 @@ function TaskLink({ data }: EdgeProps<TaskEdge>) {
   );
 }
 
-// The same drawing without React Flow: what the server sends and what shows until the flow has measured itself.
 function Sketch({ nodes, edges }: { nodes: TaskNode[]; edges: TaskEdge[] }) {
   return (
     <div className="sprout-task-tree-sketch">
@@ -308,7 +280,6 @@ function Sketch({ nodes, edges }: { nodes: TaskNode[]; edges: TaskEdge[] }) {
   );
 }
 
-// Reports once every row is measured and every line is in the page, a frame later so both have painted.
 function OnDrawn({
   root,
   lines,
@@ -318,7 +289,6 @@ function OnDrawn({
   lines: number;
   onDrawn: () => void;
 }) {
-  // The live store flag skips measurement, so check every node's handles instead.
   const initialized = useNodesInitialized({ includeHiddenNodes: true });
   useEffect(() => {
     if (!initialized) return;
@@ -357,12 +327,6 @@ function Outline({ tasks, marks }: { tasks: readonly TaskTreeTask[]; marks: Map<
   );
 }
 
-/**
- * A live list of tasks drawn as a tree. Each row has a Status mark and a
- * title. A task with one part continues straight down; a task with several
- * branches them out. A task with parts and no `state` of its own follows
- * them. When a task succeeds, a green line grows from it up to its parent.
- */
 export function TaskTree({ tasks, title = 'Tasks', summary, empty, className, ...rest }: TaskTreeProps) {
   const headingId = useId();
   const history = useRef<History>({ primed: false, doneAt: new Map(), addedAt: new Map() });
@@ -389,7 +353,6 @@ export function TaskTree({ tasks, title = 'Tasks', summary, empty, className, ..
     return () => observer.disconnect();
   }, []);
 
-  // The marks already played their entrance in the sketch, so the swap to the flow finishes them instead of replaying.
   const showFlow = useCallback(() => {
     for (const animation of flow.current?.getAnimations({ subtree: true }) ?? [])
       if (animation.effect?.getTiming().iterations !== Infinity) animation.finish();

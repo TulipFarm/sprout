@@ -1,14 +1,9 @@
 import { z } from 'zod';
 
-/** The A2UI protocol version this module reads and writes. */
 export const a2uiVersion = '1.0' as const;
 export type A2uiVersion = typeof a2uiVersion;
-/** The protocol tag to store next to a layout. */
 export const a2uiProtocol = 'a2ui/1.0' as const;
 
-// --- Identifiers and reserved keys -----------------------------------------
-
-/** UAX #31 identifiers: names of components, functions and props, and component IDs. */
 export const identifierPattern = /^[\p{XID_Start}_][\p{XID_Continue}]*$/u;
 export const isIdentifier = (value: unknown): value is string =>
   typeof value === 'string' && value.length <= 128 && identifierPattern.test(value);
@@ -16,7 +11,6 @@ export const isIdentifier = (value: unknown): value is string =>
 const identifierMessage = 'Use letters, digits and _ only, not starting with a digit (no hyphens).';
 export const identifierSchema = z.string().max(128).regex(identifierPattern, identifierMessage);
 
-/** Keys that start with one `@` are protocol directives. A literal `@` key is escaped as `@@`. */
 const reservedKey = /^@([^@]|$)/;
 export const isReservedKey = (key: string) => reservedKey.test(key);
 
@@ -34,14 +28,12 @@ export const isFunctionCall = (value: unknown): value is FunctionCall => isObjec
 
 export const dataBindingSchema = z.strictObject({ '@path': z.string().max(512) });
 
-/** A function call. Its arguments are checked against the function's catalog separately. */
 export const functionCallSchema = z.strictObject({
   '@call': z.string().min(1).max(128),
   args: z.record(z.string().max(128), z.unknown()).optional(),
   catalogId: z.string().min(1).max(512).optional(),
 });
 
-/** A literal, a `{ "@path" }` binding to the data model, or a `{ "@call" }` function call. */
 export const dynamic = <T extends z.ZodType>(literal: T) => z.union([literal, dataBindingSchema, functionCallSchema]);
 
 const literalValue = z
@@ -50,17 +42,14 @@ const literalValue = z
     value => !isObject(value) || (!own(value, '@path') && !own(value, '@call')),
     'A binding is exactly {"@path"}; a function call has only "@call", "args" and "catalogId".',
   );
-/** Any value: a literal, a binding or a function call. */
 export const dynamicValueSchema = z.union([dataBindingSchema, functionCallSchema, literalValue]);
 export const dynamicStringSchema = dynamic(z.string().max(20_000));
 export const dynamicNumberSchema = dynamic(z.number());
 export const dynamicBooleanSchema = dynamic(z.boolean());
 export const dynamicStringListSchema = dynamic(z.array(z.string().max(2000)).max(1000));
 
-/** The ID of a component in the same surface. */
 export const componentIdSchema = identifierSchema.min(1);
 
-/** A list of child IDs, or a template repeated once per item of a data list. */
 export const childListSchema = z.union([
   z.array(componentIdSchema).max(500),
   z.strictObject({ componentId: componentIdSchema, path: z.string().min(1).max(512) }),
@@ -68,10 +57,8 @@ export const childListSchema = z.union([
 export type ChildList = string[] | { componentId: string; path: string };
 
 const extensionsSchema = z.record(identifierSchema, z.unknown());
-/** `{ extensions }`, with UAX #31 extension names. */
 export const metadataSchema = z.strictObject({ extensions: extensionsSchema.optional() });
 
-/** Screen-reader attributes any component can carry under `@accessibility`. */
 export const accessibilitySchema = z.strictObject({
   label: dynamic(z.string().max(300)).optional(),
   description: dynamic(z.string().max(1000)).optional(),
@@ -80,14 +67,12 @@ export const accessibilitySchema = z.strictObject({
 });
 export type Accessibility = z.infer<typeof accessibilitySchema>;
 
-/** One `@checks` rule: a condition and the message shown when it fails. */
 export const checkRuleSchema = z.strictObject({
   condition: z.union([dataBindingSchema, functionCallSchema]),
   message: z.string().max(500).optional(),
 });
 export type CheckRule = z.infer<typeof checkRuleSchema>;
 
-/** What a button does: send an event to the agent, or call a function. */
 export const actionSchema = z.union([
   z.strictObject({
     event: z.strictObject({
@@ -100,15 +85,10 @@ export const actionSchema = z.union([
 ]);
 export type A2uiActionDefinition = z.infer<typeof actionSchema>;
 
-// --- Catalogs --------------------------------------------------------------
-
-/** A link from a component to its children, used to walk and check the tree. */
 export type ChildRef = { prop: string; ids: ChildList };
 
 export interface TextContext {
-  /** Resolves a literal, binding or function call in the component's scope. */
   resolve<T>(value: DynamicValue<T> | undefined): T | undefined;
-  /** The plain text of each child, in order. */
   children(ids: ChildList | string | undefined): string[];
 }
 
@@ -116,28 +96,18 @@ export interface CheckContext {
   resolve<T>(value: DynamicValue<T> | undefined): T | undefined;
   limits: SurfaceLimits;
   allowUrl: (url: string, kind: UrlKind) => boolean;
-  /** Reports a problem with one prop of this component. */
   report(prop: string, message: string): void;
-  /** Adds to the surface's text length. */
   countText(length: number): void;
 }
 
 export interface CatalogComponent<Props = any> {
-  /** One line for agents: what the component is for. */
   description: string;
-  /** The component's own props as sent, without the envelope keys. */
   props: z.ZodType<Props>;
-  /** Parent component names this component may appear in. `Surface` means the root. */
   allowedParents?: readonly string[];
-  /** Component names allowed as children. */
   allowedChildren?: readonly string[];
-  /** Whether the component accepts `@checks`. */
   checkable?: boolean;
-  /** Every prop that points at other components. */
   children?: (props: Props) => ChildRef[];
-  /** The component as plain text, for copy, search and model history. */
   text?: (props: Props, context: TextContext) => string;
-  /** Checks that need the data model or options, such as row limits. */
   check?: (props: Props, context: CheckContext) => void;
 }
 
@@ -153,33 +123,23 @@ export type FunctionReturnType =
 export type AllowedCallers = 'rendererOnly' | 'agentOnly' | 'rendererOrAgent';
 
 export interface FunctionContext {
-  /** The catalog the call resolved to. */
   catalogId: string;
   data: unknown;
   scope: string;
-  /** The innermost template index, if any. */
   index: number | undefined;
-  /** True when a click or key press started the call. */
   userActivated: boolean;
-  /** Evaluates a literal, binding or call in the caller's scope and catalog. */
   evaluate(value: unknown): unknown;
 }
 
-/** A renderer-side function implementation. It receives resolved arguments. */
 export type RendererFunction = (args: Record<string, any>, context: FunctionContext) => unknown;
-/** Implementations by catalog ID, then function name. */
 export type RendererFunctions = Readonly<Record<string, Readonly<Record<string, RendererFunction>>>>;
 
 export interface CatalogFunction<Args = any> {
   description: string;
-  /** The arguments as sent, where each may be a binding or call. Defaults to no arguments. */
   args?: z.ZodType<Args>;
   returnType: FunctionReturnType;
-  /** Who may call it. Defaults to `rendererOnly`. */
   allowedCallers?: AllowedCallers;
-  /** Runs only from a click or key press. Such functions are always `rendererOnly`. */
   requiresUserActivation?: boolean;
-  /** The renderer implementation. Without one, renderer calls go to the agent. */
   run?: RendererFunction;
 }
 
@@ -188,26 +148,17 @@ export interface Catalog {
   protocolVersion: A2uiVersion;
   title?: string;
   description?: string;
-  /** Usage rules for agents, in Markdown. */
   instructions?: string;
   components: Readonly<Record<string, CatalogComponent>>;
   functions: Readonly<Record<string, CatalogFunction>>;
 }
 
-/** Typed helper for one catalog component. */
 export const defineComponent = <Props>(component: CatalogComponent<Props>): CatalogComponent<Props> => component;
-/** Typed helper for one catalog function. */
 export const defineFunction = <Args>(definition: CatalogFunction<Args>): CatalogFunction<Args> => definition;
 
 const objectKeys = (schema: z.ZodType | undefined): string[] =>
   schema instanceof z.ZodObject ? Object.keys(schema.shape) : [];
 
-/**
- * Builds a catalog. Names of components, functions, props and arguments must
- * be UAX #31 identifiers. To use several catalogs on one surface, pass them
- * all to `checkSurface` and `A2uiSurface`; components from a catalog other
- * than the surface's name it with `@catalogId`.
- */
 export function defineCatalog({
   id,
   title,
@@ -251,17 +202,13 @@ export function defineCatalog({
 const findCatalog = (catalogs: readonly Catalog[], id: string | undefined) =>
   id === undefined ? undefined : catalogs.find(catalog => catalog.id === id);
 
-// --- Limits and URLs -------------------------------------------------------
-
 export type UrlKind = 'link' | 'image';
 
 export interface SurfaceLimits {
   components: number;
-  /** Size of the messages as JSON, in bytes. */
   bytes: number;
   tableRows: number;
   chartPoints: number;
-  /** Characters of text across the surface. */
   textLength: number;
   depth: number;
 }
@@ -275,13 +222,10 @@ export const defaultSurfaceLimits: SurfaceLimits = {
   depth: 24,
 };
 
-/** Links may use HTTP, HTTPS and mailto. Images are refused unless the app allows them. */
 export function defaultAllowUrl(url: string, kind: UrlKind): boolean {
   if (kind === 'image') return false;
   return /^(https?:\/\/|mailto:)/i.test(url.trim());
 }
-
-// --- Messages --------------------------------------------------------------
 
 const version = z.literal(a2uiVersion);
 const surfaceIdSchema = z.string().min(1).max(128);
@@ -289,7 +233,6 @@ const callIdSchema = z.string().min(1).max(256);
 
 const envelopeKeys = new Set(['id', 'component', '@catalogId', '@accessibility', '@checks', '@metadata']);
 
-/** One component as sent: the envelope keys and its own props, flat. */
 export const componentSchema = z.looseObject({
   id: componentIdSchema,
   component: identifierSchema.refine(name => name !== 'Surface', '"Surface" is reserved for the root of a surface.'),
@@ -300,7 +243,6 @@ export const componentSchema = z.looseObject({
 });
 export type A2uiComponent = z.infer<typeof componentSchema>;
 
-/** A function result: exactly one of `value` and `error`. */
 export const functionResponseSchema = z
   .strictObject({
     functionCallId: callIdSchema,
@@ -341,7 +283,6 @@ export const surfaceMessageSchema = z.union([
     updateDataModel: z.strictObject({
       surfaceId: surfaceIdSchema,
       path: z.string().max(512).optional(),
-      // `null` deletes the value at the path.
       value: z.unknown().refine(value => value !== undefined, 'value is required; send null to delete.'),
     }),
   }),
@@ -351,12 +292,10 @@ export const surfaceMessageSchema = z.union([
 ]);
 export type SurfaceMessage = z.infer<typeof surfaceMessageSchema>;
 
-/** The A2UI messages for one surface, in order. */
 export const surfaceSchema = z.array(surfaceMessageSchema).max(1000);
 
 const validationErrorCodes = ['VALIDATION_FAILED', 'UNALLOWED_PARENT', 'UNALLOWED_CHILD'] as const;
 
-/** Messages a renderer sends to the agent. */
 export const rendererMessageSchema = z.union([
   z.strictObject({
     version,
@@ -407,28 +346,21 @@ export const rendererMessageSchema = z.union([
 ]);
 export type RendererMessage = z.infer<typeof rendererMessageSchema>;
 
-// --- The surface model -----------------------------------------------------
-
-/** A surface after its messages are applied. */
 export interface Surface {
   surfaceId: string;
-  /** The default catalog for components without `@catalogId`. */
   catalogId: string | undefined;
   components: ReadonlyMap<string, A2uiComponent>;
   data: unknown;
   deleted: boolean;
   sendDataModel: boolean;
   metadata: z.infer<typeof metadataSchema> | undefined;
-  /** Function calls from the agent, in order. */
   rendererCalls: readonly CallRendererFunction[];
-  /** Results of calls the renderer sent to the agent, by call ID. */
   functionResponses: ReadonlyMap<string, FunctionResponse>;
 }
 
 const unescapeSegment = (segment: string) => segment.replace(/~1/g, '/').replace(/~0/g, '~');
 const escapeSegment = (segment: string) => segment.replace(/~/g, '~0').replace(/\//g, '~1');
 
-/** Splits a JSON Pointer. A pointer without a leading slash is relative to `scope`. */
 export function pointer(path: string, scope = ''): string[] {
   const absolute = path.startsWith('/') ? path : `${scope}/${path}`;
   return absolute
@@ -438,7 +370,6 @@ export function pointer(path: string, scope = ''): string[] {
     .map(unescapeSegment);
 }
 
-/** Reads the value at a JSON Pointer, or `undefined`. */
 export function readPath(data: unknown, path: string, scope = ''): unknown {
   let value = data;
   for (const segment of pointer(path, scope)) {
@@ -450,7 +381,6 @@ export function readPath(data: unknown, path: string, scope = ''): unknown {
 
 const unsafeKeys = new Set(['__proto__', 'prototype', 'constructor']);
 
-/** Returns a copy of `data` with `value` at `path`. `null` or `undefined` deletes it. */
 export function writePath(data: unknown, path: string | undefined, value: unknown, scope = ''): unknown {
   const segments = pointer(path ?? '/', scope);
   if (segments.some(segment => unsafeKeys.has(segment))) return data;
@@ -479,11 +409,6 @@ export function writePath(data: unknown, path: string | undefined, value: unknow
   return copy(data, 0);
 }
 
-/**
- * Applies A2UI messages for one surface in order, leniently: unknown shapes
- * are skipped, so a surface can be drawn while it streams. Use `checkSurface`
- * for the strict check.
- */
 export function readSurface(messages: readonly unknown[]): Surface | undefined {
   let surface:
     | (Omit<Surface, 'components' | 'rendererCalls' | 'functionResponses'> & {
@@ -535,10 +460,8 @@ export function readSurface(messages: readonly unknown[]): Surface | undefined {
   return surface;
 }
 
-/** One expanded child: its ID, data scope and innermost template index. */
 export type ExpandedChild = [id: string, scope: string, index: number | undefined];
 
-/** Expands a child list. Templates repeat once per array item. */
 export function expandChildren(
   data: unknown,
   ids: ChildList | string | undefined,
@@ -556,16 +479,12 @@ export function expandChildren(
   return list.map((_, at) => [ids.componentId, `${base}/${at}`, at]);
 }
 
-/** A component's own props, without the envelope keys. */
 export function componentProps(component: A2uiComponent): Record<string, unknown> {
   return Object.fromEntries(Object.entries(component).filter(([key]) => !envelopeKeys.has(key)));
 }
 
-/** The catalog ID a component resolves to: its `@catalogId`, then the surface's. Never a fallback. */
 export const componentCatalogId = (component: A2uiComponent, surface: Pick<Surface, 'catalogId'>) =>
   component['@catalogId'] ?? surface.catalogId;
-
-// --- Evaluation ------------------------------------------------------------
 
 export type A2uiErrorCode =
   | 'VALIDATION_FAILED'
@@ -582,16 +501,12 @@ export type Evaluation =
   | { status: 'pending' }
   | { status: 'error'; code: A2uiErrorCode; message: string };
 
-/** A call that the renderer cannot finish synchronously. */
 export interface PendingCall {
-  /** Same catalog, name and arguments give the same key. */
   key: string;
   catalogId: string;
   name: string;
   args: Record<string, unknown>;
-  /** The local implementation's promise. Without one, the call goes to the agent. */
   promise?: PromiseLike<unknown>;
-  /** Actions always make a new call instead of sharing an earlier result. */
   fresh: boolean;
 }
 
@@ -600,19 +515,14 @@ export interface EvaluateOptions {
   data: unknown;
   scope?: string;
   index?: number;
-  /** The catalog for calls without `catalogId`: the component's catalog. */
   catalogId?: string;
-  /** Implementations that add to or replace the catalogs' own. */
   functions?: RendererFunctions;
   userActivated?: boolean;
   fresh?: boolean;
-  /** Resolves async and agent calls. Without it they stay pending. */
   call?: (request: PendingCall) => Evaluation;
-  /** An earlier result for a call key, so a known call is not run again. */
   cached?: (key: string) => Evaluation | undefined;
 }
 
-/** Throw from a renderer function to fail with an A2UI error code. */
 export class EvaluationError extends Error {
   constructor(
     readonly code: A2uiErrorCode,
@@ -628,7 +538,6 @@ const isThenable = (value: unknown): value is PromiseLike<unknown> =>
   (typeof value === 'object' || typeof value === 'function') &&
   typeof (value as any).then === 'function';
 
-/** Turns `@@key` back into `@key` in a literal object. */
 export function unescapeLiteral(value: unknown): unknown {
   if (Array.isArray(value)) return value.map(unescapeLiteral);
   if (!isObject(value)) return value;
@@ -699,7 +608,6 @@ function callOrThrow(call: FunctionCall, options: EvaluateOptions): unknown {
   return unwrap(options.call({ key, catalogId, name, args: wire, fresh }));
 }
 
-/** Evaluates a literal, `{ "@path" }` binding or `{ "@call" }` function call. */
 export function evaluate(value: unknown, options: EvaluateOptions): Evaluation {
   try {
     return { status: 'done', value: evaluateOrThrow(value, options) };
@@ -714,13 +622,11 @@ export function evaluate(value: unknown, options: EvaluateOptions): Evaluation {
   }
 }
 
-/** Like `evaluate`, but returns `undefined` unless the value is ready. */
 export function resolveValue<T>(value: DynamicValue<T> | undefined, options: EvaluateOptions): T | undefined {
   const result = evaluate(value, options);
   return result.status === 'done' ? (result.value as T) : undefined;
 }
 
-/** Reads values in a `formatString` template: `${/path}`, `${relative}`, `${fn(arg: 'x')}` and `\${`. */
 export function interpolate(template: string, evaluateValue: (value: unknown) => unknown): string {
   let at = 0;
   const text = (value: unknown) =>
@@ -732,7 +638,6 @@ export function interpolate(template: string, evaluateValue: (value: unknown) =>
     while (/\s/.test(template[at] ?? '')) at++;
   };
   const expression = (): unknown => {
-    // After `${`.
     space();
     const start = at;
     while (at < template.length && !/[\s(})]/.test(template[at]!)) at++;
@@ -802,8 +707,6 @@ export function interpolate(template: string, evaluateValue: (value: unknown) =>
   return output;
 }
 
-// --- Checks ----------------------------------------------------------------
-
 export interface ValidationResult {
   valid: boolean;
   code?: string;
@@ -814,7 +717,6 @@ export interface ValidationResult {
 export const isValidationResult = (value: unknown): value is ValidationResult =>
   isObject(value) && typeof value.valid === 'boolean';
 
-/** A2UI's boolean coercion: `"true"`/`"false"` strings, non-zero numbers and `ValidationResult.valid`. */
 export function toBoolean(value: unknown): boolean {
   if (typeof value === 'boolean') return value;
   if (typeof value === 'number') return value !== 0 && !Number.isNaN(value);
@@ -834,10 +736,6 @@ const defaultCheckMessages: Record<string, string> = {
   INVALID_EMAIL: 'Enter an email address.',
 };
 
-/**
- * A check's outcome as a `ValidationResult`. A failure's message is the
- * result's own, then the check's `message`, then a default for its code.
- */
 export function toValidationResult(value: unknown, message?: string): ValidationResult {
   const result: ValidationResult = isValidationResult(value) ? value : { valid: toBoolean(value) };
   if (result.valid) return result;
@@ -846,15 +744,11 @@ export function toValidationResult(value: unknown, message?: string): Validation
 }
 
 export interface ChecksResult {
-  /** True when every check has passed. */
   valid: boolean;
-  /** True while a check is waiting for a result. */
   pending: boolean;
-  /** The failed checks. */
   failures: ValidationResult[];
 }
 
-/** Runs a component's `@checks` rules. */
 export function evaluateChecks(checks: readonly CheckRule[] | undefined, options: EvaluateOptions): ChecksResult {
   const failures: ValidationResult[] = [];
   let pending = false;
@@ -871,18 +765,13 @@ export function evaluateChecks(checks: readonly CheckRule[] | undefined, options
   return { valid: !pending && failures.length === 0, pending, failures };
 }
 
-// --- Checking messages -----------------------------------------------------
-
-/** An A2UI error, with a JSON Pointer into the checked messages. */
 export interface SurfaceError {
   code: A2uiErrorCode;
   surfaceId: string;
-  /** Such as `/1/updateComponents/components/3/rows`. */
   path: string;
   message: string;
 }
 
-/** The renderer `error` message for a check error. */
 export function errorMessage(error: SurfaceError): RendererMessage {
   return { version: a2uiVersion, error: { ...error } } as RendererMessage;
 }
@@ -894,7 +783,6 @@ function flattenIssues(issues: readonly z.core.$ZodIssue[], base: readonly Prope
   return issues.flatMap(issue => {
     const path = [...base, ...issue.path];
     if (issue.code === 'invalid_union' && issue.errors.length) {
-      // Report the branch that got furthest, which is usually the one the sender meant.
       const branches = issue.errors.map(branch => flattenIssues(branch, path));
       const depth = (list: Issue[]) => Math.max(...list.map(item => item.path.length));
       const best = branches.reduce((left, right) => (depth(right) > depth(left) ? right : left));
@@ -906,7 +794,6 @@ function flattenIssues(issues: readonly z.core.$ZodIssue[], base: readonly Prope
 
 export interface CheckMessageOptions {
   catalogs: readonly Catalog[];
-  /** The surface's default catalog, from its `createSurface`. */
   catalogId?: string;
 }
 
@@ -914,20 +801,15 @@ const conditionReturnTypes = new Set<FunctionReturnType>(['boolean', 'validation
 
 interface CallSite {
   catalogId: string | undefined;
-  /** A button's `functionCall` runs from a click; nothing else does. */
   userActivated: boolean;
   condition: boolean;
-  /** `callRendererFunction` only checks the call's shape: the renderer answers rule violations at run time. */
   fromAgent: boolean;
-  /** The path of the component the call belongs to. */
   componentPath?: string;
 }
 
-/** Shared state for one checking pass. */
 interface Checker {
   catalogs: readonly Catalog[];
   fail(code: A2uiErrorCode, path: string, message: string): void;
-  /** Component paths that use `@index`. */
   indexUsers: Set<string>;
   allowUrl?: (url: string, kind: UrlKind) => boolean;
 }
@@ -985,11 +867,9 @@ function checkCall(call: Record<string, unknown>, path: string, site: CallSite, 
       checker.fail('INVALID_FUNCTION_CALL', `${argsPath}${toPointer(issue.path)}`, issue.message);
   if (name === 'openUrl' && typeof args.url === 'string' && checker.allowUrl && !checker.allowUrl(args.url, 'link'))
     checker.fail('VALIDATION_FAILED', `${argsPath}/url`, `Link "${args.url.slice(0, 80)}" is not allowed.`);
-  // Nested calls are evaluated by the renderer, never by a gesture.
   const nested = { ...site, catalogId, condition: false, userActivated: false };
   if (name === 'formatString' && typeof args.value === 'string')
     try {
-      // Each `${...}` call is checked with bindings standing in for its values.
       interpolate(args.value, value => {
         if (isFunctionCall(value)) checkCall(value, `${argsPath}/value`, nested, checker);
         return isDataBinding(value) ? value : { '@path': '/' };
@@ -1001,7 +881,6 @@ function checkCall(call: Record<string, unknown>, path: string, site: CallSite, 
     walkDynamic(value, `${argsPath}/${escapeSegment(key)}`, nested, checker);
 }
 
-/** Finds reserved keys and checks every function call inside a value. */
 function walkDynamic(value: unknown, path: string, site: CallSite, checker: Checker) {
   if (Array.isArray(value)) {
     value.forEach((item, index) => walkDynamic(item, `${path}/${index}`, site, checker));
@@ -1100,7 +979,6 @@ const newChecker = (catalogs: readonly Catalog[], surfaceId: () => string, error
 function checkOneMessage(message: unknown, path: string, options: CheckMessageOptions, checker: Checker) {
   const parsed = surfaceMessageSchema.safeParse(message);
   if (!parsed.success) {
-    // Report component problems against the component, not the whole message.
     const body = isObject(message)
       ? ((message.createSurface ?? message.updateComponents) as Record<string, unknown> | undefined)
       : undefined;
@@ -1134,10 +1012,6 @@ function checkOneMessage(message: unknown, path: string, options: CheckMessageOp
     );
 }
 
-/**
- * Checks one agent-to-renderer message against the catalogs: its shape,
- * reserved keys, UAX #31 names, component props and function calls.
- */
 export function checkMessage(message: unknown, options: CheckMessageOptions): SurfaceError[] {
   const errors: SurfaceError[] = [];
   const surfaceId = () => {
@@ -1150,7 +1024,6 @@ export function checkMessage(message: unknown, options: CheckMessageOptions): Su
 }
 
 export interface CheckSurfaceOptions {
-  /** Every catalog the surface may use. Components pick one with `@catalogId`. */
   catalogs: readonly Catalog[];
   limits?: Partial<SurfaceLimits>;
   allowUrl?: (url: string, kind: UrlKind) => boolean;
@@ -1158,12 +1031,6 @@ export interface CheckSurfaceOptions {
 
 export type CheckSurfaceResult = { ok: true; surface: Surface } | { ok: false; errors: SurfaceError[] };
 
-/**
- * Checks A2UI messages for one complete surface against its catalogs: message
- * shapes, known catalogs, components and props, reserved keys and names,
- * function calls, child references without cycles or orphans, composition
- * rules, limits, and link and image URLs.
- */
 export function checkSurface(messages: unknown, options: CheckSurfaceOptions): CheckSurfaceResult {
   const limits = { ...defaultSurfaceLimits, ...options.limits };
   const allowUrl = options.allowUrl ?? defaultAllowUrl;
@@ -1290,7 +1157,6 @@ export function checkSurface(messages: unknown, options: CheckSurfaceOptions): C
   if (surface.components.has('root')) visit('root', undefined, where.get('root')!, '', undefined, []);
   if (textLength > limits.textLength)
     fail('', `The surface has ${textLength} characters of text; the limit is ${limits.textLength}.`);
-  // A template over an empty list is still part of the tree, so reachability ignores the data.
   const stack = surface.components.has('root') ? ['root'] : [];
   const linked = new Set(stack);
   while (stack.length) {
@@ -1309,13 +1175,6 @@ export function checkSurface(messages: unknown, options: CheckSurfaceOptions): C
   return errors.length ? { ok: false, errors } : { ok: true, surface };
 }
 
-// --- Text ------------------------------------------------------------------
-
-/**
- * The surface as plain text, in tree order: Markdown for text, tables as
- * Markdown tables and charts as data tables. Use it for copy, search and
- * model history.
- */
 export function surfaceText(surface: Surface, catalogs: Catalog | readonly Catalog[]): string {
   const list = Array.isArray(catalogs) ? catalogs : [catalogs as Catalog];
   const open = new Set<string>();
@@ -1344,7 +1203,6 @@ export function surfaceText(surface: Surface, catalogs: Catalog | readonly Catal
   return render('root', '', undefined);
 }
 
-/** A Markdown table from rows. Pipes and newlines in cells are escaped. */
 export function markdownTable(
   columns: readonly { key: string; label: string }[],
   rows: readonly Record<string, unknown>[],
@@ -1360,20 +1218,16 @@ export function markdownTable(
 
 const markdownLinks = /(!?)\[[^\]]*\]\(\s*<?([^\s)>]+)|<([a-z][a-z0-9+.-]*:[^\s>]+)>/gi;
 
-/** Every link target in a Markdown string, including image sources. */
 export function markdownUrls(markdown: string): string[] {
   return markdownLinksWithKind(markdown).map(link => link.url);
 }
 
-/** Every link target in a Markdown string, with whether it is an image. */
 export function markdownLinksWithKind(markdown: string): { url: string; kind: UrlKind }[] {
   return [...markdown.matchAll(markdownLinks)].map(match => ({
     url: (match[2] ?? match[3])!,
     kind: match[1] ? 'image' : 'link',
   }));
 }
-
-// --- Agent-facing descriptions ---------------------------------------------
 
 const common = 'common_types.json#/$defs/';
 const schemaRefs = new Map<z.ZodType, string>([
@@ -1404,10 +1258,6 @@ const jsonSchemaFor = (schema: z.ZodType) =>
 
 const withoutMeta = ({ $schema: _schema, ...rest }: Record<string, any>) => rest;
 
-/**
- * The catalog as an A2UI 1.0 catalog definition (`catalog_definition.json`),
- * with `$id` and `catalogId` both set to the catalog ID.
- */
 export function catalogDefinition(catalog: Catalog): Record<string, unknown> {
   const components = Object.fromEntries(
     Object.entries(catalog.components).map(([name, definition]) => {
@@ -1507,10 +1357,6 @@ function typeText(schema: Record<string, any> | undefined, depth = 0): string {
   return schema.type ?? 'any';
 }
 
-/**
- * A compact description of the catalog for an agent's prompt: the message
- * format, one line per component and function, and the catalog's instructions.
- */
 export function promptSnippet(catalog: Catalog): string {
   const functions = Object.entries(catalog.functions).filter(
     ([, definition]) => definition.allowedCallers !== 'agentOnly',

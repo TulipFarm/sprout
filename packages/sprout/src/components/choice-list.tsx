@@ -12,17 +12,14 @@ export type ChoiceListLayout = (typeof choiceListLayoutNames)[number];
 export interface ChoiceListOption {
   id: string;
   label: string;
-  /** Shows a "Recommended" badge. A label ending in "(Recommended)" does the same. */
   recommended?: boolean | undefined;
 }
 
 export interface ChoiceListTextOption {
   value: string;
-  /** True while the typed answer is the chosen one. */
   active: boolean;
   onChange: (value: string) => void;
   onFocus: () => void;
-  /** Id of the answer box, for an "Other answer" toggle's `aria-controls`. */
   id?: string | undefined;
   error: string | null;
   label?: string | undefined;
@@ -34,26 +31,16 @@ export interface ChoiceListProps {
   options: readonly ChoiceListOption[];
   value: readonly string[];
   onChange: (value: string[]) => void;
-  /** Checkboxes instead of radios. */
   multiple?: boolean | undefined;
   disabled?: boolean | undefined;
   error?: string | undefined;
-  /**
-   * `stacked` draws bordered rows with radio or checkbox marks. `compact`
-   * draws numbered rows in a scrolling list, for questions inside a chat.
-   */
   layout?: ChoiceListLayout | undefined;
-  /** A free-text answer after the options. Compact lists show it only while active. */
   textOption?: ChoiceListTextOption | undefined;
   className?: string | undefined;
 }
 
 const recommendedSuffix = /\s*\(recommended\)\s*$/i;
 
-/**
- * A fieldset of radio or checkbox rows for answering a question, with an
- * optional typed answer. Value is always an array of option ids.
- */
 export function ChoiceList({
   legend,
   options,
@@ -176,13 +163,11 @@ export function ChoiceList({
 
 export interface ChoiceSummaryProps {
   prompt: string;
-  /** The recorded answer. Omit it when the question expired or was cancelled. */
   answer?: string | undefined;
   className?: string | undefined;
   children?: ReactNode;
 }
 
-/** One line that shows a question and its recorded answer. */
 export function ChoiceSummary({ prompt, answer, className, children }: ChoiceSummaryProps) {
   return (
     <div data-slot="choice-summary" className={cn('sprout-choice-summary', className)}>

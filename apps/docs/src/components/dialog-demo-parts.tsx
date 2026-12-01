@@ -31,7 +31,6 @@ export function Example({
   );
 }
 
-/** One row per dialog: what it is, the source pattern, and its trigger. */
 export function Row({ label, note, children }: { label: string; note: string; children: ReactNode }) {
   return (
     <div className="dialog-demo-row" role="group" aria-label={label}>
@@ -44,7 +43,6 @@ export function Row({ label, note, children }: { label: string; note: string; ch
   );
 }
 
-/** Runs a callback after a delay and cancels it on unmount. */
 export function useLater() {
   const timers = useRef(new Set<ReturnType<typeof setTimeout>>());
   useEffect(() => {
@@ -130,7 +128,6 @@ export function Spinner() {
   return <LoaderIcon size="md" aria-hidden="true" className="dialog-demo-spinner" />;
 }
 
-/** Cloud's inline action row for dialogs without a footer bar. */
 export function Actions({ children }: { children: ReactNode }) {
   return <div className="dialog-demo-actions">{children}</div>;
 }

@@ -64,7 +64,6 @@ function initial(name: string) {
   return name.trim().charAt(0).toUpperCase() || '?';
 }
 
-// Same seed, same gradient: the fallback never changes between visits.
 function gradientFor(seed: string) {
   const h = hash(seed);
   const from = h % 360;

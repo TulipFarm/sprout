@@ -39,25 +39,14 @@ import {
 const HEAT_STEPS = 5;
 
 export interface HeatmapChartProps extends ReadyChartProps {
-  /** One row per cell, keyed by `x`, `y`, and `value`. */
   rows: ChartRow[];
-  /** The row key naming each column, such as the hour. */
   x: string;
-  /** The row key naming each row, such as the weekday. */
   y: string;
-  /** The row key holding each cell's number. */
   value: string;
-  /** Any CSS color for the darkest cells. Defaults to `--sprout-chart-1`. */
   color?: string;
-  /** Words at each end of the scale. */
   scaleLabels?: [low: string, high: string];
 }
 
-/**
- * A grid of cells in five shades of one color, like activity by weekday and
- * hour. Columns and rows keep the order they first appear in `rows`. It is a
- * real table, so screen readers read every value.
- */
 export function HeatmapChart({
   rows,
   x,
@@ -129,27 +118,17 @@ export function HeatmapChart({
   );
 }
 
-/** A series for `ScatterPlotChart`, with its own rows. */
 export type ScatterSeries = ChartSeries & { rows: ChartRow[] };
 
 export interface ScatterPlotChartProps extends ReadyChartProps {
   series: ScatterSeries[];
-  /** The row key for the x axis. */
   x: string;
-  /** The row key for the y axis. */
   y: string;
-  /** A row key that sizes each dot, for a bubble chart. */
   size?: string;
-  /** Axis names for the tooltip. Default to the keys. */
   labels?: { x?: string; y?: string; size?: string };
-  /** Formats x axis ticks. `valueFormatter` formats the y axis. */
   xValueFormatter?: ValueFormatter;
 }
 
-/**
- * One dot per row on two number axes, 288px tall, to show how two numbers
- * move together. Pass `size` for bubbles.
- */
 export function ScatterPlotChart({
   series,
   x,
@@ -217,17 +196,10 @@ export function ScatterPlotChart({
 }
 
 export interface SankeyChartProps extends ReadyChartProps {
-  /** Every stage, in any order. Links point at them by index. */
   nodes: { name: string }[];
-  /** Flows between nodes, by index into `nodes`. */
   links: { source: number; target: number; value: number }[];
 }
 
-/**
- * Flows between stages, with band width by value, 320px tall. The first five
- * nodes get chart colors and the rest are muted; each band takes its
- * source's color.
- */
 export function SankeyChart({
   nodes,
   links,
@@ -241,7 +213,6 @@ export function SankeyChart({
     [nodes],
   );
   const node = ({ x, y, width, height, index, payload }: SankeyNodeProps) => {
-    // Recharts names a node's outgoing links `targetLinks`.
     const last = !(payload as { targetLinks?: unknown[] }).targetLinks?.length;
     return (
       <g>
@@ -306,17 +277,11 @@ export function SankeyChart({
 }
 
 export interface RadarScoreChartProps extends ReadyChartProps {
-  /** One row per axis, keyed by `category` and each series. */
   rows: ChartRow[];
-  /** The row key naming each axis, such as "Speed" or "Price". */
   category: string;
   series: ChartSeries[];
 }
 
-/**
- * Scores on many axes at once, one filled shape per series, 320px tall.
- * Good for comparing two or three options.
- */
 export function RadarScoreChart({
   rows,
   category,

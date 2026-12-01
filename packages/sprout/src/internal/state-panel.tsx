@@ -12,14 +12,8 @@ export type StatePanelIcon = ComponentType<{ size?: number }>;
 interface StatePanelBaseProps extends Omit<HTMLAttributes<HTMLElement>, 'title' | 'children' | 'role'> {
   title: ReactNode;
   description: ReactNode;
-  /** Heading element for `title`. Match the surrounding document outline. */
   heading?: StatePanelHeading | undefined;
-  /**
-   * Icon for `empty` and `unavailable`. Pass `null` to show no icon.
-   * Other kinds use a fixed icon.
-   */
   icon?: StatePanelIcon | null | undefined;
-  /** Actions or guidance shown below the description. */
   children?: ReactNode;
 }
 
@@ -27,7 +21,6 @@ export type StatePanelProps = StatePanelBaseProps &
   (
     | {
         kind: 'empty';
-        /** Decorative preview of the filled state. Switches to the split layout. */
         sample?: ReactNode;
       }
     | {
@@ -36,7 +29,6 @@ export type StatePanelProps = StatePanelBaseProps &
       }
     | {
         kind: 'error';
-        /** Errors always offer a recovery action or guidance. */
         children: ReactNode;
         sample?: never;
       }

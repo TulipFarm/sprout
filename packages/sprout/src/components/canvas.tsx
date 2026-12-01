@@ -21,14 +21,12 @@ import { Spinner } from './spinner.js';
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup, useResizableLayout } from './resizable.js';
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from './sheet.js';
 
-/** Below this split width (px), the canvas opens as a full-screen sheet. */
 export const canvasSplitMinWidth = 720;
 
 export interface CanvasTab {
   id: string;
   title: string;
   icon?: ComponentType<{ size?: number }> | undefined;
-  /** The result is still loading. Shows a spinner and reads “loading”. */
   busy?: boolean | undefined;
 }
 
@@ -57,19 +55,11 @@ export interface ChatSplitProps {
   onOpenChange: (open: boolean) => void;
   chat: ReactNode;
   canvas: ReactNode;
-  /** Saves the person's split sizes under this key. Use one per screen. */
   layoutId?: string | undefined;
-  /** The canvas share of the split when it first opens, as a percentage. Defaults to 45. */
   canvasSize?: number | undefined;
   className?: string | undefined;
 }
 
-/**
- * Chat beside a resizable canvas. Under 768px viewports, or when the split is
- * narrower than `canvasSplitMinWidth`, the canvas opens as a full-screen
- * sheet. The canvas moves between both without remounting, so drafts,
- * reviews, and scroll survive.
- */
 export function ChatSplit({
   open,
   onOpenChange,
@@ -165,24 +155,16 @@ export function ChatSplit({
 }
 
 export interface CanvasPanelProps {
-  /** Open results. With none, the header reads “Canvas”. */
   tabs: readonly CanvasTab[];
   activeId: string | null;
   onSelect: (id: string) => void;
   onCloseTab: (id: string) => void;
-  /** Hides the canvas. Called by Escape, the close button, and “Back to chat”. */
   onClose: () => void;
   children: ReactNode;
-  /** A strip under the tabs, such as “A Google action needs your review”. */
   activity?: ReactNode;
   className?: string | undefined;
 }
 
-/**
- * The canvas surface: a tab per open result, a close button, and the active
- * result below. Arrow keys, Home, and End move between tabs; Delete closes
- * the focused tab; Escape closes the canvas.
- */
 export function CanvasPanel({
   tabs,
   activeId,
@@ -379,13 +361,11 @@ export function CanvasPanel({
 
 export interface CanvasToggleProps {
   open: boolean;
-  /** Open results. Shown as a badge when above zero. */
   count: number;
   onToggle: () => void;
   className?: string | undefined;
 }
 
-/** A header button that shows or hides the canvas. */
 export function CanvasToggle({ open, count, onToggle, className }: CanvasToggleProps) {
   return (
     <Button
@@ -411,15 +391,12 @@ export function CanvasToggle({ open, count, onToggle, className }: CanvasToggleP
 
 export interface CanvasSectionProps {
   title?: string | undefined;
-  /** A short line under the title, such as a row count, source, or URL. */
   meta?: string | undefined;
-  /** Buttons beside the title. They wrap below it when space runs out. */
   actions?: ReactNode;
   children: ReactNode;
   className?: string | undefined;
 }
 
-/** Padded content for one result, with an optional title, meta, and actions. */
 export function CanvasSection({ title, meta, actions, children, className }: CanvasSectionProps) {
   return (
     <div data-slot="canvas-section" className={cn('sprout-canvas-section', className)}>
@@ -439,15 +416,10 @@ export function CanvasSection({ title, meta, actions, children, className }: Can
 
 export interface CanvasFrameProps {
   src: string;
-  /** Names the frame for assistive tech, such as the page title. */
   title: string;
   className?: string | undefined;
 }
 
-/**
- * A sandboxed page preview. Scripts and popups run; same-origin access,
- * forms, and top navigation are blocked, and no referrer is sent.
- */
 export function CanvasFrame({ src, title, className }: CanvasFrameProps) {
   return (
     <div data-slot="canvas-frame" className={cn('sprout-canvas-frame', className)}>

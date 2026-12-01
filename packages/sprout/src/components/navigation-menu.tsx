@@ -7,14 +7,9 @@ import { cn, stateClassName } from '../internal/classes.js';
 type Align = NonNullable<NavigationMenuPrimitive.Positioner.Props['align']>;
 
 export interface NavigationMenuProps extends NavigationMenuPrimitive.Root.Props {
-  /** Where the shared panel lines up with the open trigger. Defaults to `"start"`. */
   align?: Align;
 }
 
-/**
- * A row of site links where some items open a panel of more links. It
- * renders the shared panel itself, so put `NavigationMenuList` directly inside.
- */
 export function NavigationMenu({ align = 'start', className, children, ...props }: NavigationMenuProps) {
   return (
     <NavigationMenuPrimitive.Root
@@ -52,17 +47,12 @@ export function NavigationMenuItem({ className, ...props }: NavigationMenuItemPr
   );
 }
 
-/**
- * Returns the trigger class string. Add it to a top-level `NavigationMenuLink`
- * (or any link) so it matches the triggers beside it.
- */
 export function navigationMenuTriggerStyle(className?: string) {
   return cn('sprout-navigation-menu-trigger', className);
 }
 
 export type NavigationMenuTriggerProps = NavigationMenuPrimitive.Trigger.Props;
 
-/** Opens its item's `NavigationMenuContent`. A chevron turns while open. */
 export function NavigationMenuTrigger({ className, children, ...props }: NavigationMenuTriggerProps) {
   return (
     <NavigationMenuPrimitive.Trigger
@@ -80,7 +70,6 @@ export function NavigationMenuTrigger({ className, children, ...props }: Navigat
 
 export type NavigationMenuContentProps = NavigationMenuPrimitive.Content.Props;
 
-/** The panel for one item. It is moved into the shared popup while open. */
 export function NavigationMenuContent({ className, ...props }: NavigationMenuContentProps) {
   return (
     <NavigationMenuPrimitive.Content
@@ -93,10 +82,6 @@ export function NavigationMenuContent({ className, ...props }: NavigationMenuCon
 
 export type NavigationMenuPositionerProps = NavigationMenuPrimitive.Positioner.Props;
 
-/**
- * The portal, positioner, popup, and viewport that show the open panel.
- * `NavigationMenu` already renders one; use this only to build a root by hand.
- */
 export function NavigationMenuPositioner({
   className,
   side = 'bottom',
@@ -134,10 +119,6 @@ export function NavigationMenuPositioner({
 
 export type NavigationMenuLinkProps = NavigationMenuPrimitive.Link.Props;
 
-/**
- * A link in the list or inside a panel. Pass `active` for the current page
- * (sets `aria-current="page"`) and your router link through `render`.
- */
 export function NavigationMenuLink({ className, ...props }: NavigationMenuLinkProps) {
   return (
     <NavigationMenuPrimitive.Link
@@ -150,10 +131,6 @@ export function NavigationMenuLink({ className, ...props }: NavigationMenuLinkPr
 
 export type NavigationMenuIndicatorProps = NavigationMenuPrimitive.Icon.Props;
 
-/**
- * A small pointer under an item's trigger that shows while its panel is open.
- * Place it inside `NavigationMenuItem`, after the trigger.
- */
 export function NavigationMenuIndicator({ className, children, ...props }: NavigationMenuIndicatorProps) {
   return (
     <NavigationMenuPrimitive.Icon

@@ -2,7 +2,6 @@ import { resolve } from 'node:path';
 import { playwright } from '@vitest/browser-playwright';
 import { defineConfig } from 'vitest/config';
 
-// Set by `pnpm test:visual` so screenshots come from the same Linux browser CI uses.
 const wsEndpoint = process.env.SPROUT_BROWSER_WS;
 
 const provider = (contextOptions = {}) =>
@@ -78,7 +77,6 @@ export default defineConfig({
               toMatchScreenshot: {
                 comparatorName: 'pixelmatch',
                 comparatorOptions: { allowedMismatchedPixelRatio: 0.002 },
-                // One Linux baseline per shot: drop the host platform from the name.
                 resolveScreenshotPath: ({
                   arg,
                   ext,

@@ -18,13 +18,8 @@ export type ChoiceGroupType = (typeof choiceGroupTypeNames)[number];
 export type ChoiceGroupLayout = (typeof choiceGroupLayoutNames)[number];
 export type CheckboxFieldVariant = (typeof checkboxFieldVariantNames)[number];
 
-/** Every field states whether it is required or optional; there is no default. */
 export type Requirement = { required: true; optional?: never } | { optional: true; required?: never };
 
-/**
- * Locks every Field, ChoiceGroup, and CheckboxField below it. Render it as a
- * provider: `<FieldsDisabled value={saving}>…</FieldsDisabled>`.
- */
 export const FieldsDisabled = createContext(false);
 
 interface FieldControl {
@@ -47,12 +42,6 @@ export interface FieldControlProps {
   'aria-labelledby'?: string | undefined;
 }
 
-/**
- * Connects a control to the Field around it. Pass the control's props; it
- * returns them with the field's id, disabled state, description ids, and
- * invalid and required flags merged in. Outside a Field, or when the control
- * names itself with `aria-label` or `aria-labelledby`, props pass through.
- */
 export function useFieldControl<P extends FieldControlProps>(props: P): P {
   const field = useContext(FieldControlContext);
   if (!field || props['aria-label'] !== undefined || props['aria-labelledby'] !== undefined) return props;
@@ -66,7 +55,6 @@ export function useFieldControl<P extends FieldControlProps>(props: P): P {
   };
 }
 
-// Deduped so a control that applies useFieldControl twice keeps one copy of each id.
 function ids(...values: (string | false | undefined)[]) {
   const tokens = values.flatMap(value => (value ? value.split(/\s+/) : []));
   return [...new Set(tokens.filter(Boolean))].join(' ') || undefined;
@@ -90,25 +78,16 @@ function RequirementMarker({ required, id }: { required: boolean; id: string | u
 
 export type FieldProps = Requirement & {
   label: string;
-  /** `screen-reader` keeps the label, marker, and counter for assistive tech only. */
   labelVisibility?: FieldLabelVisibility | undefined;
   helper?: ReactNode;
-  /** Replaces the helper line and marks the control invalid. */
   error?: string | undefined;
-  /** Short status at the end of the label row, such as `120 / 8,000`. */
   counter?: string | undefined;
-  /** The control id. Generated when omitted. */
   id?: string | undefined;
   disabled?: boolean | undefined;
   className?: string | undefined;
-  /** One control, or one element that contains it. The control reads the field with `useFieldControl`. */
   children: ReactElement;
 };
 
-/**
- * A labeled form row for one control: label, required or optional marker,
- * optional counter, the control, and a helper or error line.
- */
 export function Field({
   label,
   labelVisibility = 'visible',
@@ -201,13 +180,10 @@ export type ChoiceGroupProps<V extends string> = Requirement & {
   legendVisibility?: FieldLabelVisibility | undefined;
   helper?: ReactNode;
   error?: string | undefined;
-  /** A warning badge after the legend, such as "Changes data". */
   warning?: string | undefined;
   options: readonly ChoiceOption<V>[];
-  /** `columns` splits options into two columns from 640px. */
   layout?: ChoiceGroupLayout | undefined;
   disabled?: boolean | undefined;
-  /** The group id. Generated when omitted. */
   id?: string | undefined;
   className?: string | undefined;
 } & (
@@ -219,10 +195,6 @@ export type ChoiceGroupProps<V extends string> = Requirement & {
     | { type: 'radio'; value: V; onValueChange: (value: V) => void }
   );
 
-/**
- * A labeled set of checkboxes (many values) or radios (one value), with
- * optional descriptions per option, a helper, a warning badge, and an error.
- */
 export function ChoiceGroup<V extends string>(props: ChoiceGroupProps<V>) {
   const {
     legend,
@@ -242,7 +214,6 @@ export function ChoiceGroup<V extends string>(props: ChoiceGroupProps<V>) {
   const legendId = `${groupId}-legend`;
   const errorId = error ? `${groupId}-error` : undefined;
   const helperId = helper ? `${groupId}-helper` : undefined;
-  // A radiogroup carries aria-required; a checkbox group cannot, so it describes a hidden "Required" instead.
   const markerId = !radio && required ? `${groupId}-requirement` : undefined;
   const labelling = {
     id: groupId,
@@ -367,14 +338,11 @@ export interface CheckboxFieldProps {
   checked: boolean;
   onCheckedChange: (checked: boolean) => void;
   disabled?: boolean | undefined;
-  /** `neutral` fills with the text color instead of the brand primary, for filter lists. */
   variant?: CheckboxFieldVariant | undefined;
-  /** Placed on the wrapper, so focusing the first control inside it focuses the checkbox. */
   id?: string | undefined;
   className?: string | undefined;
 }
 
-/** One checkbox with its label and a helper or error line, for consent and on/off settings. */
 export function CheckboxField({
   label,
   helper,
@@ -425,10 +393,6 @@ export type FieldSeparatorProps = Omit<SeparatorLabelProps, 'variant' | 'childre
   children?: SeparatorLabelProps['children'];
 };
 
-/**
- * A labeled separator sized for a field stack: it pulls in the stack gap so
- * the line sits evenly between fields. Text such as "or" is optional.
- */
 export function FieldSeparator({ className, children = null, ...props }: FieldSeparatorProps) {
   return (
     <Separator data-slot="field-separator" className={cn('sprout-field-separator', className)} {...props}>

@@ -47,10 +47,6 @@ function Status({ children }: { children: ReactNode }) {
 const words = (query: string) => query.trim().toLowerCase().split(/\s+/).filter(Boolean);
 const matchesAll = (text: string, terms: string[]) => terms.every(term => text.toLowerCase().includes(term));
 
-/* ------------------------------------------------------------------ */
-/* Workspace jump-to palette                                           */
-/* ------------------------------------------------------------------ */
-
 type Entry = { id: string; title: string; icon?: Icon | undefined };
 
 const workspacePages: Entry[] = [
@@ -198,10 +194,6 @@ export function SearchDialogPlayground() {
     </Example>
   );
 }
-
-/* ------------------------------------------------------------------ */
-/* Calendar commands                                                   */
-/* ------------------------------------------------------------------ */
 
 type Kind = 'meeting' | 'task' | 'agent' | 'workflow';
 const kindIcons: Record<Kind, Icon> = {
@@ -384,10 +376,6 @@ export function SearchDialogCalendar() {
     </Example>
   );
 }
-
-/* ------------------------------------------------------------------ */
-/* Filtered records                                                    */
-/* ------------------------------------------------------------------ */
 
 type RecordKind = 'Document' | 'Project';
 const records: {

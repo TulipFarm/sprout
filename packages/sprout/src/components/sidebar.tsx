@@ -268,7 +268,6 @@ export function SidebarTrigger({ className, onClick, children = 'Toggle sidebar'
 export function SidebarHeader({ className, ...props }: ComponentProps<'div'>) {
   return <div {...props} className={cn('sprout-sidebar-header', className)} />;
 }
-/** A 32px search or filter field for the sidebar header, on the canvas color. */
 export function SidebarInput({ className, ...props }: InputProps) {
   return (
     <Input
@@ -307,10 +306,6 @@ export interface SidebarMenuButtonProps extends Button.Props {
   icon?: ReactNode;
   badge?: ReactNode;
   isActive?: boolean;
-  /**
-   * The label shown beside the collapsed icon rail. Pass `TooltipContent`
-   * props to change its content or placement; `hidden` overrides when it shows.
-   */
   tooltip?: string | TooltipContentProps;
 }
 

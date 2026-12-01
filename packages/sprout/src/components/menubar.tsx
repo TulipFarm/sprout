@@ -12,10 +12,6 @@ export type MenubarItemVariant = (typeof menubarItemVariantNames)[number];
 
 export type MenubarProps = MenubarPrimitive.Props;
 
-/**
- * A row of menus, like an app's File and View menus. Left and Right move
- * between triggers, and Down opens the focused menu.
- */
 export function Menubar({ className, ...props }: MenubarProps) {
   return (
     <MenubarPrimitive
@@ -28,7 +24,6 @@ export function Menubar({ className, ...props }: MenubarProps) {
 
 export type MenubarMenuProps = MenuPrimitive.Root.Props;
 
-/** One menu in the bar. Place a `MenubarTrigger` and `MenubarContent` inside. */
 export function MenubarMenu(props: MenubarMenuProps) {
   return <MenuPrimitive.Root {...props} />;
 }
@@ -64,14 +59,9 @@ type PositionerProps = Pick<
 >;
 
 export interface MenubarContentProps extends MenuPrimitive.Popup.Props, PositionerProps {
-  /** Where the portal renders. Defaults to `document.body`. */
   container?: MenuPrimitive.Portal.Props['container'];
 }
 
-/**
- * The menu surface. It renders its own portal and positioner, so place it
- * directly inside `MenubarMenu`. It lines up with the bar's inner edge.
- */
 export function MenubarContent({
   align = 'start',
   alignOffset = -4,
@@ -115,7 +105,6 @@ export function MenubarGroup(props: MenubarGroupProps) {
 }
 
 interface Inset {
-  /** Indents the text to line up with checkbox, radio, and icon items. */
   inset?: boolean;
 }
 
@@ -150,7 +139,6 @@ export function MenubarItem({ className, inset, variant = 'default', ...props }:
 
 export interface MenubarCheckboxItemProps extends MenuPrimitive.CheckboxItem.Props, Inset {}
 
-/** A toggle row. The check sits at the start, so the label lines up with `inset` rows. */
 export function MenubarCheckboxItem({ className, inset, children, ...props }: MenubarCheckboxItemProps) {
   return (
     <MenuPrimitive.CheckboxItem
@@ -212,7 +200,6 @@ export function MenubarSeparator({ className, ...props }: MenubarSeparatorProps)
 
 export type MenubarShortcutProps = ComponentProps<'span'>;
 
-/** Right-aligned hint text, such as a keyboard shortcut. It does not bind keys. */
 export function MenubarShortcut({ className, ...props }: MenubarShortcutProps) {
   return <span data-slot="menubar-shortcut" {...props} className={cn('sprout-menubar-shortcut', className)} />;
 }
@@ -244,7 +231,6 @@ export function MenubarSubTrigger({ className, inset, children, ...props }: Menu
 
 export type MenubarSubContentProps = MenubarContentProps;
 
-/** A nested menu surface. It opens to the side and sizes to its content. */
 export function MenubarSubContent({
   align = 'start',
   alignOffset = -5,

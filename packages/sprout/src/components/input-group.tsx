@@ -17,23 +17,10 @@ export type InputGroupAddonAlign = (typeof inputGroupAddonAlignNames)[number];
 export type InputGroupButtonSize = (typeof inputGroupButtonSizeNames)[number];
 
 export interface InputGroupProps extends ComponentProps<'div'> {
-  /** `sm` is 28px, `md` is 32px (`--sprout-control-height`), and `lg` is 36px. */
   size?: InputGroupSize | null;
-  /**
-   * `default` is a single field row. `composer` stacks a message box with
-   * block additions on a raised card. `question-composer` is the same box
-   * with a quieter border while an agent question waits for an answer.
-   */
   variant?: InputGroupVariant | null;
 }
 
-/**
- * One bordered field made of a control and its additions: icons, text,
- * shortcuts, and buttons. The group draws the border, fill, focus ring, and
- * invalid and disabled states for the control inside it. Any element marked
- * `data-slot="input-group-control"`, such as `InputGroupInput`,
- * `InputGroupTextarea`, or a rich text editor, drives those states.
- */
 export function InputGroup({ size, variant, className, ...props }: InputGroupProps) {
   const scale = size ?? 'md';
   const kind = variant ?? 'default';
@@ -55,17 +42,11 @@ export function InputGroup({ size, variant, className, ...props }: InputGroupPro
 }
 
 export interface InputGroupAddonProps extends ComponentProps<'div'> {
-  /** Inline additions sit beside the control; block additions span a row above or below it. */
   align?: InputGroupAddonAlign | null;
 }
 
 const controlSelector = '[data-slot="input-group-control"], input, textarea, [contenteditable="true"]';
 
-/**
- * An icon, text, shortcut, or button area inside an `InputGroup`. It may come
- * before or after the control in markup; `align` places it. Clicking anywhere
- * in it except a button focuses the control, like a label.
- */
 export function InputGroupAddon({ align, className, onClick, ...props }: InputGroupAddonProps) {
   const side = align ?? 'inline-start';
   const focusControl = (event: MouseEvent<HTMLDivElement>) => {
@@ -90,17 +71,10 @@ export function InputGroupAddon({ align, className, onClick, ...props }: InputGr
 }
 
 export interface InputGroupButtonProps extends Omit<ButtonProps, 'size' | 'type'> {
-  /** `md` fits a label; `icon` is square. Both follow the group height. */
   size?: InputGroupButtonSize | null;
   type?: 'button' | 'submit' | 'reset';
 }
 
-/**
- * A compact Sprout `Button` sized to sit inside an `InputGroup` addon. Its
- * height follows the group, 4px in from each edge. It is `ghost` and a plain
- * `type="button"` by default, so it never submits a form by accident. Use `render` to make it a menu, popover, or
- * combobox trigger.
- */
 export function InputGroupButton({ size, variant, type = 'button', className, ...props }: InputGroupButtonProps) {
   const scale = size ?? 'md';
   const kind = variant ?? 'ghost';
@@ -124,17 +98,12 @@ export function InputGroupButton({ size, variant, type = 'button', className, ..
 
 export type InputGroupTextProps = ComponentProps<'span'>;
 
-/** Muted text or an icon with text inside an addon, such as a URL prefix or a unit. */
 export function InputGroupText({ className, ...props }: InputGroupTextProps) {
   return <span data-slot="input-group-text" {...props} className={cn('sprout-input-group-text', className)} />;
 }
 
 export type InputGroupInputProps = Omit<InputProps, 'scale'>;
 
-/**
- * A Sprout `Input` without its own border, fill, or ring, so the group draws
- * them. It reads a surrounding `Field` the same way `Input` does.
- */
 export function InputGroupInput({ className, ...props }: InputGroupInputProps) {
   return (
     <Input
@@ -149,11 +118,6 @@ export function InputGroupInput({ className, ...props }: InputGroupInputProps) {
 
 export type InputGroupTextareaProps = Omit<TextareaProps, 'variant'>;
 
-/**
- * A Sprout `Textarea` without its own border, fill, or ring, so the group
- * draws them. It grows with its content from a 96px floor and never resizes
- * by hand.
- */
 export function InputGroupTextarea({ className, ...props }: InputGroupTextareaProps) {
   return (
     <Textarea

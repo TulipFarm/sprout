@@ -139,33 +139,21 @@ export interface TableOption {
 export interface TableColumn<Row> {
   key: keyof Row & string;
   header: string;
-  /** Shows an info button next to the header whose tooltip explains the column. */
   hint?: string;
-  /** Custom cell content. Sorting, filtering, and editing still use `row[key]`. */
   cell?: (row: Row) => ReactNode;
-  /** `"right"` aligns numbers and dates to the end of the column. */
   align?: TableAlign;
-  /** Starting width in pixels. Columns without one share the free space. */
   width?: number;
   sort?: boolean;
   filter?: TableFilter;
-  /** Choices for `filter: "select"` and `edit: "select"`. */
   options?: TableOption[];
   edit?: TableEdit;
-  /** Lets people group rows by this column from the Toolbar. */
   group?: boolean;
-  /** Shown on group rows and in the footer total row. */
   aggregate?: TableAggregate;
-  /** Formats aggregate values. Defaults to `toLocaleString()`. */
   formatAggregate?: (value: number) => ReactNode;
   pin?: 'left' | 'right';
   hidden?: boolean;
 }
 
-/**
- * The View state (sort, filters, search, grouping, page) and the Layout
- * (widths, order, pinning, hidden columns).
- */
 export interface TableState {
   sorting: SortingState;
   columnFilters: ColumnFiltersState;
@@ -187,56 +175,38 @@ export const tableLayoutKeys = [
 ] as const satisfies readonly (keyof TableState)[];
 
 export interface TableProps<Row> {
-  /** Names the table, and the scrolling region when it overflows. */
   'aria-label': string;
   data: Row[];
   columns: TableColumn<Row>[];
   getRowId: (row: Row) => string;
-  /** Names a row in control labels, like "Select Invoices". Defaults to the row id. */
   rowLabel?: (row: Row) => string;
-  /** On narrow containers, `"scroll"` scrolls sideways and `"stack"` turns rows into cards. */
   narrow?: TableNarrow;
   caption?: ReactNode;
-  /** The server sorts, filters, and pages. Pass `rowCount` and handle `onStateChange`. */
   manual?: boolean;
   rowCount?: number;
-  /** Controls any part of the state. Anything left out stays internal. */
   state?: Partial<TableState>;
   onStateChange?: (state: TableState) => void;
-  /** Saves the Layout to localStorage under this key. */
   persistKey?: string;
-  /** Shows a search field in the Toolbar. */
   searchable?: boolean;
-  /** Shows the Columns menu for hiding, pinning, and resetting columns. */
   columnMenu?: boolean;
   resizable?: boolean;
-  /** Lets people drag column headers to reorder them. */
   reorderable?: boolean;
   selectable?: boolean;
   onSelectionChange?: (ids: string[]) => void;
-  /** Splits rows into pages of this size. */
   pageSize?: number;
-  /** Renders only the rows in view, inside a scroll box capped at 60dvh. */
   virtual?: boolean;
-  /** Adds drag handles to rows. Indexes are positions in `data`. */
   onRowReorder?: (from: number, to: number) => void;
   getSubRows?: (row: Row) => Row[] | undefined;
-  /** Adds an Edit action that opens Row edit. A rejected promise keeps the row open and shows the error. */
   onRowSave?: (row: Row, changes: Partial<Row>) => void | Promise<void>;
-  /** Makes the first cell a link whose hit area covers the row. */
   getRowHref?: (row: Row) => string;
-  /** Makes the first cell a button whose hit area covers the row. */
   onRowClick?: (row: Row) => void;
-  /** Accepts files dragged onto a row. */
   onRowDrop?: (row: Row, files: File[]) => void;
-  /** Content for the pinned trailing actions cell. */
   actions?: (row: Row) => ReactNode;
   loading?: boolean;
   empty?: ReactNode;
   className?: string;
 }
 
-// dnd-kit's live region is a div; inside <table> it breaks the table roles.
 const dndAccessibility = {
   container: typeof document === 'undefined' ? undefined : document.body,
 };
@@ -335,9 +305,7 @@ function readLayout(key: string): Partial<TableState> {
 function writeLayout(key: string, state: TableState) {
   try {
     localStorage.setItem(storageKey(key), JSON.stringify(Object.fromEntries(tableLayoutKeys.map(k => [k, state[k]]))));
-  } catch {
-    // Storage can be full or blocked; the Layout then lasts for this visit only.
-  }
+  } catch {}
 }
 
 type Editing = {
@@ -347,11 +315,6 @@ type Editing = {
   saving?: boolean;
 };
 
-/**
- * A data table. Pass rows and column settings; it renders the header, body,
- * Toolbar, and footer, and runs sorting, filtering, grouping, selection,
- * paging, Row edit, and Layout changes for you.
- */
 export function Table<R extends RowData>(props: TableProps<R>) {
   const {
     data,
@@ -464,9 +427,7 @@ export function Table<R extends RowData>(props: TableProps<R>) {
     },
     globalFilterFn: 'includesString',
     groupedColumnMode: 'remove',
-    // The reset would use TanStack's empty default, closing every group on each search.
     autoResetExpanded: false,
-    // TanStack resets on every new state array (inline or URL state) and never in manual mode; setSlice resets instead.
     autoResetPageIndex: false,
     columnResizeMode: 'onChange',
     enableMultiSort: true,
@@ -477,7 +438,6 @@ export function Table<R extends RowData>(props: TableProps<R>) {
   });
 
   const rows = table.getRowModel().rows;
-  // getVisibleLeafColumns keeps the column order but ignores pinning; the header follows pinning.
   const leafColumns = [
     ...table.getStartVisibleLeafColumns(),
     ...table.getCenterVisibleLeafColumns(),
@@ -879,7 +839,6 @@ type PinOffsets = Record<string, number>;
 
 const PinOffsetsContext = createContext<PinOffsets>({});
 
-/** Sticky offsets from the real header cell widths, so columns without a set width pin in the right place. */
 function measurePinOffsets(cells: HTMLElement[]): PinOffsets {
   const offsets: PinOffsets = {};
   let start = 0;
@@ -1119,9 +1078,7 @@ interface BodyRowProps<R extends RowData> {
   byKey: Map<string, TableColumn<R>>;
   label: string;
   selectable: boolean;
-  /** `range` is true on Shift+click, to set every row since the last one picked. */
   onSelect: (checked: boolean, range: boolean) => void;
-  /** `undefined` hides the handle column; `false` shows it disabled. */
   reorder: boolean | undefined;
   editing: Editing | null;
   editable: boolean;

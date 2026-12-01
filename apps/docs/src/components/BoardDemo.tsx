@@ -357,7 +357,6 @@ const ruleColumns: BoardColumn[] = [
 const ruleOrder = ruleColumns.map(column => column.id);
 const lockedIds = new Set(['t2', 't7']);
 
-/** Cards move one column forward, or back to To do. Locked cards stay put. */
 export function BoardRules() {
   const [tasks, setTasks] = useState(() =>
     initialTasks.slice(0, 8).map((task, index) => ({ ...task, columnId: ruleOrder[index % 3]! })),

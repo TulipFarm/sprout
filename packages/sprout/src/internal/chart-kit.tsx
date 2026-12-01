@@ -22,7 +22,6 @@ import {
 } from 'recharts';
 import { cn } from './classes.js';
 
-/** Theme names a `ChartConfig` entry can color, and the selector each one uses. */
 const THEMES = { light: '', dark: '.dark' } as const;
 
 const INITIAL_DIMENSION = { width: 320, height: 200 } as const;
@@ -40,10 +39,6 @@ export type ChartConfig = Record<
 
 const cssKey = (key: string) => key.replace(/[^\w-]/g, '_');
 
-/**
- * The CSS variable a `ChartContainer` sets for one config key. Pass it as a
- * series `fill` or `stroke`, for example `fill={chartColor("tasks")}`.
- */
 export function chartColor(key: string) {
   return `var(--sprout-chart-color-${cssKey(key)})`;
 }
@@ -59,15 +54,9 @@ function useChart() {
 export type ChartContainerProps = ComponentProps<'div'> & {
   config: ChartConfig;
   children: ComponentProps<typeof ResponsiveContainer>['children'];
-  /** Size used before the container is measured, and on the server. */
   initialDimension?: { width: number; height: number };
 };
 
-/**
- * Sizes a Recharts chart to its box and turns `config` into series colors
- * and labels for the tooltip and legend. The box is 16:9 unless `className`
- * or `style` gives it a height.
- */
 export function ChartContainer({
   id,
   className,
@@ -89,10 +78,6 @@ export function ChartContainer({
   );
 }
 
-/**
- * Writes `--sprout-chart-color-<key>` for every colored config entry, with a
- * dark value for entries that pass `theme`. `ChartContainer` renders it.
- */
 export function ChartStyle({ id, config }: { id: string; config: ChartConfig }) {
   const colorConfig = Object.entries(config).filter(([, item]) => item.theme ?? item.color);
   if (!colorConfig.length) return null;
@@ -120,10 +105,6 @@ export function ChartStyle({ id, config }: { id: string; config: ChartConfig }) 
 
 export type ChartTooltipProps = ComponentProps<typeof Tooltip>;
 
-/**
- * Recharts' `Tooltip`, moving in 160ms. Pass `content={<ChartTooltipContent />}`.
- * It stays still when reduced motion is on.
- */
 export function ChartTooltip(props: ChartTooltipProps) {
   return <Tooltip animationDuration={160} {...props} />;
 }
@@ -137,14 +118,9 @@ export type ChartTooltipContentProps = ComponentProps<typeof Tooltip> &
     indicator?: ChartIndicator;
     nameKey?: string;
     labelKey?: string;
-    /** Formats each row's number, for example as currency. */
     valueFormatter?: ValueFormatter;
   } & Omit<DefaultTooltipContentProps<TooltipValueType, TooltipNameType>, 'accessibilityLayer'>;
 
-/**
- * The tooltip card: a label, then one row per series with its indicator,
- * config label, and value. Recharts passes `active`, `payload`, and `label`.
- */
 export function ChartTooltipContent({
   active,
   payload,
@@ -232,7 +208,6 @@ export function ChartTooltipContent({
   );
 }
 
-/** Recharts' `Legend`. Pass `content={<ChartLegendContent />}`. */
 export const ChartLegend = Legend;
 
 export type ChartLegendContentProps = ComponentProps<'div'> & {
@@ -240,7 +215,6 @@ export type ChartLegendContentProps = ComponentProps<'div'> & {
   nameKey?: string;
 } & DefaultLegendContentProps;
 
-/** A centered row of swatches and config labels, one per series. */
 export function ChartLegendContent({
   className,
   hideIcon = false,
@@ -293,40 +267,26 @@ function getPayloadConfigFromPayload(config: ChartConfig, payload: unknown, key:
   return configLabelKey in config ? config[configLabelKey] : config[key];
 }
 
-/** One series: its data key, legend and tooltip label, and color. */
 export type ChartSeries = { key: string; label: string; color: string };
 export type UsageSeries = ChartSeries;
 
-/** One data row: a category or label key plus a number per series key. */
 export type ChartRow = Record<string, number | string | null | undefined>;
 
-/** Turns a number into the text an axis tick or tooltip shows. */
 export type ValueFormatter = (value: number) => string;
 
 export const formatNumber: ValueFormatter = value => value.toLocaleString();
 
-/** The five chart colors, in order. */
 export const chartPalette = [1, 2, 3, 4, 5].map(step => `var(--sprout-chart-${step})`);
 
-/** The color for parts past the fifth, folded into one "N more" part. */
 export const chartOtherColor = 'var(--sprout-muted)';
 
-/** The palette color for a part, or the muted color past the fifth. */
 export const partColor = (index: number) => chartPalette[index] ?? chartOtherColor;
 
-/**
- * One of `steps` shades of `color`, mixed with the surface so it reads in
- * light and dark. Step 1 is lightest; the last step is `color` itself.
- */
 export const chartShade = (color: string, step: number, steps = 5) =>
   `color-mix(in oklab, ${color} ${Math.round((step / steps) * 100)}%, var(--sprout-surface))`;
 
 export type ChartPart = { name: string; value: number; fill: string };
 
-/**
- * Sorts rows by `value`, keeps the top `limit` as colored parts, and folds the
- * rest into one muted "N more" part.
- */
 export function foldParts(rows: ChartRow[], category: string, value: string, limit = chartPalette.length): ChartPart[] {
   const parts = rows
     .map(row => ({
@@ -352,15 +312,11 @@ export function foldParts(rows: ChartRow[], category: string, value: string, lim
   ];
 }
 
-/** A config entry per part, so the tooltip and legend show part names. */
 export const partConfig = (parts: ChartPart[]): ChartConfig =>
   Object.fromEntries(parts.map(part => [part.name, { label: part.name, color: part.fill }]));
 
-/** Shared props for every ready chart. */
 export interface ReadyChartProps {
-  /** Names the chart for screen readers. */
   title?: string;
-  /** Formats axis ticks and tooltip values, for example as currency. */
   valueFormatter?: ValueFormatter;
   className?: string;
 }
@@ -370,14 +326,11 @@ export const seriesConfig = (series: ChartSeries[]): ChartConfig =>
 
 export const tooltipCursor = { fill: 'var(--sprout-hover)' };
 
-/** Axis props every ready chart shares: no tick marks, no axis line. */
 export const quietAxis = { tickLine: false, axisLine: false } as const;
 
-/** Value axis bounds: from zero, or below it for negatives, up to `max` when given. */
 export const valueDomain = (max: number | undefined) =>
   max === undefined ? undefined : ([(low: number) => Math.min(0, low), max] as [(low: number) => number, number]);
 
-/** Evenly spaced value ticks from zero to `max`, such as 0, 2, 4, 6, 8, 10. */
 export const valueTicks = (max: number | undefined) => {
   if (max === undefined) return undefined;
   const scale = 10 ** Math.floor(Math.log10(max / 5));
@@ -390,14 +343,12 @@ export const valueTicks = (max: number | undefined) => {
   return step ? Array.from({ length: Math.round(max / step) + 1 }, (_, index) => +(index * step).toFixed(9)) : [0, max];
 };
 
-/** How series pile up: side by side, stacked, or stacked to 100%. */
 export type ChartStack = 'none' | 'stacked' | 'percent';
 
 export const stackOffset = (stack: ChartStack) => (stack === 'percent' ? ('expand' as const) : undefined);
 
 export const formatPercent: ValueFormatter = value => `${Math.round(value * 100)}%`;
 
-/** A short day label, like "Oct 17", for a `YYYY-MM-DD` string or a time. */
 export const dayLabel = (value: unknown, locale?: string) =>
   new Date(
     typeof value === 'number' || value instanceof Date ? value : `${String(value)}T00:00:00Z`,
@@ -407,10 +358,6 @@ export const dayLabel = (value: unknown, locale?: string) =>
     timeZone: 'UTC',
   });
 
-/**
- * Legend content listing every config entry, for charts whose marks are not
- * one series each. Pass it as `<ChartLegend content={configLegend(config)} />`.
- */
 export const configLegend = (config: ChartConfig) =>
   function ConfigLegend() {
     return (
@@ -424,7 +371,6 @@ export const configLegend = (config: ChartConfig) =>
     );
   };
 
-/** A bar shape that takes its color from the row's `fill`. */
 export const rowFillShape = (props: BarShapeProps) => (
   <Rectangle {...props} fill={(props.payload as { fill: string }).fill} />
 );

@@ -145,7 +145,6 @@ describe('Questionnaire in a real browser', () => {
     const badges = [...document.querySelectorAll('[data-active] [data-slot="questionnaire-choice-shortcut"]')].map(
       badge => badge.textContent,
     );
-    // Disabled choices get no shortcut badge.
     expect(badges).toEqual(['A', 'B']);
     (screen.getByRole('radio', { name: /Detailed answers/ }).element() as HTMLElement).focus();
     await userEvent.keyboard('a');

@@ -455,7 +455,6 @@ function MemberActionDialog({
   email: string;
   onDone: (message: string) => void;
   disabled?: boolean;
-  /** The row left the list, so the trigger unmounts and focus falls back to the heading. */
   gone?: boolean;
 }) {
   const [open, setOpen] = useState(false);

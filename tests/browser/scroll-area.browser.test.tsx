@@ -182,7 +182,6 @@ describe('ScrollArea in a real browser', () => {
       </Area>,
     );
     const empty = screen.getByTestId('empty').element();
-    // Sprout sets no box-sizing, so the 1px table border sits outside 10rem.
     expect(empty.clientHeight).toBe(160);
     await expect.poll(() => viewportOf(empty).tabIndex).toBe(-1);
     expect(bars(empty, 'vertical')).toBe(0);

@@ -7,20 +7,16 @@ import { stateClassName } from '../internal/classes.js';
 import { Button } from './button.js';
 import { Spinner } from './spinner.js';
 
-/** Toast types that `Toaster` gives an icon. Any other `type` shows no icon. */
 export const toastTypeNames = ['success', 'error', 'warning', 'info', 'loading'] as const;
 
 export type ToastType = (typeof toastTypeNames)[number];
 
 export type ToastManager = ReturnType<typeof ToastPrimitive.createToastManager>;
 
-/** Makes a toast manager you can call from anywhere, inside or outside React. */
 export const createToastManager = ToastPrimitive.createToastManager;
 
-/** Reads the nearest provider's toasts and its `add`, `update`, `close`, and `promise`. */
 export const useToastManager = ToastPrimitive.useToastManager;
 
-/** The shared manager that `Toaster` uses when you don't pass one. */
 export const toast: ToastManager = createToastManager();
 
 export type ToastProviderProps = ToastPrimitive.Provider.Props;
@@ -37,7 +33,6 @@ export function ToastPortal(props: ToastPortalProps) {
 
 export type ToastViewportProps = ToastPrimitive.Viewport.Props;
 
-/** The fixed region in the bottom corner that stacks toasts. Press F6 to focus it. */
 export function ToastViewport({ className, ...props }: ToastViewportProps) {
   return (
     <ToastPrimitive.Viewport
@@ -50,7 +45,6 @@ export function ToastViewport({ className, ...props }: ToastViewportProps) {
 
 export type ToastProps = ToastPrimitive.Root.Props;
 
-/** One toast in the stack. Pass the `toast` object from `useToastManager().toasts`. */
 export function Toast({ className, ...props }: ToastProps) {
   return (
     <ToastPrimitive.Root
@@ -99,10 +93,6 @@ export function ToastDescription({ className, ...props }: ToastDescriptionProps)
 
 export type ToastActionProps = ToastPrimitive.Action.Props;
 
-/**
- * A small outline button. It renders only when it has children, either its
- * own or the toast's `actionProps.children`.
- */
 export function ToastAction({
   className,
   render = <Button variant="outline" size="sm" />,
@@ -120,7 +110,6 @@ export function ToastAction({
 
 export type ToastCloseProps = ToastPrimitive.Close.Props;
 
-/** A ghost icon button labeled "Close toast". Its hit area extends 8px past the icon. */
 export function ToastClose({
   className,
   children,
@@ -176,14 +165,9 @@ function ToastList() {
 }
 
 export interface ToasterProps extends ToastProviderProps {
-  /** Defaults to the shared `toast` manager. Pass your own to isolate a region. */
   toastManager?: ToastProviderProps['toastManager'];
 }
 
-/**
- * A provider with a ready-made viewport. Each toast shows an icon for its
- * `type`, its title and description, an optional action, and a close button.
- */
 export function Toaster({ children, toastManager = toast, ...props }: ToasterProps) {
   return (
     <ToastProvider toastManager={toastManager} {...props}>

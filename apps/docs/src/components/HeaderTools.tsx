@@ -40,7 +40,6 @@ function write(key: string, value: string) {
 function SearchPalette() {
   const [open, setOpen] = useState(false);
   useEffect(() => {
-    // Window listener runs after document listeners, so the Command demo's own ⌘K wins on its page.
     const onKey = (event: KeyboardEvent) => {
       if (event.defaultPrevented) return;
       const typing = (event.target as HTMLElement | null)?.closest("input, textarea, [contenteditable='true']");

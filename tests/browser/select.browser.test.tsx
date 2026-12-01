@@ -54,7 +54,6 @@ function colorOf(token: string) {
 const listbox = () => page.getByRole('listbox');
 const content = () => document.querySelector<HTMLElement>('[data-slot="select-content"][data-open]')!;
 
-/** True when every child of `node` stays inside its left and right edges. */
 function fitsSideways(node: Element) {
   const box = node.getBoundingClientRect();
   return [...node.querySelectorAll('*')].every(child => {

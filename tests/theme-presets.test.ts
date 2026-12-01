@@ -33,7 +33,6 @@ describe('themes/tulipfarm.css', () => {
     light: block(css, `.light [data-sprout-theme='tulipfarm'] {`),
     dark: block(css, `.dark [data-sprout-theme='tulipfarm'] {`),
   };
-  // Products read these instead of keeping their own copies, so each mode must set them.
   const brand = [
     '--sprout-sidebar',
     '--sprout-popover',

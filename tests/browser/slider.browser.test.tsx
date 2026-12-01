@@ -67,7 +67,6 @@ describe('Slider in a real browser', () => {
     const track = box(part(range, 'slider-track'));
     expect(box(thumbBox('Range minimum')).x).toBeCloseTo(track.x, 0);
     expect(box(thumbBox('Range maximum')).right).toBeCloseTo(track.right, 0);
-    // The fill runs from the first thumb's center to the last thumb's center.
     expect(box(part(range, 'slider-range')).width).toBeCloseTo(track.width - 12, 0);
   });
 

@@ -44,7 +44,6 @@ const layouts = [
 ] as const;
 type Layout = (typeof layouts)[number]['value'];
 
-/* Each size shows the content Cloud pairs with it. */
 function SizeSample({ variant, size }: { variant: ToggleGroupVariant; size: ToggleGroupSize }) {
   if (size === 'sm')
     return (

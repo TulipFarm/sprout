@@ -78,7 +78,6 @@ const icons = {
   skill: <SparkleIcon size="sm" />,
 };
 
-// Local letter tiles stand in for page icons, so the docs never call an icon service.
 function tile(letter: string, fill: string) {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><rect width="20" height="20" rx="4" fill="${fill}"/><text x="10" y="14.5" font-family="system-ui,sans-serif" font-size="12" font-weight="600" fill="#fff" text-anchor="middle">${letter}</text></svg>`;
   return `data:image/svg+xml,${encodeURIComponent(svg)}`;
@@ -149,8 +148,6 @@ function KnowledgeDetails() {
   );
 }
 
-/* Model receipt: one tool, every status ------------------------------------ */
-
 export function ToolActivityReceipt() {
   const [status, setStatus] = useState<ToolActivityStatus>('running');
   return (
@@ -190,8 +187,6 @@ export function ToolActivityReceipt() {
     </Frame>
   );
 }
-
-/* Collapsible: every status, as in the internal playground -------------------- */
 
 export function ToolActivityStatuses() {
   const [active, setActive] = useState(true);
@@ -333,8 +328,6 @@ export function ToolActivityStatuses() {
   );
 }
 
-/* Transcript: a chat reply ---------------------------------------------------- */
-
 type ReplyStage = 'thinking' | 'searching' | 'reading' | 'settled' | 'attention';
 const replyStages: { value: ReplyStage; label: string }[] = [
   { value: 'thinking', label: 'Thinking, no tools yet' },
@@ -431,8 +424,6 @@ export function ToolActivityTranscript() {
   );
 }
 
-/* Stepper in an activity panel ------------------------------------------------ */
-
 const liveSteps: Omit<ToolActivityItem, 'status'>[] = [
   { id: 's1', label: 'Read the Q4 forecast table', visual: icons.table },
   { id: 's2', label: 'Searched the supplier inbox', visual: brand('gmail') },
@@ -499,7 +490,6 @@ export function ToolActivityStepper() {
     ...step,
     status: (working && index === count - 1 ? 'running' : 'completed') as ToolActivityStatus,
   }));
-  // Newest first, as the stream delivers them; the stepper shows them oldest first.
   const items = [...current.reverse(), ...older.slice().reverse()];
   const activityLabel = working ? current[0]?.label : null;
   return (
@@ -565,8 +555,6 @@ export function ToolActivityStepper() {
     </Frame>
   );
 }
-
-/* Recorded activity behind a result card -------------------------------------- */
 
 const recorded: (ToolActivityItem & { app: Brand | null })[] = [
   {
@@ -655,7 +643,6 @@ export function ToolActivityRecorded() {
             <Collapsible className="tool-demo-disclosure">
               <CollapsibleTrigger render={<Button variant="ghost" size="sm" />}>Activity details</CollapsibleTrigger>
               <CollapsibleContent>
-                {/* Records arrive oldest first; the stepper takes newest first. */}
                 <ToolActivity items={recorded.slice().reverse()} variant="stepper" />
               </CollapsibleContent>
             </Collapsible>
@@ -665,8 +652,6 @@ export function ToolActivityRecorded() {
     </Frame>
   );
 }
-
-/* Variants and empty states --------------------------------------------------- */
 
 export function ToolActivityVariants() {
   const [variant, setVariant] = useState<ToolActivityVariant>('collapsible');

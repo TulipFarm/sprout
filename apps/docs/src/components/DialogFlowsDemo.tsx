@@ -28,7 +28,6 @@ import {
 
 type Finish = (message: string) => void;
 
-/** A button that opens a controlled dialog and gets focus back when it closes. */
 function useOpener() {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLButtonElement>(null);
@@ -317,7 +316,6 @@ const compactionRows: [string, string][] = [
   ['Kept verbatim', 'Last 6 messages and 3 attached files: supplier-terms-v7.docx, rates.csv, onboarding.md'],
 ];
 
-/** Mounted only while open, like Cloud's chat compaction details. */
 function CompactionDialog({
   initial,
   finalFocus,
@@ -642,7 +640,6 @@ function SaveCopy({ finish }: { finish: Finish }) {
   const copying = status === 'copying';
   useEffect(() => {
     if (status !== 'copied') return;
-    // The submit button that had focus is gone; wait for the dialog to settle focus, then hand it to the result.
     const frame = requestAnimationFrame(() => openCopy.current?.focus());
     return () => cancelAnimationFrame(frame);
   }, [status]);
@@ -880,7 +877,6 @@ function MoveItems({ finish }: { finish: Finish }) {
   );
 }
 
-/** Opens on top of another dialog; Cloud renders it as a sibling. */
 function SharingDialog({
   file,
   onClose,
@@ -1003,7 +999,6 @@ function UseInChat({ finish }: { finish: Finish }) {
           onClose={granted => {
             setGranting(false);
             setAccess(granted);
-            // The review dialog reclaims focus when the stacked dialog closes; move it to the review after that.
             setTimeout(() => review.current?.focus());
           }}
         />
@@ -1280,7 +1275,6 @@ function CloseWorkspace({ finish }: { finish: Finish }) {
   );
 }
 
-/** Manage access swaps the details dialog for the sharing dialog, like Cloud's files page. */
 function Details() {
   const opener = useOpener();
   const [sharing, setSharing] = useState(false);

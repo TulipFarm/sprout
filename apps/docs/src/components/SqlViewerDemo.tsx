@@ -30,8 +30,6 @@ function Frame({
   );
 }
 
-/* Table documents shaped like the ones TulipFarm stores (format 3). */
-
 const sales = 'team-sales';
 const billing = 'team-billing';
 const groups = { [sales]: 'Sales', [billing]: 'Billing' };

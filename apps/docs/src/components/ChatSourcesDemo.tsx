@@ -38,8 +38,6 @@ function Frame({
   );
 }
 
-/* Playground: a reply whose knowledge citations are checked on open ------------ */
-
 type CheckResult = 'ready' | 'unavailable' | 'error';
 
 const checkChoices: { value: CheckResult; label: string }[] = [
@@ -50,7 +48,6 @@ const checkChoices: { value: CheckResult; label: string }[] = [
 
 const prefix = '#knowledge-citation=';
 
-// Sample passages keyed like Cloud's citation ids. Nothing is fetched.
 const passages: Record<string, { title: string; location: string; excerpt: string }> = {
   '3f2a9c1e-5b7d-4e8a-9c0f-1a2b3c4d5e6f:0': {
     title: 'Supplier onboarding checklist',
@@ -75,7 +72,6 @@ function labelText(children: ReactNode): string {
   return 'knowledge source';
 }
 
-/** A sample adapter in the shape of Cloud's KnowledgeCitation: it rechecks access on every open. */
 function SampleKnowledgeCitation({
   citationId,
   result,
@@ -157,8 +153,6 @@ export function ChatSourcesPlayground() {
   );
 }
 
-/* Every checked-citation state, as Cloud's playground shows them ---------------- */
-
 const stateChoices: { value: CitationStateKind; label: string }[] = [
   { value: 'idle', label: 'Idle' },
   { value: 'loading', label: 'Loading' },
@@ -216,8 +210,6 @@ export function ChatSourcesCitationStates() {
     </Frame>
   );
 }
-
-/* Numbered citations with the sources list ------------------------------------ */
 
 const vendorSources: ChatSource[] = [
   {
@@ -282,8 +274,6 @@ export function ChatSourcesEmpty() {
     </Frame>
   );
 }
-
-/* Long content wraps ------------------------------------------------------------ */
 
 const longSources: ChatSource[] = [
   {

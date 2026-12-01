@@ -39,7 +39,6 @@ function Status({ children }: { children: ReactNode }) {
   );
 }
 
-/** The application menu from Cloud's overlay playground, with the same local-only actions. */
 export function MenubarPlayground() {
   const [sidebar, setSidebar] = useState(true);
   const [density, setDensity] = useState('comfortable');
@@ -102,7 +101,6 @@ const recent = [
   'Supplier contacts.md',
 ];
 
-/** A document editor bar with icons, labels, inset rows, and both item variants. */
 export function MenubarEditor() {
   const [panels, setPanels] = useState<Record<string, boolean>>({
     outline: true,

@@ -6,7 +6,6 @@ import { SearchField } from '@tulipfarm/sprout/search-field';
 import DocsSelect from './DocsSelect';
 import '../styles/glass-banner-demo.css';
 
-// Sample data. The package draws the banner and chips only.
 const activity: { brand: Brand; text: string }[] = [
   { brand: 'gmail', text: 'Drafted 3 follow-ups' },
   { brand: 'slack', text: 'Answered in #support' },

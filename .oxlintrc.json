@@ -1,10 +1,12 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "plugins": ["typescript", "unicorn", "oxc", "react", "jsx-a11y"],
+  "jsPlugins": ["./tools/lint/no-comments.mjs"],
   "categories": {
     "correctness": "error"
   },
   "rules": {
+    "sprout/no-comments": "error",
     "jsx-a11y/anchor-has-content": "off",
     "jsx-a11y/aria-role": "off",
     "jsx-a11y/click-events-have-key-events": "off",

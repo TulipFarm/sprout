@@ -31,7 +31,6 @@ const any = (part: Part) => {
 
 function randomMonster(): MonsterAvatarConfig {
   const config = Object.fromEntries(order.map(part => [part, any(part)])) as unknown as MonsterAvatarConfig;
-  // Hats look best now and then, like in the presets.
   if (Math.random() < 0.5) config.hat = 'none';
   return config;
 }
@@ -39,7 +38,6 @@ function randomMonster(): MonsterAvatarConfig {
 const sizes = [24, 32, 48, 64, 96, 128];
 
 export function MonsterAvatarSizes() {
-  // Picked after hydration so the server and the browser render the same markup.
   const [config, setConfig] = useState<MonsterAvatarConfig>();
   useEffect(() => setConfig(randomMonster()), []);
   const cell = (size: number, animated = true) =>

@@ -38,11 +38,6 @@ function Status({ children }: { children: ReactNode }) {
   );
 }
 
-/**
- * Right-click has no keyboard equivalent in Base UI, so Shift + F10 and the
- * Menu key open a controlled dropdown with the same items, and focus
- * returns to the target when it closes.
- */
 function useKeyboardMenu() {
   const [open, setOpen] = useState(false);
   const returnFocus = useRef<HTMLElement | null>(null);
@@ -63,7 +58,6 @@ function useKeyboardMenu() {
   };
 }
 
-/* Cloud's playground: every part, with a keyboard fallback that shares the items. */
 export function ContextMenuPlayground() {
   const [checked, setChecked] = useState(false);
   const [view, setView] = useState('list');
@@ -250,7 +244,6 @@ function FileRow({ file, onResult }: { file: File; onResult: (text: string) => v
   );
 }
 
-/* Icon items, inset label, shortcuts, a submenu, a destructive item, and a locked row. */
 export function ContextMenuFiles() {
   const [result, setResult] = useState('');
   return (
@@ -286,7 +279,6 @@ const tasks: Record<(typeof columns)[number], string>[] = [
   },
 ];
 
-/* A table header menu: checkboxes stay open, radios pick one, the last column can't be hidden. */
 export function ContextMenuColumns() {
   const [shown, setShown] = useState<string[]>(['Name', 'Status', 'Owner', 'Due date']);
   const [density, setDensity] = useState('comfortable');

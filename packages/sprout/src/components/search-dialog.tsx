@@ -19,20 +19,13 @@ import {
 export interface SearchDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  /** Visually hidden dialog title. It also names the results combobox. */
   title: string;
-  /** Visually hidden description of what the search covers. */
   description: string;
   className?: string;
-  /** Where the portal renders. Defaults to `document.body`. */
   container?: DialogContentProps['container'];
   children: ReactNode;
 }
 
-/**
- * A wide search palette pinned near the top of the viewport. You filter and
- * group results yourself; arrow keys wrap and Enter opens the active item.
- */
 export function SearchDialog({
   open,
   onOpenChange,
@@ -66,13 +59,10 @@ export interface SearchInputProps {
   value: string;
   onValueChange: (value: string) => void;
   placeholder: string;
-  /** Accessible name of the search field. */
   label: string;
-  /** Accessible name of the trailing close button. */
   closeLabel?: string;
 }
 
-/** The search field with a leading magnifier and a trailing close button. */
 export function SearchInput({
   ref,
   value,
@@ -98,12 +88,10 @@ export function SearchInput({
 }
 
 export interface SearchFiltersProps {
-  /** Accessible name of the filter group. */
   label: string;
   children: ReactNode;
 }
 
-/** A row of toggle filters under the input. It scrolls sideways when narrow. */
 export function SearchFilters({ label, children }: SearchFiltersProps) {
   return (
     <div data-slot="search-filters" role="group" aria-label={label} className="sprout-search-filters">
@@ -119,7 +107,6 @@ export interface SearchFilterProps {
   children: ReactNode;
 }
 
-/** A pressable filter chip. */
 export function SearchFilter({ pressed, onPressedChange, icon, children }: SearchFilterProps) {
   return (
     <Toggle
@@ -136,12 +123,10 @@ export function SearchFilter({ pressed, onPressedChange, icon, children }: Searc
 }
 
 export interface SearchListProps {
-  /** Accessible name of the results listbox. */
   label: string;
   children: ReactNode;
 }
 
-/** The scrolling results area. It keeps a steady height so typing does not resize the dialog. */
 export function SearchList({ label, children }: SearchListProps) {
   return (
     <CommandList aria-label={label} className="sprout-search-list">
@@ -152,12 +137,10 @@ export function SearchList({ label, children }: SearchListProps) {
 
 export interface SearchGroupProps {
   heading: string;
-  /** Shown as a badge after the heading. A group with a count of `0` is not rendered. */
   count: number;
   children: ReactNode;
 }
 
-/** Results under a heading with a count. Groups after the first get a dashed divider. */
 export function SearchGroup({ heading, count, children }: SearchGroupProps) {
   if (count === 0) return null;
   return (
@@ -181,7 +164,6 @@ export interface SearchItemIconProps {
   children: ReactNode;
 }
 
-/** A muted icon tile for an item's `media`. */
 export function SearchItemIcon({ children }: SearchItemIconProps) {
   return (
     <span data-slot="search-item-icon" className="sprout-search-item-icon">
@@ -191,21 +173,15 @@ export function SearchItemIcon({ children }: SearchItemIconProps) {
 }
 
 export interface SearchItemProps {
-  /** Unique within the dialog. */
   value: string;
   onSelect: () => void;
-  /** Leading icon or avatar, centered in a 28px box. */
   media: ReactNode;
   title: string;
-  /** Muted text after the title, separated by a dot. */
   meta?: string | undefined;
-  /** A second muted line. */
   detail?: string | undefined;
-  /** Trailing hint such as a shortcut. It swaps for the Enter key while active. */
   trailing?: ReactNode;
 }
 
-/** One result. The active item shows an Enter key hint. */
 export function SearchItem({ value, onSelect, media, title, meta, detail, trailing }: SearchItemProps) {
   return (
     <CommandItem value={value} onSelect={() => onSelect()} className="sprout-search-item">
@@ -259,15 +235,12 @@ function tiles(media: ReactNode) {
 }
 
 export interface SearchEmptyProps {
-  /** One to three icons shown as fanned tiles over a faint grid. */
   media?: ReactNode;
   title: string;
   description: string;
-  /** A recovery action such as Clear search. */
   action?: ReactNode;
 }
 
-/** Fills the list when nothing matches and is announced as a status. */
 export function SearchEmpty({ media, title, description, action }: SearchEmptyProps) {
   return (
     <div data-slot="search-empty" role="status" className="sprout-search-empty">
@@ -289,7 +262,6 @@ export interface SearchFooterProps {
   children: ReactNode;
 }
 
-/** A tinted strip of keyboard hints. Hidden below 640px, where there is no keyboard to hint at. */
 export function SearchFooter({ children }: SearchFooterProps) {
   return (
     <footer data-slot="search-footer" className="sprout-search-footer">
@@ -303,7 +275,6 @@ export interface SearchHintProps {
   children: ReactNode;
 }
 
-/** A key and what it does. */
 export function SearchHint({ keys, children }: SearchHintProps) {
   return (
     <span data-slot="search-hint" className="sprout-search-hint">

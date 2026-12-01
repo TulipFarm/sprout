@@ -63,7 +63,6 @@ async function leave() {
   await expect.poll(card).toBeNull();
 }
 
-/** The card stays in the viewport and nothing inside spills sideways. */
 function contained(node: Element) {
   const box = node.getBoundingClientRect();
   const inside = [...node.querySelectorAll('*')].every(child => {

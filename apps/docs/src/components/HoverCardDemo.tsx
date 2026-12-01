@@ -8,10 +8,6 @@ import {
 } from '@tulipfarm/sprout/hover-card';
 import '../styles/hover-card-demo.css';
 
-/* ------------------------------------------------------------------ */
-/* Sample data                                                         */
-/* ------------------------------------------------------------------ */
-
 type Side = NonNullable<HoverCardContentProps['side']>;
 
 interface Person {
@@ -50,7 +46,6 @@ const people: Record<'top' | 'right' | 'bottom' | 'left', Person> = {
 
 const sides = ['top', 'right', 'bottom', 'left'] as const;
 
-/** Sample profile links stay on this page. */
 const stay = (event: MouseEvent) => event.preventDefault();
 
 function ProfileLink({ person, side }: { person: Person; side?: Side }) {
@@ -64,10 +59,6 @@ function ProfileLink({ person, side }: { person: Person; side?: Side }) {
     </HoverCard>
   );
 }
-
-/* ------------------------------------------------------------------ */
-/* Playground                                                          */
-/* ------------------------------------------------------------------ */
 
 export function HoverCardPlayground() {
   return (
@@ -86,10 +77,6 @@ export function HoverCardPlayground() {
     </section>
   );
 }
-
-/* ------------------------------------------------------------------ */
-/* In running text                                                     */
-/* ------------------------------------------------------------------ */
 
 export function HoverCardInText() {
   const alex = people.top;

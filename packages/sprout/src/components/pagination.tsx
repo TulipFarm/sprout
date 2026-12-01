@@ -33,13 +33,9 @@ export function PaginationItem({ className, ...props }: PaginationItemProps) {
 
 export interface PaginationLinkProps extends Omit<ComponentProps<'a'>, 'className'> {
   className?: string;
-  /** Marks the current page: outline style and `aria-current="page"`. */
   isActive?: boolean;
-  /** Any Sprout `Button` size. Page numbers default to `icon`. */
   size?: ButtonSize;
-  /** Sets `aria-disabled`, removes the link from the tab order, and blocks clicks. */
   disabled?: boolean;
-  /** Swap the `a` for a router link, as with Base UI `render`. */
   render?: ButtonProps['render'];
 }
 
@@ -60,7 +56,6 @@ export function PaginationLink({ className, isActive, size = 'icon', render, ...
 }
 
 export interface PaginationDirectionProps extends PaginationLinkProps {
-  /** Visible label. It is hidden below 640px, where only the chevron shows. */
   text?: string;
 }
 
@@ -94,7 +89,6 @@ export function PaginationNext({ className, text = 'Next', ...props }: Paginatio
 
 export type PaginationEllipsisProps = ComponentProps<'span'>;
 
-/** Marks skipped pages. It is hidden from screen readers. */
 export function PaginationEllipsis({ className, ...props }: PaginationEllipsisProps) {
   return (
     <span

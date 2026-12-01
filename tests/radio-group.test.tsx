@@ -49,7 +49,6 @@ describe('RadioGroup', () => {
     expect(html).toMatch(
       /aria-checked="true"[^>]*data-slot="radio-group-item"|data-slot="radio-group-item"[^>]*aria-checked="true"/,
     );
-    // Only the checked radio mounts its dot.
     expect(html.match(/data-slot="radio-group-indicator"/g)).toHaveLength(1);
     expect(html).toContain('class="sprout-radio-group-indicator"');
     expect(html).toContain('aria-disabled="true"');
@@ -131,7 +130,6 @@ describe('RadioGroup', () => {
     expect(css).toContain('prefers-reduced-motion: no-preference');
     expect(css).toContain('forced-colors: active');
     expect(css).toMatch(/\.sprout-radio-group-indicator \{[^}]*width: 8px;/);
-    // Field offsets the dot by 2px; this file must not reset its margin.
     expect(css).not.toMatch(/margin:/);
     expect(css).not.toMatch(/#[0-9a-f]{3,8}\b/i);
   });

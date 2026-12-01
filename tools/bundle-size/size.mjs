@@ -21,8 +21,6 @@ function sizes(buffer) {
   };
 }
 
-// Measures what a consumer loads up front for each entry: minified, peer deps
-// external, lazy import() chunks (shiki languages) left out.
 export async function measure(packageDir = path.join(root, 'packages/sprout')) {
   const pkg = JSON.parse(await readFile(path.join(packageDir, 'package.json'), 'utf8'));
   const entries = Object.entries(pkg.exports)

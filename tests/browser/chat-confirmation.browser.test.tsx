@@ -25,7 +25,6 @@ const states: ConfirmationState[] = [
   { kind: 'cancelled' },
 ];
 
-/** A card that submits on decision and settles when the test calls `finish`. */
 function Live({ onSubmit }: { onSubmit: (finish: () => void) => void }) {
   const [state, setState] = useState<ConfirmationState>({ kind: 'pending' });
   const decide = (decision: ChatConfirmationDecision) => {
@@ -62,7 +61,6 @@ function All() {
 
 const card = () => document.querySelector<HTMLElement>('[data-slot="chat-confirmation"]')!;
 
-/** Tabs from the top of the page, whatever the previous test left focused. */
 async function tabFromStart() {
   const start = document.createElement('button');
   document.body.prepend(start);

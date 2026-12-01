@@ -43,7 +43,6 @@ import '../styles/state-panel-samples-demo.css';
 
 type Icon = ComponentType<{ size?: number }>;
 
-// Sample adapter: a table definition like the one the Rows page receives.
 const suppliers = {
   label: 'Suppliers',
   fields: ['Name', 'Contact email', 'Payment terms', 'Region'],

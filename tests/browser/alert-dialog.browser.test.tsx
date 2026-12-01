@@ -68,7 +68,6 @@ const dialog = () => page.getByRole('alertdialog');
 const popup = () => document.querySelector<HTMLElement>('[data-slot="alert-dialog-content"]')!;
 const slot = (name: string) => popup().querySelector<HTMLElement>(`[data-slot="${name}"]`)!;
 
-/** Dialog stays inside the viewport and nothing inside it overflows sideways. */
 function fits(node: HTMLElement) {
   const box = node.getBoundingClientRect();
   const inside = [...node.querySelectorAll('*')].every(child => {

@@ -7,7 +7,6 @@ import { axeViolations, setTheme, settle, themes } from './support.js';
 const fixture = () => page.getByTestId('business').element();
 const variant = (name: string) => fixture().querySelector<HTMLElement>(`[data-variant="${name}"]`)!;
 
-/** Waits until every Recharts chart has drawn its marks. */
 async function drawn() {
   await expect
     .poll(() =>
@@ -65,9 +64,7 @@ describe('Business charts in a real browser', () => {
     ].map(tick => tick.textContent);
     expect(ticks.length).toBeGreaterThan(1);
     for (const tick of ticks) expect(tick).toMatch(/^[A-Z][a-z]{2} \d+$/);
-    // 2 tasks × 2rem + 5rem for axis and legend.
     expect(variant('timeline').getBoundingClientRect().height).toBeCloseTo(144, 0);
-    // 3 steps × 2.5rem + 1rem.
     expect(variant('funnel').getBoundingClientRect().height).toBeCloseTo(136, 0);
   });
 

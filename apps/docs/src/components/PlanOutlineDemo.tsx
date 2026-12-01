@@ -58,8 +58,6 @@ function Canvas({ tab, children, narrow }: { tab: string; children: ReactNode; n
   );
 }
 
-/* A sample adapter: a saved plan as Cloud's server returns it, flattened ---- */
-
 type Lifecycle = 'draft' | 'active' | 'waiting' | 'paused' | 'stopped' | 'completed' | 'verified' | 'failed';
 
 const lifecycleChoices: { value: Lifecycle; label: string }[] = [
@@ -402,8 +400,6 @@ export function PlanOutlinePlayground() {
   );
 }
 
-/* Every mark and tone, as Cloud's internal playground shows them ------------- */
-
 const markTasks: PlanOutlineTask[] = [
   {
     id: 'mark-pending',
@@ -513,8 +509,6 @@ export function PlanOutlineMarks() {
   );
 }
 
-/* Nested groups --------------------------------------------------------------- */
-
 const nested: PlanOutlineTask[] = [
   {
     id: 'nest-intake',
@@ -609,8 +603,6 @@ export function PlanOutlineNested() {
     </Frame>
   );
 }
-
-/* Notice, requirement checks, and a stale plan -------------------------------- */
 
 const prerequisites = [
   {
@@ -712,8 +704,6 @@ export function PlanOutlineNotices() {
   );
 }
 
-/* Viewer without control: waiting labels for someone else ---------------------- */
-
 export function PlanOutlineViewer() {
   return (
     <Frame
@@ -727,8 +717,6 @@ export function PlanOutlineViewer() {
     </Frame>
   );
 }
-
-/* Loading, error, unavailable, and empty ---------------------------------------- */
 
 type Load = 'loading' | 'error' | 'unavailable' | 'empty';
 
@@ -788,8 +776,6 @@ export function PlanOutlineStates() {
     </Frame>
   );
 }
-
-/* Long content wraps ------------------------------------------------------------- */
 
 const longTasks: PlanOutlineTask[] = [
   {

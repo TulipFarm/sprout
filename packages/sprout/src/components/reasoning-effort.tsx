@@ -12,9 +12,7 @@ const DRAG_W = 33.6;
 const REST_H = 27.2;
 const EDGE_PAD = (HEIGHT - REST_H) / 2;
 const SHOULDER = 23.572;
-/** Space from each label edge to the foot of the shoulder. */
 const TEXT_SIDE = 20;
-/** How far the outer foot walks down the end cap once it passes the crown. */
 const PHI_MAX = 0.6;
 const PHI_REACH = 36;
 
@@ -77,8 +75,6 @@ function shellGeom(cx: number, plateauW: number) {
     }
   }
 
-  // A tilted shoulder is shorter in x, which would pull the label onto the
-  // outer edge. Grow the plateau inward by that loss and keep the label with it.
   const insetL = phiL > 0 ? SHOULDER * (1 - Math.cos(phiL)) : 0;
   const insetR = phiR > 0 ? SHOULDER * (1 - Math.cos(phiR)) : 0;
   topR += insetL;
@@ -87,7 +83,6 @@ function shellGeom(cx: number, plateauW: number) {
   return { topL, topR, phiL, phiR, insetL, insetR };
 }
 
-/** One shoulder curve. `phi` tilts the foot onto the cap tangent; 0 is flat. */
 function shoulderCmds(footX: number, footY: number, platX: number, platY: number, phi: number, dir: 1 | -1) {
   const xScale = Math.abs(platX - footX) / SHOULDER;
   const yScale = Math.max(0.001, (footY - platY) / 20);
@@ -109,7 +104,6 @@ function shoulderCmds(footX: number, footY: number, platX: number, platY: number
   return `C${fmt(c4)} ${fmt(c3)} ${fmt(p1)}C${fmt(c2)} ${fmt(c1)} ${fmt(p0)}`;
 }
 
-/** One outline: the pill, with the label bump grown out of its top edge. */
 function shellPath(cx: number, open: number, plateauW: number) {
   const trackTop = BUMP_H;
   const trackBot = BUMP_H + HEIGHT;
@@ -180,29 +174,15 @@ function useTween(target: number, duration: number, delay = 0) {
 }
 
 export interface ReasoningEffortProps {
-  /** Level names from lowest to highest effort. Each one gets a tick. */
   levels: readonly string[];
-  /** Index of the chosen level in `levels`. */
   value: number;
-  /** Called with the new index on drag, click, or key press. */
   onValueChange: (index: number) => void;
-  /**
-   * Bold text before the level name in the bubble shown while dragging,
-   * such as the model name.
-   */
   label?: string | undefined;
-  /** Names the slider. Defaults to "Reasoning effort". */
   'aria-label'?: string | undefined;
-  /** Points at visible text that names the slider, instead of `aria-label`. */
   'aria-labelledby'?: string | undefined;
   className?: string | undefined;
 }
 
-/**
- * A pill-shaped slider that picks one of a few effort levels. While dragging,
- * a bubble grows out of the track and shows `label` and the level name.
- * Release snaps the thumb to the nearest level.
- */
 export function ReasoningEffort({
   levels,
   value,

@@ -32,8 +32,6 @@ function Frame({
   );
 }
 
-/* Playground: a plan the agent works through -------------------------------- */
-
 const cleanup = [
   {
     id: 'find',
@@ -111,8 +109,6 @@ export function ChatPlanPlayground() {
   );
 }
 
-/* Every step state, as Cloud's playground shows them ------------------------ */
-
 const gardenPlan: ChatPlanStep[] = [
   {
     id: 'one',
@@ -149,8 +145,6 @@ export function ChatPlanEmpty() {
     </Frame>
   );
 }
-
-/* In the canvas: a to-do result beside the chat ----------------------------- */
 
 const launch: ChatPlanStep[] = [
   {
@@ -190,8 +184,6 @@ export function ChatPlanCanvas() {
     </Frame>
   );
 }
-
-/* Long content wraps --------------------------------------------------------- */
 
 const longPlan: ChatPlanStep[] = [
   {

@@ -56,23 +56,17 @@ export const chatInputStatusNames = ['idle', 'streaming'] as const;
 
 export type ChatInputReferenceKind = (typeof chatInputReferenceKindNames)[number];
 export type ChatInputStatus = (typeof chatInputStatusNames)[number];
-/** A tagged agent, skill, or file as stored in the message. */
 export type ChatInputReference = ChatReferenceDetail;
-/** What the app knows about a tagged item: its `media`, and for files, the `file` to peek at and open. */
 export type ChatInputResolvedReference = ChatReferenceResolved;
 
-/** One row in the `@`, `/`, or `#` panel. Picking it drops a chip into the message. */
 export interface ChatInputSuggestion {
   id: string;
   label: string;
   description?: string | undefined;
-  /** A 16px icon, file icon, brand glyph, or small avatar. */
   media?: ReactNode;
-  /** For `#` files. Its chip peeks at the file on hover and opens it in `FileViewer` on click. */
   file?: ViewableFile | undefined;
 }
 
-/** Returns the rows that match what follows the trigger. It may be async. */
 export type ChatInputSource = (query: string) => ChatInputSuggestion[] | Promise<ChatInputSuggestion[]>;
 
 export interface ChatInputAction {
@@ -88,64 +82,43 @@ export interface ChatInputOption {
   label: string;
   description?: string | undefined;
   icon?: ReactNode;
-  /** Modes only. Any CSS color; tints the box border, chip, and menu icon while on. */
   color?: string | undefined;
 }
 
-/** An app or service named in the message, such as Slack. Typing its name shows it as a chip. */
 export type ChatInputIntegration = RichTextKeyword;
 
-/** A model in the picker. Give `speed`, `quality`, and `cost` numbers to show the meters. */
 export type ChatInputModel = ModelSelectorModel;
 
 export interface ChatInputPrompt {
   id: string;
   label: string;
   icon?: ReactNode;
-  /** The text put in the message. Defaults to `label`. */
   prompt?: string | undefined;
 }
 
 export interface ChatInputProps {
   value: RichTextValue;
   onValueChange: (value: RichTextValue) => void;
-  /** Runs on Enter, Cmd or Ctrl+Enter, and the send button, only when the message has content. */
   onSend: () => void;
-  /** Shown in place of send while `status` is `streaming`. */
   onStop?: (() => void) | undefined;
-  /** `streaming` swaps send for stop and shows `streamingPlaceholder`. */
   status?: ChatInputStatus | undefined;
   placeholder?: string | undefined;
   streamingPlaceholder?: string | undefined;
-  /** Lines the empty message shows before it grows. Pass `1` once a conversation has started to give the messages more room. */
   minRows?: number | undefined;
   disabled?: boolean | undefined;
-  /** Accessible name of the form. Defaults to `Message`. */
   label?: string | undefined;
-  /** `@` opens these. Leave unset to turn the trigger off. */
   agents?: ChatInputSource | undefined;
-  /** `/` opens these. */
   skills?: ChatInputSource | undefined;
-  /** `#` opens these. */
   files?: ChatInputSource | undefined;
-  /** Names typed in the message show as chips with an icon. Read the mentioned ones with `findKeywords`. */
   integrations?: readonly ChatInputIntegration[] | undefined;
-  /**
-   * Looks up a tagged agent, skill, or file the user didn't pick in this session, such as one in a restored
-   * draft. Picked items already use their suggestion's `media` and `file`.
-   */
   resolveReference?: ((reference: ChatInputReference) => ChatInputResolvedReference | undefined) | undefined;
-  /** Adds Connect to a disconnected integration's hint. */
   onConnectIntegration?: ((integration: ChatInputIntegration) => void) | undefined;
-  /** Runs with the account id picked from an integration's Switch menu. Return a promise to show a pending state. */
   onIntegrationAccountChange?:
     | ((integration: ChatInputIntegration, accountId: string) => void | Promise<unknown>)
     | undefined;
   attachments?: AttachmentFile[] | undefined;
   onRemoveAttachment?: ((id: string) => void) | undefined;
-  /** The `+` menu, such as upload from computer, Google Drive, or a URL. */
   attachActions?: ChatInputAction[] | undefined;
-  /** The modes menu, such as Plan, Deep research, or Learning. One mode at a time. */
   modes?: ChatInputOption[] | undefined;
   mode?: string | null | undefined;
   onModeChange?: ((mode: string | null) => void) | undefined;
@@ -155,7 +128,6 @@ export interface ChatInputProps {
   models?: ChatInputModel[] | undefined;
   model?: string | undefined;
   onModelChange?: ((model: string) => void) | undefined;
-  /** Starter chips under an empty message. A click fills the message. */
   prompts?: ChatInputPrompt[] | undefined;
   onPromptSelect?: ((prompt: ChatInputPrompt) => void) | undefined;
   className?: string | undefined;
@@ -337,7 +309,6 @@ function triggerExtension(
   });
 }
 
-/** A chip that wraps onto two lines anchors its card to the first line, not the box around both. */
 function firstLine(element: HTMLElement) {
   return { getBoundingClientRect: () => element.getClientRects()[0] ?? element.getBoundingClientRect() };
 }
@@ -424,11 +395,6 @@ function OptionPicker({
   );
 }
 
-/**
- * A chat message box on `RichTextEditor`. `@` tags agents, `/` adds skills,
- * and `#` adds files. The bar holds attach and mode menus, a project picker,
- * a model picker, and send or stop. Starter prompts sit under an empty box.
- */
 export function ChatInput({
   value,
   onValueChange,
@@ -491,7 +457,6 @@ export function ChatInput({
       description: anchor.dataset.description,
     });
     const resolved = picked.get(`${reference.kind}:${reference.id}`) ?? resolveReference?.(reference);
-    // Only a file the app can open looks clickable.
     if (reference.kind === 'file') anchor.toggleAttribute('data-openable', !!resolved?.file);
     return { anchor, reference, resolved };
   };
@@ -500,13 +465,10 @@ export function ChatInput({
     clearTimeout(referenceTimer.current);
     if (next && referenceHover(next.reference, next.resolved)) {
       const show = () => setReferenceHint(current => (current?.anchor === next.anchor ? current : next));
-      // A file peek loads the file, so it waits for the pointer to settle, like an attachment chip.
       if (referenceHover(next.reference, next.resolved) === 'peek' && referenceHint?.anchor !== next.anchor)
         referenceTimer.current = setTimeout(show, 300);
       else show();
-    }
-    // A short delay lets the pointer move between neighbouring chips without a flicker.
-    else referenceTimer.current = setTimeout(() => setReferenceHint(null), 80);
+    } else referenceTimer.current = setTimeout(() => setReferenceHint(null), 80);
   };
   const openReference = (target: EventTarget | null) => {
     const file = referenceAt(target)?.resolved?.file;
@@ -532,7 +494,6 @@ export function ChatInput({
         .filter(kind => sources[kind].current)
         .map(kind => triggerExtension(kind, sources[kind], setPanel, picked)),
     ],
-    // Sources are refs, so only adding or removing a trigger rebuilds the editor.
     [enabled],
   );
   const streaming = status === 'streaming';
@@ -544,7 +505,6 @@ export function ChatInput({
 
   useLayoutEffect(() => {
     const bounds = form.current?.getBoundingClientRect();
-    // Near the top of a short screen there's no room above, so the panel opens below.
     if (panel && bounds) setPanelBelow(bounds.top < 320 && window.innerHeight - bounds.bottom > bounds.top);
   }, [panelOpen]);
 

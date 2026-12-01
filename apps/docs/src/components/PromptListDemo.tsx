@@ -59,9 +59,6 @@ function Panel({ caption, children }: { caption: string; children: ReactNode }) 
   );
 }
 
-/* Sample recommendations, shaped like the ones the chat start screen gets.
-   The adapter below turns them into Prompt List rows. */
-
 type Destination = 'integrations' | 'files' | 'members';
 type Source = 'google' | 'github' | 'slack';
 type Recommendation = {
@@ -270,8 +267,6 @@ function rows(recommendations: Recommendation[]): PromptListItem[] {
   });
 }
 
-/* The chat start screen: tasks, more tasks, setup, and the load states ---- */
-
 type Feed = 'ready' | 'fallback' | 'loading' | 'updating' | 'error' | 'offline';
 const feedChoices: { value: Feed; label: string }[] = [
   { value: 'ready', label: 'Saved recommendations' },
@@ -449,8 +444,6 @@ export function PromptListStartingTasks() {
   );
 }
 
-/* Title shown or hidden ---------------------------------------------------- */
-
 export function PromptListTitles() {
   const [picked, setPicked] = useState('Nothing chosen yet.');
   const pick = (id: string) => setPicked(`Chose ${id}.`);
@@ -470,8 +463,6 @@ export function PromptListTitles() {
     </Frame>
   );
 }
-
-/* Brands ------------------------------------------------------------------- */
 
 const brandRows: PromptListItem[] = [
   { id: 'process', label: 'Write down a business process', icon: <NoteIcon /> },
@@ -507,8 +498,6 @@ export function PromptListBrands() {
   );
 }
 
-/* Disabled while a message sends ------------------------------------------- */
-
 export function PromptListDisabled() {
   return (
     <Frame id="disabled" title="Disabled" note="Every row locks while a message is sending">
@@ -523,8 +512,6 @@ export function PromptListDisabled() {
     </Frame>
   );
 }
-
-/* Long labels in a narrow column ------------------------------------------- */
 
 const longRows: PromptListItem[] = [
   {
@@ -555,8 +542,6 @@ export function PromptListLongLabels() {
     </Frame>
   );
 }
-
-/* Playground: fictional starter prompts ------------------------------------ */
 
 const fictional: PromptListItem[] = [
   { id: 'notes', label: 'Summarize garden notes', icon: <DocumentTextIcon /> },

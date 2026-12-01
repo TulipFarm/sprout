@@ -12,33 +12,16 @@ export type ComboboxProps<Value, Multiple extends boolean | undefined = false> =
   Multiple
 >;
 
-/**
- * Holds the value, the typed query, and the open state. It takes every Base
- * UI combobox root prop, including `items`, `multiple`, `value`,
- * `defaultValue`, `onValueChange`, `filter`, `disabled`, and `name`. Pass
- * `items` so the list can filter and `ComboboxEmpty` knows when nothing
- * matches.
- */
 export const Combobox = ComboboxPrimitive.Root;
 
 export type ComboboxValueProps = ComboboxPrimitive.Value.Props;
 
-/**
- * Renders the chosen value. Pass a function as children to turn the value
- * into chips or a label, for example `(values) => values.map(...)`.
- */
 export function ComboboxValue(props: ComboboxValueProps) {
   return <ComboboxPrimitive.Value data-slot="combobox-value" {...props} />;
 }
 
 export type ComboboxTriggerProps = ComboboxPrimitive.Trigger.Props;
 
-/**
- * Opens the list. With no children it is an icon button named “Show
- * options”. With children, such as a `ComboboxValue`, it shows them before
- * the chevron; render it as a `Button` with `render` for a picker that keeps
- * its search field inside the list.
- */
 export function ComboboxTrigger({ className, children, ...props }: ComboboxTriggerProps) {
   return (
     <ComboboxPrimitive.Trigger
@@ -68,25 +51,12 @@ function ComboboxClear({ className, ...props }: ComboboxPrimitive.Clear.Props) {
 }
 
 export interface ComboboxInputProps extends Omit<ComboboxPrimitive.Input.Props, 'className' | 'size'> {
-  /** Classes for the surrounding `InputGroup`. */
   className?: string;
-  /** `sm` is 28px, `md` is 32px (`--sprout-control-height`), and `lg` is 36px. */
   size?: InputGroupSize | null;
-  /** Shows the chevron button that opens the list. On by default. */
   showTrigger?: boolean;
-  /**
-   * Shows a clear button once there is a value. It replaces the chevron
-   * while it shows.
-   */
   showClear?: boolean;
 }
 
-/**
- * A search field in a Sprout `InputGroup`. Typing filters the list; the
- * arrow keys, Enter, and Escape work as in a native list box. `className`
- * goes on the group; children are added after the addon, for example an
- * inline-start `InputGroupAddon` with an icon.
- */
 export function ComboboxInput({
   className,
   children,
@@ -124,12 +94,6 @@ type PositionerProps = Pick<
 
 export interface ComboboxContentProps extends ComboboxPrimitive.Popup.Props, PositionerProps {}
 
-/**
- * The list surface. It renders its own portal and positioner, opens below
- * the field lined up to its start, and is at least as wide as the field.
- * Pass `anchor` from `useComboboxAnchor` to line it up with a whole chips
- * field instead of the text input.
- */
 export function ComboboxContent({
   className,
   side = 'bottom',
@@ -163,7 +127,6 @@ export function ComboboxContent({
 
 export type ComboboxListProps = ComboboxPrimitive.List.Props;
 
-/** Holds the items. Pass a function as children to render each filtered item. */
 export function ComboboxList({ className, ...props }: ComboboxListProps) {
   return (
     <ComboboxPrimitive.List
@@ -176,7 +139,6 @@ export function ComboboxList({ className, ...props }: ComboboxListProps) {
 
 export type ComboboxItemProps = ComboboxPrimitive.Item.Props;
 
-/** One choice. Long text wraps. A check mark shows when it is chosen. */
 export function ComboboxItem({ className, children, ...props }: ComboboxItemProps) {
   return (
     <ComboboxPrimitive.Item
@@ -194,7 +156,6 @@ export function ComboboxItem({ className, children, ...props }: ComboboxItemProp
 
 export type ComboboxGroupProps = ComboboxPrimitive.Group.Props;
 
-/** Groups related items. Pass `items` and a `ComboboxCollection` to filter inside it. */
 export function ComboboxGroup({ className, ...props }: ComboboxGroupProps) {
   return (
     <ComboboxPrimitive.Group
@@ -207,7 +168,6 @@ export function ComboboxGroup({ className, ...props }: ComboboxGroupProps) {
 
 export type ComboboxLabelProps = ComboboxPrimitive.GroupLabel.Props;
 
-/** A small muted heading that names a `ComboboxGroup`. */
 export function ComboboxLabel({ className, ...props }: ComboboxLabelProps) {
   return (
     <ComboboxPrimitive.GroupLabel
@@ -220,18 +180,12 @@ export function ComboboxLabel({ className, ...props }: ComboboxLabelProps) {
 
 export type ComboboxCollectionProps = ComboboxPrimitive.Collection.Props;
 
-/** Renders the filtered items of the surrounding group with a function child. */
 export function ComboboxCollection(props: ComboboxCollectionProps) {
   return <ComboboxPrimitive.Collection data-slot="combobox-collection" {...props} />;
 }
 
 export type ComboboxEmptyProps = ComboboxPrimitive.Empty.Props;
 
-/**
- * Shows its children only when no item matches, and announces them to
- * screen readers. Keep it mounted; it takes no space while the list has
- * items.
- */
 export function ComboboxEmpty({ className, ...props }: ComboboxEmptyProps) {
   return (
     <ComboboxPrimitive.Empty
@@ -255,15 +209,9 @@ export function ComboboxSeparator({ className, ...props }: ComboboxSeparatorProp
 }
 
 export interface ComboboxChipsProps extends ComboboxPrimitive.Chips.Props {
-  /** `sm` is 28px, `md` is 32px (`--sprout-control-height`), and `lg` is 36px. It is a minimum: chips wrap onto more rows. */
   size?: InputGroupSize | null;
 }
 
-/**
- * The bordered field for `multiple` comboboxes. Put a `ComboboxValue` that
- * renders `ComboboxChip`s and a `ComboboxChipsInput` inside it. Arrow left
- * and right move between chips; Backspace removes one.
- */
 export function ComboboxChips({ className, size, ...props }: ComboboxChipsProps) {
   const scale = size ?? 'md';
   return (
@@ -280,11 +228,9 @@ export function ComboboxChips({ className, size, ...props }: ComboboxChipsProps)
 }
 
 export interface ComboboxChipProps extends ComboboxPrimitive.Chip.Props {
-  /** Shows the × button that removes the chip. On by default. */
   showRemove?: boolean;
 }
 
-/** One chosen value inside `ComboboxChips`. */
 export function ComboboxChip({ className, children, showRemove = true, ...props }: ComboboxChipProps) {
   return (
     <ComboboxPrimitive.Chip
@@ -309,7 +255,6 @@ export function ComboboxChip({ className, children, showRemove = true, ...props 
 
 export type ComboboxChipsInputProps = ComboboxPrimitive.Input.Props;
 
-/** The text input that sits after the chips and fills the rest of the row. */
 export function ComboboxChipsInput({ className, ...props }: ComboboxChipsInputProps) {
   return (
     <ComboboxPrimitive.Input
@@ -320,7 +265,6 @@ export function ComboboxChipsInput({ className, ...props }: ComboboxChipsInputPr
   );
 }
 
-/** A ref for `ComboboxChips` to pass as `ComboboxContent`’s `anchor`. */
 export function useComboboxAnchor() {
   return useRef<HTMLDivElement | null>(null);
 }

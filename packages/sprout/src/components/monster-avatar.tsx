@@ -66,12 +66,10 @@ export const monsterAvatarParts = {
   item: items,
 } as const;
 
-/** Ready-made characters, one per kind of agent. */
 export const monsterAvatarPresets: readonly { name: string; config: MonsterAvatarConfig }[] = presets;
 
 const pick = <T,>(list: readonly T[], value: number) => list[value % list.length]!;
 
-/** A stable character for an agent id. */
 export function monsterAvatar(agentId: string): MonsterAvatarConfig {
   const h = hash(agentId);
   const h2 = hash(`${agentId}:monster`);
@@ -82,13 +80,11 @@ export function monsterAvatar(agentId: string): MonsterAvatarConfig {
     ears: pick(ears, h >>> 9),
     eyes: pick(eyes, h >>> 14),
     mouth: pick(mouths, h >>> 19),
-    // Most monsters go bareheaded, so hats stay special.
     hat: h2 % 3 === 0 ? pick(hats, h2 >>> 3) : 'none',
     item: pick(items.slice(1), h2 >>> 11),
   };
 }
 
-// The view box leaves room for tall hats and long items around the 128 grid.
 const box = { x: -4, y: -8, size: 136 };
 const percent = (value: number, start: number) => `${Math.round(((value - start) / box.size) * 1000) / 10}%`;
 const origin = (x: number, y: number) => `${percent(x, box.x)} ${percent(y, box.y)}`;
@@ -123,7 +119,6 @@ function layers(config: MonsterAvatarConfig): Layers {
   const hat = hatParts[config.hat];
   const item = itemParts[config.item];
   if (!hat || !item) throw new Error(`Unknown monster avatar: ${key}`);
-  // Hats and ears sit on the head; the face sits a little lower.
   const dy = body.top - 30;
   const [fx, fy] = body.face;
   const head = `transform="translate(${body.cx} ${dy}) scale(${body.sx} 1) translate(-64 0)"`;
@@ -166,20 +161,17 @@ function layers(config: MonsterAvatarConfig): Layers {
 const svg = (content: string, attributes = '') =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${box.x} ${box.y} ${box.size} ${box.size}"${attributes}><g ${strokes}>${content}</g></svg>`;
 
-/** The whole character as one still SVG string, for images and exports. */
 export function monsterAvatarSvg(config: MonsterAvatarConfig) {
   const l = layers(config);
   return svg(l.back + l.wave + l.body + l.eyes + l.hat + l.item);
 }
 
-/** A still `data:` URL of the character. Needs no network. */
 export function monsterAvatarSrc(config: MonsterAvatarConfig) {
   return `data:image/svg+xml,${encodeURIComponent(monsterAvatarSvg(config))}`;
 }
 
 let observer: IntersectionObserver | undefined;
 
-// One observer for every avatar pauses animation while it is off screen.
 function watch(element: Element) {
   if (typeof IntersectionObserver === 'undefined') return () => {};
   observer ??= new IntersectionObserver(entries => {
@@ -191,15 +183,10 @@ function watch(element: Element) {
 
 export interface MonsterAvatarProps
   extends Omit<HTMLAttributes<HTMLSpanElement>, 'children' | 'color'>, Partial<MonsterAvatarConfig> {
-  /** Picks a stable character. Part props override it. */
   agentId?: string | undefined;
-  /** Starts from a full character, such as one of `monsterAvatarPresets`. */
   config?: MonsterAvatarConfig | undefined;
-  /** Width and height in pixels. */
   size?: number | undefined;
-  /** Breathing, blinking and item motion. Off for reduced motion. */
   animated?: boolean | undefined;
-  /** Accessible name. Without it the avatar is decorative. */
   label?: string | undefined;
 }
 

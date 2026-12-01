@@ -26,19 +26,15 @@ export const planOutlineMarkNames = [
   'cancelled',
 ] as const;
 
-/** How a task row is marked. Every mark is paired with a text label; color is never the only signal. */
 export type PlanOutlineMark = (typeof planOutlineMarkNames)[number];
 
 export const planOutlineToneNames = ['active', 'attention', 'done', 'failed', 'neutral'] as const;
 
-/** The color of the plan's status badge. */
 export type PlanOutlineTone = (typeof planOutlineToneNames)[number];
 
 export type PlanOutlineDependency = {
-  /** The `id` of the task this one waits for. The title links to its row. */
   id: string;
   title: string;
-  /** That task's state in words, such as “Done” or “Working”. */
   label: string;
 };
 
@@ -46,42 +42,25 @@ export type PlanOutlineTask = {
   id: string;
   title: string;
   mark: PlanOutlineMark;
-  /** The state in words, shown at the end of the row. */
   label: string;
-  /** The resource type, separate from status and assignee. Use a decorative icon and a readable type name. */
   typeIcon?: { icon: ReactNode; label: string } | undefined;
-  /** Who does the task. Shown under the title with a person icon. */
   assignee?: string | undefined;
-  /** What the task is about. Groups show it above their tasks. */
   brief?: string | undefined;
-  /** Shown as “Done when”. */
   criteria?: readonly string[] | undefined;
-  /** Shown as “Starts after”, each linking to its row. */
   dependencies?: readonly PlanOutlineDependency[] | undefined;
-  /** Why the task is blocked or failed. Failed reasons use the danger color. */
   reason?: string | undefined;
-  /** Buttons or extra content at the end of the task's details. */
   action?: ReactNode;
-  /** Makes the row a group. Groups start open and list these tasks. */
   children?: readonly PlanOutlineTask[] | undefined;
 };
 
 export interface PlanOutlineProps extends Omit<ComponentProps<'section'>, 'title' | 'children'> {
-  /** The plan name. It names the section and shows as an `h3`. */
   title: string;
-  /** One paragraph under the title. */
   brief?: string | undefined;
-  /** The plan's state in words, shown in a badge. */
   status: string;
-  /** The badge color for `status`. */
   tone: PlanOutlineTone;
-  /** Progress in words under the bar, such as “3 of 8 done · 1 working”. */
   progress: string;
-  /** Alerts or sections under the progress, such as why the plan paused. */
   notice?: ReactNode;
-  /** Tasks and groups, in order. With none, the outline says so. */
   tasks: readonly PlanOutlineTask[];
-  /** A note that the plan shown is out of date, under the notice. */
   stale?: ReactNode;
 }
 
@@ -113,12 +92,6 @@ function useTaskId() {
   return (id: string) => `${scope}-task-${id}`;
 }
 
-/**
- * A read-only task outline for an agent's plan. People can expand rows and
- * follow links; they cannot tick, edit, reorder, or assign tasks. Groups list
- * their tasks and start open; tasks reveal their brief, completion criteria,
- * dependencies, reason, and actions on demand.
- */
 export function PlanOutline({
   title,
   brief,
@@ -257,7 +230,6 @@ function TaskRow({ task, level }: { task: PlanOutlineTask; level: number }) {
   );
 }
 
-// The browser follows the link, which also opens a closed group; then focus moves to the row.
 function followDependency(target: string) {
   requestAnimationFrame(() => document.getElementById(target)?.focus({ preventScroll: true }));
 }

@@ -14,28 +14,19 @@ export type SeparatorVariant = (typeof separatorVariantNames)[number];
 export type SeparatorOrientation = (typeof separatorOrientationNames)[number];
 export type SeparatorTone = (typeof separatorToneNames)[number];
 
-/** A bare 1px rule, horizontal or vertical. */
 export interface SeparatorLineProps extends Omit<BaseSeparator.Props, 'children'> {
   variant?: 'line' | undefined;
-  /** `"input"` matches control borders, for dividers inside grouped buttons. */
   tone?: SeparatorTone | undefined;
   children?: undefined;
 }
 
-/** A horizontal rule with centered content, such as "or". */
 export interface SeparatorLabelProps extends Omit<ComponentProps<'div'>, 'children'> {
   variant?: 'line' | undefined;
-  /**
-   * Short content centered on the line. Content that renders nothing, such
-   * as `false`, leaves a spaced plain line.
-   */
   children: ReactNode;
 }
 
-/** A horizontal rule with faded ends and a centered text label. */
 export interface SeparatorFadeProps extends Omit<BaseSeparator.Props, 'children' | 'orientation'> {
   variant: 'fade';
-  /** The label. It also names the separator for assistive technology. */
   children: string;
 }
 
@@ -44,9 +35,7 @@ export interface SeparatorMarkerState extends Record<string, unknown> {
   variant: 'marker' | 'marker-border';
 }
 
-/** A quiet, full-width timeline note, such as "Used skill" or "Today". */
 export interface SeparatorMarkerProps extends useRender.ComponentProps<'div', SeparatorMarkerState> {
-  /** `"marker-border"` adds a line under the row. */
   variant: 'marker' | 'marker-border';
 }
 
@@ -146,7 +135,6 @@ function Marker({ className, variant, render, ref, ...props }: SeparatorMarkerPr
 
 export type SeparatorIconProps = ComponentProps<'span'>;
 
-/** A 16px decorative icon slot. It is hidden from assistive technology. */
 export function SeparatorIcon({ className, ...props }: SeparatorIconProps) {
   return (
     <span data-slot="separator-icon" aria-hidden="true" className={cn('sprout-separator-icon', className)} {...props} />
@@ -155,7 +143,6 @@ export function SeparatorIcon({ className, ...props }: SeparatorIconProps) {
 
 export type SeparatorContentProps = ComponentProps<'span'>;
 
-/** Marker text. Long words wrap instead of overflowing. */
 export function SeparatorContent({ className, ...props }: SeparatorContentProps) {
   return <span data-slot="separator-content" className={cn('sprout-separator-content', className)} {...props} />;
 }

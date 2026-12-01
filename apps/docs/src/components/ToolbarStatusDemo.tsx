@@ -14,10 +14,6 @@ import { ToolbarStatus } from '@tulipfarm/sprout/toolbar-status';
 import { Example, Row } from './dialog-demo-parts';
 import '../styles/toolbar-status-demo.css';
 
-/* ------------------------------------------------------------------ */
-/* Sample adapters. They stand in for the app's table export requests. */
-/* ------------------------------------------------------------------ */
-
 type Outcome = 'success' | 'capped' | 'failed';
 
 const outcomes: readonly { value: Outcome; label: string }[] = [
@@ -36,7 +32,6 @@ function finalNote(outcome: Outcome) {
   return `Exported ${sampleRows.toLocaleString('en-US')} rows.`;
 }
 
-/** Counts rows up over about a second, then settles on the chosen outcome. */
 function useSampleExport(outcome: Outcome) {
   const [rows, setRows] = useState<number | null>(null);
   const [note, report] = useState('');
@@ -103,10 +98,6 @@ function Segments<Value extends string>({
     </div>
   );
 }
-
-/* ------------------------------------------------------------------ */
-/* Playground: the table query bar export slot.                        */
-/* ------------------------------------------------------------------ */
 
 function ExportSlot({ outcome, disabled }: { outcome: Outcome; disabled: boolean }) {
   const { rows, note, run, cancel } = useSampleExport(outcome);
@@ -176,10 +167,6 @@ export function ToolbarStatusPlayground() {
     </section>
   );
 }
-
-/* ------------------------------------------------------------------ */
-/* Every outcome the app shows.                                        */
-/* ------------------------------------------------------------------ */
 
 function Replay({ label, children }: { label: string; children: (key: number) => ReactNode }) {
   const [shown, setShown] = useState(0);
@@ -262,10 +249,6 @@ function SaveSample() {
     </ToolbarStatus>
   );
 }
-
-/* ------------------------------------------------------------------ */
-/* Selected rows toolbar.                                              */
-/* ------------------------------------------------------------------ */
 
 type BulkState = {
   kind: 'idle' | 'loading' | 'success' | 'error';

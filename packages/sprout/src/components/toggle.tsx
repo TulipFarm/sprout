@@ -15,10 +15,6 @@ export interface ToggleVariantOptions {
   className?: string;
 }
 
-/**
- * Class names for a toggle look. Use it to give another pressable element,
- * such as a Base UI `Toggle` inside your own group, the same style.
- */
 export function toggleVariants({ variant, size, className }: ToggleVariantOptions = {}) {
   return cn(
     'sprout-toggle',
@@ -29,17 +25,10 @@ export function toggleVariants({ variant, size, className }: ToggleVariantOption
 }
 
 export interface ToggleProps<Value extends string = string> extends BaseToggle.Props<Value> {
-  /** `default` is borderless. `outline` draws a control border. */
   variant?: ToggleVariant | null;
-  /** `sm` is 28px, `md` 32px, and `lg` 36px tall. */
   size?: ToggleSize | null;
 }
 
-/**
- * A two-state button. It sets `aria-pressed` and `data-pressed` while on.
- * Use `pressed` and `onPressedChange` to control it, or `defaultPressed`.
- * An icon-only toggle needs an `aria-label`.
- */
 export function Toggle<Value extends string = string>({ variant, size, className, ...props }: ToggleProps<Value>) {
   return (
     <BaseToggle<Value>

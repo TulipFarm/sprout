@@ -105,7 +105,6 @@ const input = () => page.getByRole('combobox').first();
 const active = () =>
   document.getElementById(input().element().getAttribute('aria-activedescendant') ?? '')?.getAttribute('data-value');
 
-/** The panel stays in the viewport, and nothing inside it spills sideways. */
 function contained(node: Element) {
   const box = node.getBoundingClientRect();
   const inside = [...node.querySelectorAll('*')].every(child => {

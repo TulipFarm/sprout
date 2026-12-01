@@ -40,7 +40,6 @@ const sizes: Record<ToggleSize, { label: string; note: string }> = {
   lg: { label: 'Large', note: '36px · view option' },
 };
 
-/* Each size shows the content Cloud pairs with it. */
 function SizeSample({ variant, size }: { variant: ToggleVariant; size: ToggleSize }) {
   return (
     <div className="toggle-demo-row">

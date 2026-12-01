@@ -71,10 +71,6 @@ function Answers({ answers }: { answers: Record<string, string[]> | null }) {
   );
 }
 
-/* The internal playground composition: a required single choice with a
-   description and custom error, an optional multiple choice, and a
-   controlled note. Answers stay in the local form. */
-
 const playgroundItems: QuestionnaireItemDefinition[] = [
   {
     name: 'style',
@@ -159,9 +155,6 @@ export function QuestionnairePlayground() {
     </Frame>
   );
 }
-
-/* Shortcuts: letters follow Root.items order; numbers follow the rendered
-   order when there is no items list. */
 
 const modelItems: QuestionnaireItemDefinition[] = [
   {
@@ -267,8 +260,6 @@ export function QuestionnaireShortcuts() {
   );
 }
 
-/* States ---------------------------------------------------------------------- */
-
 export function QuestionnaireStates() {
   const [status, setStatus] = useState<QuestionnaireItemStatus>('unanswered');
   const [serverError, setServerError] = useState(true);
@@ -353,8 +344,6 @@ export function QuestionnaireStates() {
   );
 }
 
-/* Button sizes ------------------------------------------------------------------ */
-
 function SizedQuestionnaire({ size, testId }: { size: 'md' | 'sm'; testId: string }) {
   return (
     <Questionnaire data-testid={testId} onSubmit={event => event.preventDefault()}>
@@ -397,8 +386,6 @@ export function QuestionnaireSizes() {
     </Frame>
   );
 }
-
-/* Controlled step ---------------------------------------------------------------- */
 
 const stepItems: QuestionnaireItemDefinition[] = [
   {

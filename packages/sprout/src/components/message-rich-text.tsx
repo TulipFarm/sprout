@@ -25,31 +25,18 @@ import { HoverCard, HoverCardTrigger } from './hover-card.js';
 import { Tooltip, TooltipContent, TooltipTrigger } from './tooltip.js';
 
 export interface MessageRichTextProps extends Omit<ComponentProps<'div'>, 'children'> {
-  /** A message as `ChatInput` or `RichTextEditor` sent it. */
   value: RichTextValue;
-  /** The same keywords given to the composer, so sent messages show the same chips. */
   keywords?: readonly RichTextKeyword[] | undefined;
-  /** The account each keyword was sent with, from `keywordAccounts`. It wins over the keyword's current account. */
   accounts?: Readonly<Record<string, string>> | undefined;
-  /**
-   * Looks up a tagged agent, skill, or file, such as the suggestion it was picked from. Its `media` shows in
-   * the hover card. A file's `file` lets its chip peek on hover and open in `FileViewer` on click.
-   */
   resolveReference?:
     | ((reference: MessageRichTextReference) => MessageRichTextResolvedReference | undefined)
     | undefined;
-  /**
-   * Draws an inline node the component doesn't know, such as an app's own file or link chip. Keyword matching
-   * treats it as one character, so a keyword never spans it. Unknown nodes are left out without it.
-   */
   renderNode?: ((node: RichTextValue) => ReactNode) | undefined;
 }
 
-/** A tagged agent, skill, or file in a sent message. */
 export type MessageRichTextReference = ChatReferenceDetail;
 export type MessageRichTextResolvedReference = ChatReferenceResolved;
 
-/** Hover and focus show `hint` over the chip, like the composer does. */
 function ChipHint({ hint, children }: { hint: ReactNode; children: ReactNode }) {
   return (
     <Tooltip>
@@ -87,7 +74,6 @@ function withMarks(content: ReactNode, marks: readonly Mark[] | undefined, key: 
   return <span key={key}>{node}</span>;
 }
 
-/** The composer's chip markup and classes, so a sent chip looks exactly like the one that was typed. */
 function Keyword({ keyword, children }: { keyword: RichTextKeyword; children: ReactNode }) {
   const connected = String(keyword.connected !== false);
   const style = keyword.color ? ({ '--sprout-rich-text-keyword-color': keyword.color } as CSSProperties) : undefined;
@@ -264,7 +250,6 @@ function renderBlock(
   }
 }
 
-/** A sent message, with the same reference pills and keyword chips the composer showed. */
 export function MessageRichText({
   value,
   keywords,

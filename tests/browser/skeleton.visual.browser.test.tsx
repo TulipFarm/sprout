@@ -16,7 +16,6 @@ it.each(themes)('skeleton %s %s', async (theme, mode) => {
         <Skeleton shape="panel" />
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
           <Skeleton shape="checkbox" />
-          {/* Skeletons don't shrink by design; the row hands the line its space. */}
           <Skeleton style={{ flex: 1, width: 'auto' }} />
           <Skeleton shape="action" />
         </div>

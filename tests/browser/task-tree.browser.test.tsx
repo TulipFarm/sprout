@@ -62,7 +62,6 @@ describe('TaskTree', () => {
     expect(row(root, 'Building app').getAttribute('data-state')).toBe('running');
     const start = performance.now();
     await screen.rerender(<Tree last="success" />);
-    // The parent waits for the line from the part that just succeeded to reach it.
     await expect.poll(() => row(root, 'Building app').getAttribute('data-state')).toBe('success');
     expect(performance.now() - start).toBeGreaterThanOrEqual(270);
     await expect.poll(() => root.querySelectorAll('.sprout-task-tree-flow .sprout-task-tree-path-done').length).toBe(2);

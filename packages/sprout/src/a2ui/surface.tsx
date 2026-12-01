@@ -77,59 +77,37 @@ import {
   type UrlKind,
 } from './catalog.js';
 
-/** A local request that never goes to the agent: show a whole table. The app decides where. */
 export type A2uiLocalMessage = { type: 'expand'; componentId: string };
-/** What `A2uiSurface` sends: an A2UI renderer message, or a local request. */
 export type A2uiOutgoingMessage = RendererMessage | A2uiLocalMessage;
-/**
- * Sent with every message when the surface was created with `sendDataModel`.
- * Put it in your transport's metadata.
- */
 export type A2uiMessageMetadata = { dataModel: unknown };
 
 export type A2uiSize = 'compact' | 'full';
 
-/** Rows a compact table shows before "Show all". */
 export const compactTableRows = 10;
 
-/** `@accessibility`, resolved to ARIA attributes. Spread it on the adapter's root element. */
 export type A2uiAria = Pick<AriaAttributes, 'aria-label' | 'aria-description' | 'aria-live' | 'aria-hidden'>;
 
-/** A form field's check state. */
 export interface A2uiFieldState {
-  /** The message to show under the field, once the person has left it or tried to send. */
   error: string | undefined;
-  /** True when a `required` check applies. */
   required: boolean;
-  /** Call when the person leaves the field. */
   touch(): void;
 }
 
 export interface A2uiRenderContext {
-  /** The component's ID. */
   id: string;
   size: A2uiSize;
   streaming: boolean;
-  /** Fields and buttons are disabled. */
   readOnly: boolean;
-  /** Resolves a literal, binding or function call in this component's scope, or `undefined` while pending. */
   resolve<T>(value: DynamicValue<T> | undefined): T | undefined;
-  /** Renders one child component by ID. */
   child(id: string): ReactNode;
-  /** Renders every child in a child list, each with a key. */
   children(ids: ChildList): ReactNode[];
   allowUrl(url: string, kind: UrlKind): boolean;
   aria: A2uiAria;
-  /** Writes a field value into the viewer's copy of the data model. Only bindings are writable. */
   write(target: DynamicValue<unknown>, value: unknown): void;
   field: A2uiFieldState;
-  /** The component's own `@checks`. */
   checks: ChecksResult;
-  /** Runs a button action. Returns false when checks block it. */
   act(action: A2uiActionDefinition): boolean;
-  /** True when actions can run: not read-only, and someone listens. */
   canAct: boolean;
-  /** Asks the app to show all of this component, such as every table row. */
   expand?: (() => void) | undefined;
 }
 
@@ -138,14 +116,11 @@ export interface A2uiAdapterProps<Props = any> {
   context: A2uiRenderContext;
 }
 
-/** Draws one catalog component with real components. Hooks are allowed. */
 export type A2uiAdapter<Props = any> = ComponentType<A2uiAdapterProps<Props>>;
-/** Adapters by component name, for one catalog. */
 export type A2uiAdapters = Readonly<Record<string, A2uiAdapter>>;
 
 interface CallEntry {
   result: Evaluation;
-  /** Set when the call went to the agent. */
   functionCallId?: string;
 }
 
@@ -199,7 +174,6 @@ class NodeBoundary extends Component<{ children: ReactNode }, { failed: boolean 
   }
 }
 
-// Worst state of every function call in the props, except actions, which run on click.
 function propsState(value: unknown, options: EvaluateOptions, key?: string): Evaluation['status'] {
   if (key === 'action') return 'done';
   if (isFunctionCall(value)) return evaluate(value, options).status;
@@ -265,7 +239,6 @@ function A2uiNode({
   const hidden = resolve(accessibility.hidden);
   const label = resolve(accessibility.label);
   const description = resolve(accessibility.description);
-  // Only set keys, so spreading `aria` keeps an adapter's own labels.
   const aria: A2uiAria = {
     ...(label ? { 'aria-label': label } : {}),
     ...(description ? { 'aria-description': description } : {}),
@@ -365,7 +338,6 @@ const errorResponse = (functionCallId: string, code: A2uiErrorCode, message: str
   rendererFunctionResponse: { functionCallId, error: { code, message } },
 });
 
-/** Runs one `callRendererFunction` from the agent and returns its response. */
 async function runRendererCall(
   request: Surface['rendererCalls'][number],
   catalogs: readonly Catalog[],
@@ -423,36 +395,21 @@ async function runRendererCall(
 }
 
 export interface A2uiSurfaceProps {
-  /** A2UI messages for one surface, in order. They may be incomplete while streaming. */
   messages?: readonly unknown[];
-  /** A surface already read with `readSurface` or `checkSurface`. Used instead of `messages`. */
   surface?: Surface;
-  /** Every catalog the surface may use. Defaults to `[sproutCatalog]`. */
   catalogs?: readonly Catalog[];
-  /** Adapters by catalog ID, then component name. Defaults to Sprout's adapters for `sproutCatalog`. */
   adapters?: Readonly<Record<string, A2uiAdapters>>;
-  /** Renderer function implementations by catalog ID, then name. They add to or replace the catalogs' own. */
   functions?: RendererFunctions;
-  /** `compact` fits a chat message: shorter charts and the first rows of each table. */
   size?: A2uiSize;
-  /** Disables every field and button, such as after a form was sent. */
   readOnly?: boolean;
-  /** Shows placeholders for components that have not arrived yet. */
   streaming?: boolean;
-  /**
-   * Receives `action`, `callAgentFunction`, `rendererFunctionResponse` and
-   * `error` messages for the agent, and local `expand` requests. Feed the
-   * agent's `agentFunctionResponse` back in through `messages`.
-   */
   onMessage?: (message: A2uiOutgoingMessage, metadata?: A2uiMessageMetadata) => void;
-  /** Decides which links are live. */
   allowUrl?: (url: string, kind: UrlKind) => boolean;
   className?: string;
 }
 
 const defaultCatalogs = [sproutCatalog];
 
-/** Draws an A2UI 1.0 surface from catalog components. It never shows raw JSON. */
 export function A2uiSurface({
   messages,
   surface: given,
@@ -647,8 +604,6 @@ export function A2uiSurface({
     </div>
   );
 }
-
-// --- Adapters --------------------------------------------------------------
 
 type Adapter<Name extends SproutComponentName> = A2uiAdapter<SproutComponentProps<Name>>;
 
@@ -924,7 +879,6 @@ const ChartAdapter: Adapter<'Chart'> = ({ props, context }) => {
   const valueFormatter = unit ? (value: number) => `${value.toLocaleString()}${unitGap}${unit}` : undefined;
   const common = { rows, category: props.category, title: props.title, valueFormatter };
   const horizontal = props.horizontal ?? rows.some(row => String(row[props.category] ?? '').length > 12);
-  // Horizontal bars get taller with each bar, so grouped comparisons keep bars thick enough to read.
   const barRows = props.type === 'bar' && horizontal ? rows.length * (props.stack ? 1 : series.length) : 0;
   const style = barRows
     ? ({ '--sprout-a2ui-chart-height': `${Math.max(256, barRows * 18 + rows.length * 16 + 72)}px` } as CSSProperties)
@@ -1019,7 +973,6 @@ const buttonVariant: Record<'default' | 'primary' | 'borderless', ButtonVariant>
 };
 
 const ButtonAdapter: Adapter<'Button'> = ({ props, context }) => {
-  // Failing checks keep the button focusable, so pressing it can show what to fix.
   const blocked = !context.checks.valid;
   const message = context.field.error;
   return (
@@ -1200,7 +1153,6 @@ const SliderAdapter: Adapter<'Slider'> = ({ props, context }) => {
   );
 };
 
-// `<input type="datetime-local">` takes `YYYY-MM-DDTHH:mm`, without seconds or an offset.
 const inputDate = (value: unknown, type: string) => {
   const text = asText(value);
   if (!text) return '';
@@ -1237,7 +1189,6 @@ const DateTimeInputAdapter: Adapter<'DateTimeInput'> = ({ props, context }) => {
   );
 };
 
-/** Draws every component in `sprout/basic@2`. */
 export const sproutAdapters = {
   Text: TextAdapter,
   Heading: HeadingAdapter,

@@ -170,7 +170,6 @@ function ChatCanvas() {
   const [reset, setReset] = useState(0);
   const [ref, width] = useWidth();
   const mobile = width !== null && width < canvasSplitMinWidth;
-  // Open beside the chat by default, but never cover a narrow page with the sheet on load.
   const open = choice ?? !mobile;
   const split = open && !mobile;
   return (

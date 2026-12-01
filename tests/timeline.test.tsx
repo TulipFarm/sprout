@@ -46,10 +46,8 @@ describe('timelineRange', () => {
   });
 
   it('starts weeks on Monday or Sunday, across month and year ends', () => {
-    // 2026-10-20 is a Tuesday.
     expect(timelineRange('week', '2026-10-20')).toEqual({ start: '2026-10-19', end: '2026-10-25' });
     expect(timelineRange('week', '2026-10-20', 0)).toEqual({ start: '2026-10-18', end: '2026-10-24' });
-    // Sunday is the last day of a Monday week and the first of a Sunday week.
     expect(timelineRange('week', '2026-10-25')).toEqual({ start: '2026-10-19', end: '2026-10-25' });
     expect(timelineRange('week', '2026-10-25', 0)).toEqual({ start: '2026-10-25', end: '2026-10-31' });
     expect(timelineRange('week', '2027-01-01')).toEqual({ start: '2026-12-28', end: '2027-01-03' });
@@ -63,7 +61,6 @@ describe('timelineRange', () => {
   });
 
   it('gives the same window in every time zone', () => {
-    // Pure calendar math: no Date in local time is ever read.
     const original = process.env.TZ;
     for (const zone of ['Pacific/Kiritimati', 'Pacific/Pago_Pago', 'Asia/Kolkata']) {
       process.env.TZ = zone;

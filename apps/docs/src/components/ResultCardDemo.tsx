@@ -73,8 +73,6 @@ function Notice({ children }: { children: string }) {
   );
 }
 
-/* Playground ---------------------------------------------------------------- */
-
 type KindSample = {
   title: string;
   apps: (state: ResultAppActionState) => ResultApp[];
@@ -392,8 +390,6 @@ export function ResultCardPlayground() {
   );
 }
 
-/* States -------------------------------------------------------------------- */
-
 const pitchApps: ResultApp[] = kindSamples.File.apps('completed');
 
 const stateExamples = [
@@ -454,8 +450,6 @@ export function ResultCardStates() {
     </Frame>
   );
 }
-
-/* Apps ---------------------------------------------------------------------- */
 
 const investorUpdateApps: ResultApp[] = [
   {
@@ -605,8 +599,6 @@ export function ResultCardApps() {
   );
 }
 
-/* ResultAppActions ---------------------------------------------------------- */
-
 const stateLabels: Record<ResultAppActionState, string> = {
   completed: 'Created the investor pitch presentation',
   pending: 'Send the investor update email',
@@ -659,8 +651,6 @@ export function ResultAppActionsDemo() {
     </Frame>
   );
 }
-
-/* Cloud recipes --------------------------------------------------------------- */
 
 function Pick<Value extends string>({
   label,

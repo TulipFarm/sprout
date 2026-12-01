@@ -16,7 +16,6 @@ import { PageActions, PageChromeContext, PageHeader, type PageLink } from '@tuli
 import DocsSelect from './DocsSelect';
 import '../styles/page-header-demo.css';
 
-// Sample adapter: stands in for the application's router link.
 function link(label: string, href: string): PageLink {
   return {
     label,

@@ -37,11 +37,6 @@ export function useViewportMobile() {
 export const motion = (ms: number) =>
   typeof window !== 'undefined' && window.matchMedia(motionQuery).matches ? 0 : ms;
 
-/**
- * Reads measurement from React Flow's internal nodes. `useNodesInitialized`
- * stays false for controlled nodes without `onNodesChange`, because measured
- * sizes never reach the caller's node objects.
- */
 function nodesMeasured(state: NodesStore) {
   if (state.nodeLookup.size === 0) return false;
   for (const node of state.nodeLookup.values()) {
@@ -51,10 +46,6 @@ function nodesMeasured(state: NodesStore) {
   return true;
 }
 
-/**
- * Refits whenever the pane resizes or the nodes change. The canvas panel
- * animates open, so the first fit sees a narrower pane than the final one.
- */
 export function FitOnResize({ nodes, fit }: { nodes: readonly Node[]; fit: FitViewOptions }) {
   const { fitView } = useReactFlow();
   const width = useViewportStore(state => state.width);
@@ -123,7 +114,6 @@ export function ZoomControls({
   );
 }
 
-/** Arrow keys pan, plus and minus zoom, and 0 fits, from the pane or a node. */
 export function useKeyboardView(fit: FitViewOptions) {
   const { getViewport, setViewport, zoomIn, zoomOut, fitView } = useReactFlow();
   return (event: KeyboardEvent<HTMLDivElement>) => {

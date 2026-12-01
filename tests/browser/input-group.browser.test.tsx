@@ -119,7 +119,6 @@ function Composer() {
   );
 }
 
-/** Tabs from the top of the page, whatever the previous test left focused. */
 async function tabFromStart() {
   const start = document.createElement('button');
   document.body.prepend(start);
@@ -151,7 +150,6 @@ describe('InputGroup in a real browser', () => {
     expect(css(small).paddingRight).toBe('6px');
     expect(css(small).borderTopWidth).toBe('0px');
     expect(css(screen.getByText('⌘ K').element()).color).toBe(colorOf('--sprout-muted'));
-    // Buttons sit 4px in from each edge of a 28, 32 or 36px group.
     const sizes: Record<string, [number, number]> = {
       default: [24, 0],
       secondary: [24, 0],

@@ -378,7 +378,6 @@ describe('Chart', () => {
     expect(html.match(/scope="col"/g)).toHaveLength(2);
     expect(html.match(/scope="row"/g)).toHaveLength(2);
     expect(html).toContain('data-tip="Mon · 10h: 10"');
-    // A missing cell counts as zero.
     expect(html).toContain('data-tip="Tue · 10h: 0"');
     expect(html).toContain('background-color:var(--sprout-secondary)');
     expect(html).toContain('var(--sprout-chart-1) 100%');

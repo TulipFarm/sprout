@@ -66,12 +66,6 @@ export interface FileMarkdownRendererProps {
   text: string;
 }
 
-/**
- * Renderers for formats that need a heavy parser. Without one, sheets and
- * Office files show a download prompt and Markdown shows its plain text.
- * Each renderer runs inside Suspense with `LoadingFile` as the fallback,
- * so a lazy component works as is.
- */
 export interface FileRenderers {
   markdown?: ((props: FileMarkdownRendererProps) => ReactNode) | undefined;
   sheet?: ((props: FileSheetRendererProps) => ReactNode) | undefined;
@@ -85,7 +79,6 @@ export interface FileRenderersProviderProps {
   children?: ReactNode;
 }
 
-/** Registers file renderers once for every viewer below it. */
 export function FileRenderersProvider({ renderers, children }: FileRenderersProviderProps) {
   const parent = useContext(RenderersContext);
   const value = useMemo(() => ({ ...parent, ...renderers }), [parent, renderers]);
@@ -109,7 +102,6 @@ export interface GoogleDocumentLink {
   mediaType: string;
 }
 
-/** Recognizes a docs.google.com Docs, Sheets, or Slides link. */
 export function googleDocument(url: string): GoogleDocumentLink | null {
   let parsed: URL;
   try {
@@ -137,7 +129,6 @@ export function googleDocument(url: string): GoogleDocumentLink | null {
   };
 }
 
-/** Reads the document link from a .gdoc, .gsheet, or .gslides shortcut. */
 export function googleShortcut(text: string): string {
   const value: unknown = JSON.parse(text);
   if (typeof value !== 'object' || value === null || !('url' in value) || typeof value.url !== 'string')
@@ -161,11 +152,6 @@ const rasterTypes = new Set([
   'image/tiff',
 ]);
 
-/**
- * The type to give a same-origin blob URL. Stored media types are
- * untrusted, so anything a browser could run as a document, including SVG,
- * becomes `application/octet-stream`.
- */
 export function renderableType(name: string, mediaType: string) {
   const kind = fileKind(name, mediaType);
   if (kind === 'pdf') return 'application/pdf';
@@ -232,23 +218,12 @@ interface FileViewerBaseProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   renderers?: FileRenderers | undefined;
-  /** Where focus goes on close. Defaults to the element that had focus when the viewer opened. */
   finalFocus?: DialogContentProps['finalFocus'];
-  /** Your header controls before Download, such as who is viewing and a Share button. */
   actions?: ReactNode;
-  /** `DropdownMenuItem`s added to the More actions menu after Reload. */
   menu?: ReactNode;
-  /**
-   * A side panel for comments, activity, sharing, or file details. Adds a
-   * header toggle. It stays mounted while hidden and across file steps, so
-   * tabs and drafts inside it survive.
-   */
   panel?: ReactNode;
-  /** The panel's accessible name and toggle label. Defaults to “Details”. */
   panelLabel?: string;
-  /** Controls whether the panel shows. */
   panelOpen?: boolean;
-  /** Whether the panel starts open. Defaults to open on screens 1024px and wider. */
   defaultPanelOpen?: boolean;
   onPanelOpenChange?: (open: boolean) => void;
 }
@@ -262,7 +237,6 @@ interface SingleFileProps {
 
 interface FileSetProps {
   file?: undefined;
-  /** Files to step through with Previous, Next, and the arrow keys. */
   files: readonly ViewableFile[];
   index: number;
   onIndexChange: (index: number) => void;
@@ -272,7 +246,6 @@ export type FileViewerProps = FileViewerBaseProps & (SingleFileProps | FileSetPr
 
 const ownsArrowKeys = 'input, textarea, select, iframe, [contenteditable="true"], [role="region"], [role="slider"]';
 
-/** A full-screen dialog that opens a local or linked file, or steps through several. */
 export function FileViewer({
   file,
   files,
@@ -317,7 +290,6 @@ export function FileViewer({
           next: index < count - 1 ? goTo(index + 1) : undefined,
         }
       : undefined;
-  // Each step remounts the file to reset its state, which destroys the focused step button.
   useEffect(() => {
     const pending = refocus.current;
     refocus.current = null;
@@ -552,7 +524,6 @@ export interface ViewableFileContentProps extends HTMLAttributes<HTMLDivElement>
   renderers?: FileRenderers | undefined;
 }
 
-/** Loads a local or linked file and shows it inline, with reload and download. */
 export function ViewableFileContent({ file, renderers, className, ...props }: ViewableFileContentProps) {
   const [attempt, setAttempt] = useState(0);
   const retry = () => setAttempt(value => value + 1);
@@ -638,13 +609,11 @@ export interface FileContentProps {
   name: string;
   mediaType: string;
   bytes: ArrayBuffer;
-  /** A blob URL for `bytes`, typed with `renderableType`. */
   url: string;
   onRetry: () => void;
   renderers?: FileRenderers | undefined;
 }
 
-/** Shows bytes you already loaded: images, PDF, text, JSON, Markdown, Google shortcuts, and more. */
 export function FileContent({ name, mediaType, bytes, url, onRetry, renderers: own }: FileContentProps) {
   const renderers = useRenderers(own);
   const kind = fileKind(name, mediaType);
@@ -749,7 +718,6 @@ const previewLines = 24;
 const previewRows = 8;
 const previewColumns = 6;
 
-/** CSV and TSV are plain text, so a preview can show their first rows without a sheet renderer. */
 function delimiterFor(file: ViewableFile) {
   const extension = file.name.split('.').pop()?.toLowerCase();
   if (extension === 'csv' || file.mediaType === 'text/csv') return ',';
@@ -789,7 +757,6 @@ function parseDelimited(text: string, delimiter: string) {
   return rows;
 }
 
-/** Whether `FilePreview` can show this file: images, text, code, JSON, Markdown, CSV, and TSV, but not Google shortcuts. */
 export function isPreviewableFile(file: ViewableFile) {
   if (file.source.kind === 'remote' && googleDocument(file.source.url)) return false;
   const kind = fileKind(file.name, file.mediaType);
@@ -800,12 +767,6 @@ export interface FilePreviewProps extends HTMLAttributes<HTMLDivElement> {
   file: ViewableFile;
 }
 
-/**
- * A small, non-interactive peek at a file: the image, the first rows of a
- * CSV or TSV, or the first lines of text and code with syntax colors. Made
- * for hover cards and thumbnails.
- * Renders nothing for files `isPreviewableFile` rejects.
- */
 export function FilePreview({ file, className, ...props }: FilePreviewProps) {
   if (!isPreviewableFile(file)) return null;
   const kind = fileKind(file.name, file.mediaType);
@@ -915,7 +876,6 @@ function TextFile({
         </p>
       )}
       {markdown && !source ? (
-        // The formatted page scrolls here, so keyboard users need to reach it.
         <div className="sprout-file-text-scroll" tabIndex={0} role="region" aria-label={name}>
           <div className="sprout-file-text-page">
             <Suspense fallback={<LoadingFile />}>{renderMarkdown({ text })}</Suspense>

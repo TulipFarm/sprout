@@ -14,31 +14,17 @@ const zoomLabels: Record<TimelineZoom, string> = {
 };
 
 export interface TimelineWindowBarProps {
-  /** The window size. */
   zoom: TimelineZoom;
-  /** Any day in the window, as `YYYY-MM-DD`. */
   from: string;
-  /** Gets the next size and day after Previous, Today, Next, or a size change. */
   onChange: (next: { zoom: TimelineZoom; from: string }) => void;
-  /** Today in the reader's time zone, as `YYYY-MM-DD`. */
   today: string;
-  /** 1 starts weeks on Monday (default), 0 on Sunday. */
   weekStartsOn?: 0 | 1 | undefined;
-  /** Locale for the window title. Defaults to the reader's. */
   locale?: string | undefined;
-  /** Extra controls at the end, such as start and end field pickers. */
   actions?: ReactNode;
-  /** Turns off every control, for example while the app saves. */
   disabled?: boolean | undefined;
   className?: string | undefined;
 }
 
-/**
- * Previous, Today, and Next buttons, the window title, and a Week, Month,
- * Quarter switch for a timeline. The app keeps `zoom` and `from`, for
- * example in the link, and passes `timelineRange(zoom, from)` to
- * `TimelineChart` as its `window`.
- */
 export function TimelineWindowBar({
   zoom,
   from,

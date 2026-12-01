@@ -39,7 +39,6 @@ import { ToggleGroup, ToggleGroupItem } from '@tulipfarm/sprout/toggle-group';
 import DocsSelect from './DocsSelect';
 import '../styles/state-sample-demo.css';
 
-// Sample adapter: stands in for the application's file-type glyph.
 const fileTint = { sheet: '#1f8f4a', pdf: '#e2463f', document: '#2b67d1' };
 function FileGlyph({ name, kind }: { name: string; kind: keyof typeof fileTint }) {
   const label = (name.split('.').at(-1) ?? '').toUpperCase().slice(0, 4);

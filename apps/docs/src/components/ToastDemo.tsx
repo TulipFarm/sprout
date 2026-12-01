@@ -84,7 +84,6 @@ function OpenCount() {
   );
 }
 
-/** Mounts the page's shared `Toaster`, so every example on this page can call `toast.add`. */
 export function ToastPlayground() {
   return (
     <Toaster>

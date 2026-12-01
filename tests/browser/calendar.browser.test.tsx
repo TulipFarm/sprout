@@ -90,14 +90,12 @@ function Gallery() {
 
 const dayButton = (name: RegExp) => page.getByRole('button', { name });
 
-/** Every visible calendar fits its own box: no cell or caption spills sideways. */
 function spills() {
   return [...document.querySelectorAll('[data-slot="calendar"]')].flatMap(calendar => {
     const box = calendar.getBoundingClientRect();
     if (!box.width) return [];
     const children = [...calendar.querySelectorAll('*')].filter(child => {
       const rect = child.getBoundingClientRect();
-      // Base UI keeps a 1px visually hidden input beside each select trigger.
       if (rect.width <= 1 || child.matches('input[aria-hidden="true"]')) return false;
       return rect.left < box.left - 1 || rect.right > box.right + 1;
     });

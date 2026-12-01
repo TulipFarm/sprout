@@ -154,7 +154,6 @@ function activeTitle() {
   return id ? document.getElementById(id)?.querySelector('[data-slot="search-item-title"]')?.textContent : null;
 }
 
-/** The dialog stays in the viewport, and nothing outside the filter strip spills sideways. */
 function contained(popup: HTMLElement) {
   const box = popup.getBoundingClientRect();
   const inside = [...popup.querySelectorAll('*')]

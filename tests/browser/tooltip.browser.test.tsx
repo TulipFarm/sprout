@@ -39,7 +39,6 @@ function Tip({
 function Playground({ align }: { align?: Align }) {
   return (
     <TooltipProvider>
-      {/* Stacked so an open tooltip never covers the next trigger. */}
       <div
         style={{
           display: 'grid',
@@ -57,7 +56,6 @@ function Playground({ align }: { align?: Align }) {
   );
 }
 
-// A closing tooltip stays mounted for a frame while its exit style applies.
 const openTips = () => [...document.querySelectorAll('[role="tooltip"][data-open]')];
 const tip = () => page.elementLocator(openTips()[0]!);
 const trigger = (name: string) => page.getByRole('button', { name, exact: true });
@@ -167,7 +165,6 @@ describe('Tooltip in a real browser', () => {
       </TooltipProvider>,
     );
     await trigger('Send message').hover({ force: true });
-    // The provider opens with no delay, so 250ms is ample time for a wrong open.
     await new Promise(resolve => setTimeout(resolve, 250));
     expect(openTips()).toHaveLength(0);
     await screen.rerender(

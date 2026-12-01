@@ -78,7 +78,6 @@ function Editor({
 const box = (name = 'Message') => page.getByRole('textbox', { name });
 const wrapper = (node: Element) => node.closest('[data-slot="rich-text-editor"]')!;
 
-/** Tiptap mounts after the first render. */
 async function mounted(name = 'Message') {
   await expect.element(box(name)).toBeInTheDocument();
   return box(name).element() as HTMLElement;

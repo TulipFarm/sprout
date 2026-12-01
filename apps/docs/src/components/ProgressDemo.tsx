@@ -181,7 +181,6 @@ const stateLabels: Record<UploadState['kind'], string> = {
   cancelled: 'Cancelled',
 };
 
-/* Every byte sent is not yet a stored file: the server still saves it. */
 const sendingLabel = (sent: number, size: number) =>
   sent >= size ? 'Saving…' : `Uploading ${formatFileSize(sent)} of ${formatFileSize(size)}`;
 

@@ -80,7 +80,6 @@ function textLength(node: RichTextValue): number {
   return node.content?.reduce((sum, child) => sum + textLength(child), 0) ?? 0;
 }
 
-/** Re-renders when the editor's selection or marks change, so toolbar buttons show the current format. */
 function useEditorTick(handle: RefObject<RichTextEditorHandle | null>) {
   const [, setTick] = useState(0);
   useEffect(() => {
@@ -359,8 +358,6 @@ export function RichTextEditorFormatting() {
     </Example>
   );
 }
-
-// --- Sample chat adapters: Cloud wires these to real files, skills, and models.
 
 type SuggestionItem = {
   id: string;
@@ -862,7 +859,6 @@ interface ComposerProps {
   readOnly?: boolean;
 }
 
-/** A sample chat composer: Cloud's composition of InputGroup, RichTextEditor, and toolbar pickers. */
 function ChatComposer({
   label,
   compact = false,
@@ -885,7 +881,6 @@ function ChatComposer({
   const [persona, setPersona] = useState<Persona | null>(null);
   const [mode, setMode] = useState<'normal' | 'plan'>('normal');
   const extensions = useChatExtensions(setSuggestion);
-  // Compact composers keep mention nodes but drop @ and / triggers.
   const editorExtensions = useMemo(
     () => (compact ? extensions.filter(extension => extension.type !== 'extension') : extensions),
     [compact, extensions],
@@ -901,7 +896,6 @@ function ChatComposer({
   const panelOpen = !compact && !!suggestion;
   useLayoutEffect(() => {
     const bounds = form.current?.getBoundingClientRect();
-    // A composer near the top of a short screen has no room above it, so suggestions open below.
     if (panelOpen && bounds) setPanelBelow(bounds.top < 320 && window.innerHeight - bounds.bottom > bounds.top);
   }, [panelOpen]);
   const send = () => {

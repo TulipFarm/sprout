@@ -160,7 +160,6 @@ const extraFiles: Omit<AttachmentFile, 'id'>[] = [
   },
 ];
 
-/** The edge arrows an attachment row draws from `useCarousel`. */
 function AttachmentArrows() {
   const { scrollPrev, scrollNext, canScrollPrev, canScrollNext } = useCarousel();
   return (

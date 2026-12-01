@@ -251,7 +251,6 @@ export function GradientBannerProgressStates() {
   );
 }
 
-// Sample adapter: integration catalog entries with prompts to try.
 const apps = [
   {
     id: 'gmail',
@@ -331,7 +330,6 @@ export function GradientBannerPrompts() {
   );
 }
 
-// Sample adapter: scripted agent runs for the sign-in page.
 const agents = [
   {
     id: 'agent-marketing',

@@ -23,60 +23,37 @@ export const recordListDensityNames = ['md', 'sm'] as const;
 export type RecordListStatus = (typeof recordListStatusNames)[number];
 export type RecordListDensity = (typeof recordListDensityNames)[number];
 
-/** The most labelled values a row shows. Extra values are left out. */
 export const recordListMaxValues = 4;
 
 export interface RecordListItem {
   id: string;
-  /** Plain text name of the record. Screen readers use it, and it shows in full on hover. */
   title: string;
 }
 
 export interface RecordListValue {
-  /** The field name, such as "Assignee". */
   label: string;
   value: ReactNode;
-  /** Full text for the hover hint when `value` is not a string or number. */
   text?: string | undefined;
 }
 
 export interface RecordListHandle {
-  /**
-   * Moves focus to the first row, or to the empty or error state when there
-   * are no rows. While `status` is `"loading"` it waits for the next render
-   * that is not loading. Call it after a page change.
-   */
   focusFirst: () => void;
 }
 
 export interface RecordListProps<T extends RecordListItem> {
-  /** Rows on the current page, in order. */
   items: T[];
-  /** Accessible name of the list, such as "Tickets". The row count is added to it. */
   label: string;
-  /** Title content, such as an icon or key before the text. Screen readers still use `item.title`. */
   renderTitle?: ((item: T) => ReactNode) | undefined;
-  /** Labelled values under the title. Only the first four show; leave out empty values. */
   values?: ((item: T) => RecordListValue[]) | undefined;
-  /** Choice badges, such as status and tags. Leave out empty choices. */
   badges?: ((item: T) => ReactNode) | undefined;
-  /** Row actions, such as an Edit button and a `DropdownMenu`. Clicks here do not open the row. */
   renderActions?: ((item: T) => ReactNode) | undefined;
-  /** Click or Enter on a row. Open your own Sheet or Dialog here. */
   onItemOpen?: ((item: T) => void) | undefined;
-  /** `"loading"` dims the current rows, or shows skeleton rows when there are none. Defaults to `"ready"`. */
   status?: RecordListStatus | undefined;
-  /** Error description. Defaults to a short generic message. */
   error?: ReactNode;
-  /** Shows a "Try again" button in the error state. */
   onRetry?: (() => void) | undefined;
-  /** Shown when `items` is empty and ready. Pass a `StatePanel` or text. */
   empty?: ReactNode;
-  /** Shown under the rows, inside the panel. Put the app's `Pagination` here. */
   footer?: ReactNode;
-  /** `"sm"` uses less padding for dense pages. Defaults to `"md"`. */
   density?: RecordListDensity | undefined;
-  /** Gets `focusFirst()` for moving focus after a page change. */
   ref?: Ref<RecordListHandle> | undefined;
   className?: string | undefined;
 }
@@ -91,7 +68,6 @@ const rowsName = (label: string, count: number) => `${label}, ${count} ${count =
 const hint = (entry: RecordListValue) =>
   entry.text ?? (typeof entry.value === 'string' || typeof entry.value === 'number' ? String(entry.value) : undefined);
 
-/** Keeps only the active row's own controls in the tab order, so Tab leaves the list after them. */
 function syncTabStops(list: HTMLElement) {
   for (const row of list.querySelectorAll<HTMLElement>(`[${ROW}]`)) {
     const active = row.tabIndex === 0;
@@ -131,13 +107,6 @@ function SkeletonRows() {
   );
 }
 
-/**
- * A reading and triage list of records: one row per record on the current
- * page, with a title, up to four labelled values, choice badges, and row
- * actions. The list is one tab stop. Arrow keys, Home, and End move between
- * rows, Enter opens a row, and Tab reaches the focused row's actions. The app
- * owns data, paging, and what the actions do.
- */
 export function RecordList<T extends RecordListItem>({
   items,
   label,
@@ -192,7 +161,6 @@ export function RecordList<T extends RecordListItem>({
     () => ({
       focusFirst() {
         pendingFocus.current = true;
-        // A task, not a microtask, so a switch to loading queued in the same handler commits first.
         setTimeout(() => latestFlush.current());
       },
     }),
@@ -239,7 +207,6 @@ export function RecordList<T extends RecordListItem>({
   const open = (event: MouseEvent<HTMLElement>, item: T) => {
     const target = event.target as HTMLElement;
     const row = event.currentTarget;
-    // Portaled menus bubble through React, so check the DOM too.
     if (!onItemOpen || !row.contains(target)) return;
     const control = target.closest(FOCUSABLE);
     if (control && control !== row && row.contains(control)) return;

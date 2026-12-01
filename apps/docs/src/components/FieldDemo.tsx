@@ -26,7 +26,6 @@ function Example({ title, description, children }: { title: string; description:
   );
 }
 
-/** Sample Textarea: Sprout has no Textarea yet, so the docs wire one with useFieldControl. */
 function DemoTextarea({ className, ...rest }: ComponentProps<'textarea'>) {
   const props = useFieldControl(rest);
   return (
@@ -78,7 +77,6 @@ function DemoSelect({
 const count = (value: string, max: number) =>
   `${value.length.toLocaleString('en-US')} / ${max.toLocaleString('en-US')}`;
 
-// Moves focus to the first invalid control after a failed submit.
 function focusFirstInvalid(form: HTMLFormElement) {
   requestAnimationFrame(() => {
     const target = form.querySelector<HTMLElement>(
@@ -558,7 +556,6 @@ function CredentialControl({
   value: string | null;
   onChoose: () => void;
 }) {
-  // A button cannot carry aria-required; the visible marker still says Required.
   const { 'aria-required': _required, ...props } = useFieldControl(rest);
   return (
     <Button type="button" variant="outline" className="field-demo-credential" {...props} onClick={onChoose}>

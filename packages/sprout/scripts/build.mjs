@@ -6,8 +6,6 @@ const at = relative => fileURLToPath(new URL(relative, import.meta.url));
 const next = at('../dist.next/');
 const old = at('../dist.old/');
 
-// Build beside dist and swap, so the docs dev server never sees a missing
-// or half-written dist while a build runs or fails.
 await rm(next, { recursive: true, force: true });
 execFileSync('tsc', ['-p', 'tsconfig.json', '--outDir', next], {
   cwd: at('../'),

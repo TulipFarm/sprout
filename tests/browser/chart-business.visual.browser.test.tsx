@@ -5,7 +5,6 @@ import { BusinessFixture } from './chart-business-fixture.js';
 import { setTheme, settle, themes } from './support.js';
 
 it.each(themes)('business charts %s %s', async (theme, mode) => {
-  // Tall enough that every chart paints inside the shot.
   await page.viewport(760, 3400);
   setTheme(theme, mode);
   const screen = await render(<BusinessFixture />);

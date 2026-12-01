@@ -263,7 +263,6 @@ const section = path.startsWith('/components/') ? 'components' : 'docs';
     sidebarScroll = document.querySelector('.docs-sidebar')?.scrollTop ?? 0;
   });
 
-  // Moving the persisted sidebar into the new document resets its scrollTop to 0.
   document.addEventListener('astro:after-swap', () => {
     const sidebar = document.querySelector<HTMLElement>('.docs-sidebar');
     if (sidebar) sidebar.scrollTop = sidebarScroll;

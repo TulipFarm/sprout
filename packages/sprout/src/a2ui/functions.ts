@@ -12,8 +12,6 @@ import {
   type ValidationResult,
 } from './core.js';
 
-// --- The A2UI regex dialect ------------------------------------------------
-
 type CharSet = (codePoint: number) => boolean;
 type Item = { atom: Atom; min: number; max: number };
 type Atom =
@@ -26,7 +24,6 @@ const isWord: CharSet = c => isDigit(c) || (c >= 65 && c <= 90) || (c >= 97 && c
 const isSpace: CharSet = c => /\s/u.test(String.fromCodePoint(c));
 const isLineTerminator: CharSet = c => c === 10 || c === 13 || c === 0x2028 || c === 0x2029;
 const syntaxCharacters = '^$\\.*+?()[]{}|/';
-// Enough code points to tell the dialect's character sets apart.
 const samples = [...Array.from({ length: 128 }, (_, c) => c), 0xa0, 0xe9, 0x2028, 0x3000, 0x4e00, 0x1f600];
 const overlaps = (left: CharSet, right: CharSet) => samples.some(c => left(c) && right(c));
 
@@ -43,7 +40,6 @@ function parsePattern(source: string): Item[][] {
     at += count;
     return parseInt(digits, 16);
   };
-  // Returns a set for a class escape, or one code point.
   const escape = (inClass: boolean): CharSet | number => {
     const char = source[at++];
     if (char === undefined) return fail('trailing backslash.');
@@ -197,8 +193,6 @@ function parsePattern(source: string): Item[][] {
   return result;
 }
 
-// A group whose only content is one atom counts as that atom, unless both
-// repeat: the engine still backtracks through nested repeats such as (a+)+.
 function unwrap(item: Item): Item {
   const { atom } = item;
   if (atom.kind !== 'group' || atom.branches.length !== 1 || atom.branches[0]!.length !== 1) return item;
@@ -261,7 +255,6 @@ function checkSafety(branches: readonly Item[][]) {
 const maxPatternLength = 256;
 const maxValueLength = 4096;
 
-/** Compiles a pattern in the A2UI regex dialect, or throws an `EXPRESSION_ERROR`. */
 export function compileRegex(pattern: string): RegExp {
   if ([...pattern].length > maxPatternLength) fail(`patterns are at most ${maxPatternLength} code points.`);
   checkSafety(parsePattern(pattern));
@@ -271,8 +264,6 @@ export function compileRegex(pattern: string): RegExp {
     return fail((error as Error).message);
   }
 }
-
-// --- Formatting ------------------------------------------------------------
 
 const asNumber = (value: unknown) =>
   typeof value === 'number' ? value : typeof value === 'string' ? Number(value) : NaN;
@@ -290,12 +281,10 @@ function numberOptions(args: { decimals?: unknown; grouping?: unknown }): Intl.N
 
 const dateTokens = /'([^']*)'|yyyy|yy|MMMM|MMM|MM|M|dd|d|EEEE|EEE|E|HH|H|hh|h|mm|ss|a/g;
 
-/** Formats a date with Unicode TR35 tokens such as `MMM d, yyyy` and `HH:mm`. */
 export function formatDate(value: unknown, format: string, locale?: string): string {
   const dateOnly = typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value);
   const date = value instanceof Date ? value : new Date(typeof value === 'number' ? value : asString(value));
   if (Number.isNaN(date.getTime())) throw new EvaluationError('EXPRESSION_ERROR', 'formatDate: not a date.');
-  // A date without a time is a calendar day, so read it in UTC to keep the day.
   const timeZone = dateOnly ? 'UTC' : undefined;
   const part = (options: Intl.DateTimeFormatOptions) =>
     new Intl.DateTimeFormat(locale, { ...options, timeZone }).format(date);
@@ -353,10 +342,7 @@ export function formatDate(value: unknown, format: string, locale?: string): str
   });
 }
 
-// --- The basic functions ---------------------------------------------------
-
 const valid: ValidationResult = { valid: true };
-// No message, so the check's own message is shown; see toValidationResult.
 const invalid = (code: string): ValidationResult => ({ valid: false, code, severity: 'error' });
 const isEmpty = (value: unknown) =>
   value === null ||
@@ -377,7 +363,6 @@ const numberArgs = {
 };
 const isUri = (value: string) => /^[a-z][a-z0-9+.-]*:\S+$/i.test(value);
 
-/** Opens HTTP, HTTPS and mailto links in a new tab. */
 export function openLink(url: unknown) {
   const href = asString(url).trim();
   if (!/^(https?:\/\/|mailto:)/i.test(href))
@@ -386,7 +371,6 @@ export function openLink(url: unknown) {
   return null;
 }
 
-/** A2UI's basic renderer functions: checks, formatting and logic, plus `openUrl`. */
 export const basicFunctions = {
   required: defineFunction({
     description: 'Passes when the value is not empty: not null, an empty string or list, or false.',

@@ -25,20 +25,13 @@ import { cn } from '../internal/classes.js';
 
 export const resizableOrientationNames = ['horizontal', 'vertical'] as const;
 
-/** `"horizontal"` places panels side by side. `"vertical"` stacks them. */
 export type ResizableOrientation = (typeof resizableOrientationNames)[number];
 
-/**
- * Numbers are pixels. Strings may end in `%`, `px`, `rem`, `em`, `vw`, or `vh`.
- * A string without a unit is a percentage, so `"40"` is the same as `"40%"`.
- */
 export type ResizableSize = number | string;
 
-/** Panel sizes in percent of the group, keyed by panel `id`. */
 export type ResizableLayout = Record<string, number>;
 
 export interface ResizableLayoutChangeDetails {
-  /** True for pointer and keyboard resizes. False for mount and container changes. */
   isUserInteraction: boolean;
 }
 
@@ -86,7 +79,6 @@ const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : us
 const KEYBOARD_STEP = 5;
 const EPSILON = 0.001;
 
-/** Percent value of a size that can be resolved without measuring, or undefined. */
 function staticPercent(size: ResizableSize | undefined) {
   if (typeof size !== 'string') return undefined;
   const value = size.trim();
@@ -119,7 +111,6 @@ function toPercent(size: ResizableSize | undefined, available: number, element: 
 const clamp = (value: number, { min, max }: Bounds) => Math.min(Math.max(value, min), max);
 const total = (sizes: number[]) => sizes.reduce((sum, size) => sum + size, 0);
 
-/** Clamp each size to its bounds, then spread any remainder over panels with room. */
 function validate(sizes: number[], bounds: Bounds[]) {
   const next = sizes.map((size, index) => clamp(size, bounds[index]!));
   for (let pass = 0; pass < 8; pass += 1) {
@@ -135,11 +126,6 @@ function validate(sizes: number[], bounds: Bounds[]) {
   return Math.abs(sum - 100) < EPSILON || sum <= 0 ? next : next.map(size => (size / sum) * 100);
 }
 
-/**
- * Move the boundary after panel `pivot` by `delta` percent. The adjacent panel
- * on the growing side takes the space; panels on the shrinking side give it up
- * nearest first, each down to its minimum.
- */
 function resize(base: number[], bounds: Bounds[], pivot: number, delta: number) {
   const next = [...base];
   if (Math.abs(delta) < EPSILON) return next;
@@ -183,17 +169,12 @@ function assignRef<T>(ref: Ref<T> | undefined, value: T | null) {
 }
 
 export interface ResizablePanelGroupProps extends ComponentProps<'div'> {
-  /** `"horizontal"` (default) places panels side by side. `"vertical"` stacks them. */
   orientation?: ResizableOrientation;
-  /** Starting sizes by panel `id`, such as a layout saved by `useResizableLayout`. */
   defaultLayout?: ResizableLayout | undefined;
-  /** Called on every change, including each pointer move while dragging. */
   onLayoutChange?: ((layout: ResizableLayout) => void) | undefined;
-  /** Called once a change settles: on mount, after a drag ends, and after each key press. */
   onLayoutChanged?: ((layout: ResizableLayout, details: ResizableLayoutChangeDetails) => void) | undefined;
 }
 
-/** A row or column of resizable panels separated by `ResizableHandle`s. */
 export function ResizablePanelGroup({
   orientation = 'horizontal',
   defaultLayout,
@@ -490,17 +471,12 @@ export function ResizablePanelGroup({
 }
 
 export interface ResizablePanelProps extends Omit<ComponentProps<'div'>, 'id'> {
-  /** Key for this panel in layouts. Set it when saving layouts or showing panels conditionally. */
   id?: string;
-  /** Starting size. Panels without one share the space that is left. */
   defaultSize?: ResizableSize | undefined;
-  /** Smallest size while resizing. Defaults to 0%. */
   minSize?: ResizableSize | undefined;
-  /** Largest size while resizing. Defaults to 100%. */
   maxSize?: ResizableSize | undefined;
 }
 
-/** One resizable region. It must be a direct child of `ResizablePanelGroup`. */
 export function ResizablePanel({
   id: idProp,
   defaultSize,
@@ -545,14 +521,9 @@ export function ResizablePanel({
 }
 
 export interface ResizableHandleProps extends ComponentProps<'div'> {
-  /** Shows a small grip on the line, for splits people resize often. */
   withHandle?: boolean;
 }
 
-/**
- * The divider between two panels. Drag it, or focus it and use the arrow keys.
- * Home and End move it to the first panel's minimum and maximum size.
- */
 export function ResizableHandle({
   withHandle = false,
   className,
@@ -619,13 +590,9 @@ export function ResizableHandle({
 }
 
 export interface UseResizableLayoutOptions {
-  /** Storage key for this split. Use one per place the split appears. */
   id: string;
-  /** Panel ids currently shown. Each set of panels keeps its own saved layout. */
   panelIds?: readonly string[] | undefined;
-  /** Only save sizes the person chose, not the starting layout. */
   onlySaveAfterUserInteractions?: boolean | undefined;
-  /** Where to save. Defaults to `localStorage`. */
   storage?: Pick<Storage, 'getItem' | 'setItem'> | undefined;
 }
 
@@ -644,10 +611,6 @@ function browserStorage() {
   }
 }
 
-/**
- * Remembers a group's layout between visits. Spread the result onto
- * `ResizablePanelGroup` as `defaultLayout` and `onLayoutChanged`.
- */
 export function useResizableLayout({
   id,
   panelIds,

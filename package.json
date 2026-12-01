@@ -25,7 +25,7 @@
     "stats": "node tools/component-stats/stats.mjs",
     "size": "pnpm --filter @tulipfarm/sprout build && node tools/bundle-size/size.mjs measure",
     "size:readme": "pnpm --filter @tulipfarm/sprout build && node tools/bundle-size/size.mjs readme && oxfmt README.md",
-    "lint": "oxfmt --check && oxlint --deny-warnings .",
+    "lint": "oxfmt --check && oxlint --deny-warnings . && node --test tools/lint/*.test.mjs",
     "lint:fix": "oxlint --fix .",
     "format": "oxfmt",
     "format:check": "oxfmt --check",

@@ -144,7 +144,6 @@ const rect = (node: Element) => node.getBoundingClientRect();
 const headers = (root: Element) =>
   [...root.querySelectorAll('thead th:not([data-selection])')].map(th => th.textContent!.trim());
 
-// dnd-kit attaches its keydown listener in a task after pickup.
 async function keyboardDrag(handle: HTMLElement, key: string) {
   handle.focus();
   await userEvent.keyboard(' ');
@@ -180,7 +179,6 @@ describe('Table in a real browser', () => {
 
   it('keyboard resizing changes the drawn column width', async () => {
     await page.viewport(1280, 900);
-    // Narrower than the summed widths, so the table sits at its minimum width.
     const screen = await render(
       <div style={{ width: 600 }}>
         <Layout />

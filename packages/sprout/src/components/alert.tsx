@@ -24,10 +24,6 @@ export interface AlertProps extends useRender.ComponentProps<'div', AlertState> 
   variant?: AlertVariant;
 }
 
-/**
- * A static message block. It announces itself with `role="alert"` by default;
- * pass `role="status"` or `role="note"` for messages that should not interrupt.
- */
 export function Alert({ className, variant = 'default', render, ref, role = 'alert', ...props }: AlertProps) {
   return useRender({
     defaultTagName: 'div',
@@ -60,5 +56,4 @@ function part(slot: PartSlot, base: string) {
 
 export const AlertTitle = part('alert-title', 'sprout-alert-title');
 export const AlertDescription = part('alert-description', 'sprout-alert-description');
-/** Pins a compact control, such as an Undo button, to the top-right corner. */
 export const AlertAction = part('alert-action', 'sprout-alert-action');

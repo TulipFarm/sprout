@@ -1,6 +1,5 @@
 import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
-// TypeScript 7 has no stable JS compiler API yet, so the board parses with TypeScript 6.
 import ts from 'typescript-6';
 
 const ai = new Set(
@@ -8,7 +7,6 @@ const ai = new Set(
     ' ',
   ),
 );
-// Card slugs whose Sprout port is part of another component, so they get no card.
 export const mergedInto = new Map([
   ['action-button', 'button'],
   ['bubble', 'message'],
@@ -22,7 +20,6 @@ export const mergedInto = new Map([
   ['table-pagination', 'table'],
   ['drawer', 'sheet'],
 ]);
-// Card slugs cut from Sprout's scope. Only Cloud's components/ui modules with importers get cards.
 export const removed = new Set([
   'item',
   'chat-suggestions',

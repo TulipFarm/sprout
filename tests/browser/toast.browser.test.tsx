@@ -154,7 +154,6 @@ describe('Toast in a real browser', () => {
     const item = named('Draft saved');
     await userEvent.hover(item);
     await settle();
-    // Base UI rebases the start on the first move, so drag in real steps.
     const { x, y } = rect(item);
     const mouse = (type: string, dx: number) =>
       cdp().send('Input.dispatchMouseEvent', {

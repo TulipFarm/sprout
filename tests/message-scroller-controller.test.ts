@@ -5,11 +5,7 @@ import {
   type MessageScrollerOptions,
 } from '../packages/sprout/src/internal/message-scroller.js';
 
-// A tiny layout engine: items stack top to bottom inside a viewport of fixed
-// height, so the controller's measurements behave like a real browser.
 let frames: FrameRequestCallback[] = [];
-// Some tests start real autoscroll timers; dispose clears them before jsdom
-// is torn down, or they fire later and throw.
 const controllers: MessageScrollerController[] = [];
 const flush = () => {
   for (let i = 0; i < 10 && frames.length; i++) {
@@ -166,17 +162,14 @@ describe('MessageScrollerController', () => {
     expect(s.viewport.hasAttribute('data-autoscrolling')).toBe(true);
     vi.advanceTimersByTime(200);
     expect(s.viewport.hasAttribute('data-autoscrolling')).toBe(false);
-    // Following hides the end edge.
     expect(s.controller.stateStore.getSnapshot().end).toBe(false);
 
-    // New output keeps following.
     s.add(100);
     s.controller.handleContentChange();
     flush();
     expect(s.scrollTop).toBe(200);
     vi.advanceTimersByTime(200);
 
-    // The reader scrolls up.
     s.controller.userScrollIntent();
     s.viewport.scrollTop = 50;
     s.controller.syncAfterScroll();
@@ -188,7 +181,6 @@ describe('MessageScrollerController', () => {
     s.controller.handleContentChange();
     expect(s.scrollTop).toBe(50);
 
-    // Scrolling back to the end resumes following.
     s.viewport.scrollTop = 1000;
     s.controller.syncAfterScroll();
     s.add(100);
@@ -196,7 +188,6 @@ describe('MessageScrollerController', () => {
     vi.advanceTimersByTime(200);
     expect(s.scrollTop).toBe(400);
 
-    // A resize while following jumps to the end again.
     s.viewport.scrollTop = 390;
     s.controller.handleResize();
     expect(s.scrollTop).toBe(400);
@@ -218,7 +209,6 @@ describe('MessageScrollerController', () => {
     const anchor = s.add(50, { id: 'a', anchor: true });
     s.add(400);
     s.controller.handleContentChange();
-    // offset 200, minus 20px peek
     expect(s.scrollTop).toBe(180);
     expect(anchor.style.contentVisibility).toBe('');
   });
@@ -245,7 +235,6 @@ describe('MessageScrollerController', () => {
     });
     s.controller.applyDefaultOrSettle();
     expect(s.scrollTop).toBe(100);
-    // Same option again keeps the applied state.
     s.controller.setOptions({ ...s.controller.options });
     s.viewport.scrollTop = 0;
     s.controller.applyDefaultOrSettle();
@@ -264,7 +253,6 @@ describe('MessageScrollerController', () => {
     s.controller.handleContentChange();
     s.controller.applyDefaultOrSettle();
     s.add(300, { id: 'x' });
-    // The start default is applied as soon as an item lands.
     s.controller.handleContentChange();
     expect(s.scrollTop).toBe(0);
   });
@@ -338,7 +326,6 @@ describe('MessageScrollerController', () => {
     s.controller.registerMessage('ghost', detached, null);
     expect(s.controller.scrollToMessage('ghost')).toBe(true);
     flush();
-    // Unregistering only removes the matching element.
     s.controller.registerMessage('ghost', null, document.createElement('div'));
     s.controller.registerMessage('ghost', null, detached);
     s.controller.handleContentChange();
@@ -351,14 +338,12 @@ describe('MessageScrollerController', () => {
     const turn = s.add(60, { id: 'turn', anchor: true });
     s.controller.handleContentChange();
     expect(s.scrollTop).toBe(180);
-    // The reply streams in and grows.
     const reply = s.add(40, { id: 'reply' });
     s.controller.handleContentChange();
     reply.dataset.h = '500';
     s.controller.handleResize();
     expect(s.scrollTop).toBe(180);
     expect(turn.isConnected).toBe(true);
-    // A user scroll releases the pin.
     s.controller.userScrollIntent();
     s.controller.handleResize();
     flush();
@@ -393,7 +378,6 @@ describe('MessageScrollerController', () => {
     s.items[2]!.dataset.scrollAnchor = 'true';
     s.controller.handleContentChange();
     expect(s.scrollTop).toBe(180);
-    // Already handled, so another change just commits.
     s.controller.handleContentChange();
     expect(s.scrollTop).toBe(180);
   });

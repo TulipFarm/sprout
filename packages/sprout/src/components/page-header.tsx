@@ -8,11 +8,8 @@ import { cn } from '../internal/classes.js';
 import { Button } from './button.js';
 
 export interface PageChrome {
-  /** App header element that receives the back link and page title. */
   title: HTMLElement | null;
-  /** App header element that receives page actions. */
   actions: HTMLElement | null;
-  /** Formats `document.title` from a string page title. Omit to leave it alone. */
   documentTitle?: ((title: string) => string) | undefined;
 }
 
@@ -22,9 +19,7 @@ export const PageChromeContext = createContext<PageChrome>({
 });
 
 export interface PageLink {
-  /** Visible text, and the accessible name when the back label is hidden. */
   label: string;
-  /** Link element to render, such as `<a href />` or a router link. */
   link: ReactElement;
 }
 
@@ -32,13 +27,10 @@ export interface PageHeaderProps {
   title: ReactNode;
   description?: ReactNode;
   actions?: ReactNode;
-  /** Back link above the title. Below 640px only its chevron shows. */
   back?: PageLink | undefined;
-  /** Shows the title as the last step of a breadcrumb under this parent page. */
   parent?: PageLink | undefined;
   titleId?: string | undefined;
   titleRef?: Ref<HTMLHeadingElement> | undefined;
-  /** Lets code move focus to the title, for example after navigation. */
   focusable?: boolean | undefined;
   className?: string | undefined;
 }
@@ -178,7 +170,6 @@ export interface PageActionsProps {
   className?: string | undefined;
 }
 
-/** Page-level actions without a header: moved into the app header when one is provided. */
 export function PageActions({ children, className }: PageActionsProps) {
   const { actions } = useContext(PageChromeContext);
   return actions ? (

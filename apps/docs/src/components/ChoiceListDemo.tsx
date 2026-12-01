@@ -28,8 +28,6 @@ function Panel({ caption, testId, children }: { caption: string; testId?: string
   );
 }
 
-/* Sample data mirrors what Cloud passes in. Agent questions arrive with
-   "(Recommended)" in the label; Bud reply styles carry an extra value. */
 const replyStyles = [
   {
     id: 'short',

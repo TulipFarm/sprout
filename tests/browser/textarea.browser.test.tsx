@@ -88,7 +88,6 @@ describe('Textarea in a real browser', () => {
       expect(height(area(`rows ${rows}`))).toBe(px);
     const notes = page.getByLabelText('auto', { exact: true });
     await notes.fill(Array.from({ length: 10 }, (_, i) => `Line ${i + 1}`).join('\n'));
-    // Ten 20px lines plus 16px padding and 2px border.
     expect(height(area('auto'))).toBe(218);
     await notes.fill('Short');
     expect(height(area('auto'))).toBe(96);

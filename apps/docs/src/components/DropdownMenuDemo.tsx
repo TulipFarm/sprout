@@ -74,7 +74,6 @@ function Status({ children }: { children: ReactNode }) {
   );
 }
 
-/* Playground: every part in both content sizes. */
 export function DropdownMenuPlayground() {
   const [checked, setChecked] = useState(true);
   const [view, setView] = useState('list');
@@ -140,7 +139,6 @@ const moreTrigger = (label: string, variant: 'ghost' | 'outline', size: 'icon-sm
   <Button variant={variant} size={size} aria-label={label} />
 );
 
-/* Row and page actions: icon triggers paired with each content size. */
 export function DropdownMenuActions() {
   const [result, setResult] = useState('');
   const [pinned, setPinned] = useState(false);
@@ -433,7 +431,6 @@ export function DropdownMenuActions() {
   );
 }
 
-/* Chat header and composer. */
 export function DropdownMenuChat() {
   const [result, setResult] = useState('');
   const [locked, setLocked] = useState(false);
@@ -503,7 +500,6 @@ export function DropdownMenuChat() {
   );
 }
 
-/* Selection toolbars: loading, outcome, and disabled items. */
 export function DropdownMenuSelection() {
   const later = useLater();
   const [exporting, setExporting] = useState(false);
@@ -623,7 +619,6 @@ const statusOptions = [
   { id: 'done', label: 'Done' },
 ];
 
-/* Checkbox menus stay open while people toggle several options. */
 export function DropdownMenuChecks() {
   const [values, setValues] = useState<string[]>(['todo', 'doing']);
   const [shown, setShown] = useState<string[]>(['name', 'status', 'owner']);
@@ -706,7 +701,6 @@ const themes = [
   { value: 'dark', label: 'Dark', icon: MoonIcon },
 ] as const;
 
-/* Sidebar workspace and account menus. Links stay on this page. */
 export function DropdownMenuSidebar() {
   const [current, setCurrent] = useState(workspaces[0]);
   const [theme, setTheme] = useState('system');
@@ -832,7 +826,6 @@ export function DropdownMenuSidebar() {
   );
 }
 
-/* Controlled open state with a keyboard shortcut and custom final focus. */
 export function DropdownMenuControlled() {
   const [open, setOpen] = useState(false);
   const [favorite, setFavorite] = useState(false);
@@ -904,7 +897,6 @@ export function DropdownMenuControlled() {
   );
 }
 
-/* The parts compose inside a Base UI Menubar, as Cloud's Menubar does. */
 export function DropdownMenuMenubar() {
   const [layout, setLayout] = useState('board');
   const [result, setResult] = useState('');

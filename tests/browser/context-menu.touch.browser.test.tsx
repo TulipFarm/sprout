@@ -75,7 +75,6 @@ const trigger = () => page.getByRole('group', { name: 'Sample card actions' });
 const menus = () => page.getByRole('menu');
 const content = () => document.querySelector('[data-slot="context-menu-content"]')!;
 
-/** The menu stays in the viewport, and nothing inside it spills sideways. */
 function contained(menu: Element) {
   const box = menu.getBoundingClientRect();
   return {
@@ -100,7 +99,6 @@ describe('ContextMenu on a touch screen', () => {
       type: 'touchStart',
       touchPoints: [point],
     });
-    // Base UI opens on a held touch, so the finger has to stay down.
     await new Promise(resolve => setTimeout(resolve, 700));
     await session.send('Input.dispatchTouchEvent', {
       type: 'touchEnd',

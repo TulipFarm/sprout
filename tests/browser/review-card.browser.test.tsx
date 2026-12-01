@@ -105,7 +105,6 @@ describe('ReviewCard in a real browser', () => {
     await expect.element(screen.getByText('Supplier deliveries', { exact: true })).not.toBeInTheDocument();
     await userEvent.keyboard(' ');
     await expect.element(trigger).toHaveAttribute('aria-expanded', 'true');
-    // The trigger's overlay covers the whole header, badge included.
     const badge = card.element().querySelector('.sprout-review-card-badge')!;
     const { x, y, width, height } = badge.getBoundingClientRect();
     expect(document.elementFromPoint(x + width / 2, y + height / 2)).toBe(trigger.element());

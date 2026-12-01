@@ -84,10 +84,6 @@ function Toggle({
   );
 }
 
-/* ------------------------------------------------------------------ */
-/* Playground swap                                                     */
-/* ------------------------------------------------------------------ */
-
 function SwapExample() {
   const [active, setActive] = useState(true);
   return (
@@ -113,10 +109,6 @@ function SwapExample() {
     </Example>
   );
 }
-
-/* ------------------------------------------------------------------ */
-/* Table query bar                                                     */
-/* ------------------------------------------------------------------ */
 
 const layouts = [
   { value: 'table', label: 'Table', icon: GridIcon },
@@ -441,10 +433,6 @@ function QueryBarExample() {
     </Example>
   );
 }
-
-/* ------------------------------------------------------------------ */
-/* Files toolbar                                                       */
-/* ------------------------------------------------------------------ */
 
 const sections = [
   { value: 'mine', label: 'My files' },

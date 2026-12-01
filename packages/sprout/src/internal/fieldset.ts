@@ -1,9 +1,5 @@
 import { useCallback, useState, type Ref } from 'react';
 
-/**
- * Base UI roots are spans, which `<fieldset disabled>` does not disable. Track the
- * enclosing fieldsets so the control can pass a real `disabled` to Base UI.
- */
 export function useFieldsetDisabled<T extends Element>(ref: Ref<T> | undefined) {
   const [disabled, setDisabled] = useState(false);
   const mergedRef = useCallback(

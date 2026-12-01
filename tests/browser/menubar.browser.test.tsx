@@ -106,7 +106,6 @@ const item = (name: RegExp | string) => page.getByRole('menuitem', { name });
 const content = () => document.querySelector<HTMLElement>('[data-slot="menubar-content"]')!;
 const subContent = () => document.querySelector<HTMLElement>('[data-slot="menubar-sub-content"]')!;
 
-/** The menu stays in the viewport, and nothing inside it spills sideways. */
 function contained(menu: Element) {
   const box = menu.getBoundingClientRect();
   return {
@@ -122,7 +121,6 @@ const fits = { inViewport: true, inside: true, noScroll: true };
 
 const textStart = (node: Element) => node.getBoundingClientRect().left + parseFloat(getComputedStyle(node).paddingLeft);
 
-/** Tabs from the top of the page, whatever the previous test left focused. */
 async function tabFromStart() {
   const start = document.createElement('button');
   document.body.prepend(start);

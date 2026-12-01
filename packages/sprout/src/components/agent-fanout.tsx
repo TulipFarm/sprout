@@ -25,45 +25,25 @@ export type AgentFanoutLayout = (typeof agentFanoutLayoutNames)[number];
 
 export interface AgentFanoutAgent {
   id: string;
-  /** The agent's role, such as “Researcher”. */
   name: string;
-  /** The model it runs on, such as “Sonnet 5.5”. Defaults to the brand's name. */
   model?: string | undefined;
-  /** The model's maker. Its logo marks the agent. */
   brand?: Brand | undefined;
-  /** Replaces the brand logo, for agents that are not a known model. */
   icon?: ReactNode;
-  /** What the agent was asked to do. */
   task: string;
-  /** The apps the agent uses, shown before the task. */
   tools?: readonly Brand[] | undefined;
   status: AgentFanoutStatus;
-  /** How long the agent has run, in ms. Your app owns the clock. */
   elapsed?: number | undefined;
-  /** Why it failed, or what it needs from you. Shown in the header's list. */
   reason?: string | undefined;
-  /** The agents this agent started. */
   agents?: readonly AgentFanoutAgent[] | undefined;
 }
 
 export interface AgentFanoutProps {
-  /** The agent that starts the others. */
   agent: AgentFanoutAgent;
-  /** The header title. */
   title?: ReactNode;
-  /**
-   * `tree` puts the first agents it starts side by side, narrowing their cards
-   * to fit, `list` stacks every agent under its parent, and `auto` uses `tree`
-   * while the narrowest cards still fit the width.
-   */
   layout?: AgentFanoutLayout | undefined;
-  /** Agents whose subagents start hidden. */
   defaultCollapsed?: readonly string[] | undefined;
-  /** Shows Retry on failed agents in the header's list. */
   onRetry?: ((agent: AgentFanoutAgent) => void) | undefined;
-  /** Shows Dismiss on failed agents in the header's list. */
   onDismiss?: ((agent: AgentFanoutAgent) => void) | undefined;
-  /** Shows Open on agents that need you in the header's list. */
   onOpen?: ((agent: AgentFanoutAgent) => void) | undefined;
   className?: string | undefined;
 }
@@ -90,7 +70,6 @@ const maxTools = 4;
 
 const pad = (value: number) => String(value).padStart(2, '0');
 
-/** 9s, 1m 06s, 2h 05m. */
 function formatElapsed(ms: number) {
   const seconds = Math.max(0, Math.floor(ms / 1000));
   if (seconds < 60) return `${seconds}s`;
@@ -103,14 +82,12 @@ function flatten(agent: AgentFanoutAgent): AgentFanoutAgent[] {
   return [agent, ...(agent.agents ?? []).flatMap(flatten)];
 }
 
-/** Levels in the tree, counting `agent` as one. */
 function levels(agent: AgentFanoutAgent): number {
   return 1 + Math.max(0, ...(agent.agents ?? []).map(levels));
 }
 
 const plural = (count: number, one: string, many: string) => `${count} ${count === 1 ? one : many}`;
 
-/** Running, or started an agent that is. */
 const busy = (agent: AgentFanoutAgent): boolean => agent.status === 'running' || (agent.agents ?? []).some(busy);
 
 function Arc() {
@@ -139,7 +116,6 @@ function StatusIcon({ status }: { status: AgentFanoutStatus }) {
   }
 }
 
-/** A number that rolls in when it changes. */
 function Count({ value }: { value: number }) {
   return (
     <span key={value} className="sprout-agent-fanout-count">
@@ -222,7 +198,6 @@ function Branch({ agent, depth, row, collapsed, onToggle }: BranchProps) {
           {agent.tools && agent.tools.length > 0 && <Tools tools={agent.tools} />}
           <span className="sprout-agent-fanout-task-text">{agent.task}</span>
         </p>
-        {/* Stays in the DOM when empty: narrow cards show the status here. */}
         <div className="sprout-agent-fanout-foot">
           {agent.elapsed !== undefined && (
             <time dateTime={`PT${Math.max(0, Math.floor(agent.elapsed / 1000))}S`} className="sprout-agent-fanout-time">
@@ -338,7 +313,6 @@ type Geometry = { wires: Wire[]; dots: Dot[]; width: number; height: number };
 
 const emptyGeometry: Geometry = { wires: [], dots: [], width: 0, height: 0 };
 
-/** Whether the row fits, and the card width and gap it fits at, in px. */
 interface Fit {
   fits: boolean;
   card?: number;
@@ -347,7 +321,6 @@ interface Fit {
 
 const fullFit: Fit = { fits: true };
 
-/** Position inside `root`, ignoring transforms so running slides don't skew it. */
 function boxIn(element: HTMLElement, root: HTMLElement): Box | null {
   if (element.offsetParent === null) return null;
   let x = 0;
@@ -367,7 +340,6 @@ function boxIn(element: HTMLElement, root: HTMLElement): Box | null {
 
 const round = (value: number) => Math.round(value * 2) / 2;
 
-/** Elbow from a parent's bottom center to a child's top center, through a shared bus. */
 function busWire(sx: number, sy: number, child: Box) {
   const cx = round(child.x + child.w / 2);
   const bus = round(sy + (child.y - sy) / 2);
@@ -376,7 +348,6 @@ function busWire(sx: number, sy: number, child: Box) {
   return `M${sx} ${sy} V${bus - r} Q${sx} ${bus} ${sx + sign * r} ${bus} H${cx - sign * r} Q${cx} ${bus} ${cx} ${bus + r} V${child.y}`;
 }
 
-/** Down the parent's left rail, then into the child's left edge level with its mark. */
 function railWire(sx: number, sy: number, child: Box, hook: number) {
   const y = round(child.y + hook);
   const r = Math.min(8, child.x - sx, y - sy);
@@ -425,7 +396,6 @@ function measure(root: AgentFanoutAgent, tree: HTMLElement, collapsed: ReadonlyS
     if (drawn) dots.push({ id: agent.id, x: sx, y: sy, active });
   };
   walk(root);
-  // From the cards, not the tree's scroll size, which includes the last drawing.
   let width = 0;
   let height = 0;
   for (const box of boxes.values()) {
@@ -450,7 +420,6 @@ const sameGeometry = (a: Geometry, b: Geometry) =>
   });
 
 const svgNs = 'http://www.w3.org/2000/svg';
-// `--sprout-motion-ease`; WAAPI can't read custom properties.
 const easeOut = 'cubic-bezier(0.2, 0.8, 0.2, 1)';
 
 function svgNode<K extends keyof SVGElementTagNameMap>(tag: K, attributes: Record<string, string | number>) {
@@ -459,11 +428,6 @@ function svgNode<K extends keyof SVGElementTagNameMap>(tag: K, attributes: Recor
   return node;
 }
 
-/**
- * Cards and lines that just left fade out where they were: a copy of each
- * card, and its line drawing back to the parent. React has already removed
- * or hidden the real ones.
- */
 function leave(
   layer: HTMLElement,
   cards: ReadonlyMap<string, HTMLElement>,
@@ -525,13 +489,6 @@ function leave(
 
 const reducedMotion = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/**
- * Which agents started which, live. Each agent is a card with its model,
- * tools, task, status, and run time. The first agents the root starts sit
- * side by side; deeper ones stack under their parent. New agents draw their
- * line in, cards slide to make room, and the header counts agents that are
- * running, need you, or failed.
- */
 export function AgentFanout({
   agent,
   title = 'Agents',
@@ -548,7 +505,6 @@ export function AgentFanout({
   const [collapsed, setCollapsed] = useState<ReadonlySet<string>>(() => new Set(defaultCollapsed));
   const [fit, setFit] = useState<Fit>(fullFit);
   const [geometry, setGeometry] = useState<Geometry>(emptyGeometry);
-  // Animations wait for the first drawing, so the first render stays still.
   const [live, setLive] = useState(false);
   const places = useRef(new Map<string, Box>());
   const seen = useRef<ReadonlyMap<string, HTMLElement>>(new Map());
@@ -572,20 +528,17 @@ export function AgentFanout({
       return next;
     });
 
-  // The row gives up its gaps first, then card width, before `auto` stacks it.
   const decide = () => {
     const { agent, layout } = latest.current;
     const tree = treeRef.current;
     const probe = probeRef.current;
     if (layout === 'list' || !tree || !probe) return;
-    // The probe carries the tokens as resolved px in properties that take no room.
     const style = getComputedStyle(probe);
     const card = parseFloat(style.maxWidth) || probe.offsetWidth;
     const cardMin = Math.min(card, parseFloat(style.maxHeight) || card);
     const gap = parseFloat(style.marginRight) || 0;
     const gapMin = Math.min(gap, parseFloat(style.marginBottom) || gap);
     const indent = parseFloat(style.paddingLeft) || 0;
-    // Stacks under the row hang right of their card, into the gap.
     const overhang = indent * Math.max(0, levels(agent) - 2);
     const count = agent.agents?.length ?? 0;
     const gaps = Math.max(0, count - 1);
@@ -617,7 +570,6 @@ export function AgentFanout({
     const still = reducedMotion();
     if (animate && ghostRef.current) {
       const left = leave(ghostRef.current, seen.current, places.current, boxes, drawn.current, next, still);
-      // Ease the tree down so the cards that left can fade where they were.
       if (left && !still && height < lastHeight.current)
         tree.animate({ height: [`${lastHeight.current}px`, `${height}px`] }, { duration: 160, easing: easeOut });
     }

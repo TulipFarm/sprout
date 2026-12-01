@@ -42,19 +42,10 @@ type PositionerProps = Pick<
 >;
 
 export interface DropdownMenuContentProps extends MenuPrimitive.Popup.Props, PositionerProps {
-  /**
-   * `anchor` matches the trigger width (at least 8rem). `menu` is a fixed
-   * 16rem panel for icon triggers and longer labels.
-   */
   size?: DropdownMenuContentSize;
-  /** Where the portal renders. Defaults to `document.body`. */
   container?: MenuPrimitive.Portal.Props['container'];
 }
 
-/**
- * The menu surface. It renders its own portal and positioner, so place it
- * directly inside `DropdownMenu` or `DropdownMenuSub`.
- */
 export function DropdownMenuContent({
   align = 'start',
   alignOffset = 0,
@@ -103,7 +94,6 @@ export function DropdownMenuGroup(props: DropdownMenuGroupProps) {
 }
 
 interface Inset {
-  /** Indents the text to line up with items that have a leading icon. */
   inset?: boolean;
 }
 
@@ -163,7 +153,6 @@ export function DropdownMenuSubTrigger({ className, inset, children, ...props }:
 
 export type DropdownMenuSubContentProps = DropdownMenuContentProps;
 
-/** A nested menu surface. It opens to the side and sizes to its content. */
 export function DropdownMenuSubContent({
   align = 'start',
   alignOffset = -5,
@@ -251,7 +240,6 @@ export function DropdownMenuSeparator({ className, ...props }: DropdownMenuSepar
 
 export type DropdownMenuShortcutProps = ComponentProps<'span'>;
 
-/** Right-aligned hint text, such as a keyboard shortcut. It does not bind keys. */
 export function DropdownMenuShortcut({ className, ...props }: DropdownMenuShortcutProps) {
   return (
     <span data-slot="dropdown-menu-shortcut" {...props} className={cn('sprout-dropdown-menu-shortcut', className)} />

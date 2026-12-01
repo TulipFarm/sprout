@@ -42,7 +42,6 @@ function Example({ title, description, children }: { title: string; description:
   );
 }
 
-/** A message row with no avatar or meta lines, for examples about the bubble itself. */
 function Row({ align, children }: { align: MessageAlign; children: ReactNode }) {
   return (
     <Message align={align}>

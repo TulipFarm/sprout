@@ -21,38 +21,24 @@ export type MessageActionsAuthor = (typeof messageActionsAuthorNames)[number];
 
 export type MessageFeedback = 'up' | 'down';
 
-/** How a response was produced, shown when the send time is hovered or focused. */
 export interface MessageActionsStats {
-  /** Display name of the model that wrote the response. */
   model?: string | undefined;
-  /** Milliseconds from sending to the first streamed word. */
   firstTokenMs?: number | undefined;
-  /** Milliseconds from sending to the end of the response. */
   durationMs?: number | undefined;
   inputTokens?: number | undefined;
   outputTokens?: number | undefined;
-  /** Trace to look the response up by, shown in a monospace font so it can be selected. */
   traceId?: string | undefined;
 }
 
 export interface MessageActionsProps {
-  /** The Markdown the message was written in. Copy turns links into `label (url)` plain text. */
   text: string;
-  /** Names the actions "Message" for `"human"` and "Response" for `"assistant"`. */
   author?: MessageActionsAuthor;
-  /** ISO time the message was sent, shown last as a short local time with the full date on hover. */
   createdAt?: string | undefined;
-  /** Timing, model, and usage details listed under the full date when the time is hovered. */
   stats?: MessageActionsStats | undefined;
-  /** Returns formatted HTML to copy beside the plain text, read when Copy is pressed. */
   html?: (() => string | undefined) | undefined;
-  /** Hides the row until the surrounding Message is hovered or anything in it has focus. */
   hover?: boolean;
-  /** The rating already given. Pressing it again clears it. */
   feedback?: MessageFeedback | null | undefined;
-  /** Shows Helpful and Unhelpful toggles. */
   onFeedback?: ((value: MessageFeedback | null) => void) | undefined;
-  /** Shows a Regenerate button. */
   onRetry?: (() => void) | undefined;
   disabled?: boolean;
   className?: string | undefined;
@@ -165,7 +151,6 @@ function ActionButton({ label, ...props }: ComponentProps<typeof Button> & { lab
   );
 }
 
-/** Copy, feedback, regenerate, and send time for one chat message. */
 export function MessageActions({
   text,
   author = 'assistant',
@@ -254,10 +239,7 @@ export function MessageActions({
             <RotateRightIcon size="md" aria-hidden="true" />
           </ActionButton>
         )}
-        {createdAt && (
-          // The card grows away from the screen edge the message sits on.
-          <MessageTime createdAt={createdAt} stats={stats} align={author === 'human' ? 'end' : 'start'} />
-        )}
+        {createdAt && <MessageTime createdAt={createdAt} stats={stats} align={author === 'human' ? 'end' : 'start'} />}
       </div>
       {copy === 'error' && (
         <p role="alert" className="sprout-message-actions-error">
@@ -272,14 +254,12 @@ export function MessageActions({
 }
 
 export interface MessageBranchProps {
-  /** Zero-based version shown now. */
   index: number;
   total: number;
   onChange: (index: number) => void;
   className?: string | undefined;
 }
 
-/** Steps between regenerated versions of one response. */
 export function MessageBranch({ index, total, onChange, className }: MessageBranchProps) {
   return (
     <div

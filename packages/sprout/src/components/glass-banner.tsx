@@ -2,19 +2,11 @@ import { useEffect, useId, useImperativeHandle, useRef, type ComponentProps, typ
 import { cn } from '../internal/classes.js';
 
 export interface GlassBannerProps extends Omit<ComponentProps<'div'>, 'title' | 'children'> {
-  /** The headline on the glass. */
   title: ReactNode;
-  /** A quieter line under the title. It also names the chip list. */
   caption?: ReactNode;
-  /** `GlassChip` items. Up to three float around the art on wide banners. */
   children: ReactNode;
 }
 
-/**
- * A frosted showcase banner with draggable glass chips. The bubble art is
- * hidden from assistive technology; the chips are announced as a list named
- * by the caption, or by the title when there is no caption.
- */
 export function GlassBanner({ title, caption, className, children, ...props }: GlassBannerProps) {
   const id = useId();
   const titleId = `${id}-title`;
@@ -50,7 +42,6 @@ export function GlassBanner({ title, caption, className, children, ...props }: G
 }
 
 export interface GlassChipProps extends Omit<ComponentProps<'li'>, 'children'> {
-  /** A 28px round badge before the text, such as a brand glyph or icon. */
   icon?: ReactNode;
   children: ReactNode;
 }
@@ -62,12 +53,6 @@ const prefersReducedMotion = () =>
   typeof window.matchMedia === 'function' &&
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/**
- * A glass pill that can be dragged with a pointer and springs back on
- * release, stretching with its speed. The drag is play only: chips are not
- * controls and take no focus. With reduced motion the chip neither floats
- * nor springs; it snaps home on release.
- */
 export function GlassChip({ icon, className, children, ref, ...props }: GlassChipProps) {
   const chip = useRef<HTMLLIElement>(null);
   useImperativeHandle(ref, () => chip.current!, []);

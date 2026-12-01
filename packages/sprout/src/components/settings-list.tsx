@@ -6,15 +6,10 @@ export type SettingsGroupHeading = (typeof settingsGroupHeadingNames)[number];
 
 export interface SettingsGroupProps extends Omit<ComponentProps<'section'>, 'title'> {
   title: ReactNode;
-  /** Id for the title. When set, the section is named by its title. */
   titleId?: string;
   heading?: SettingsGroupHeading;
 }
 
-/**
- * A titled panel of settings rows. Children are stacked with a divider
- * between them; rows, notes, forms, and alerts can sit side by side.
- */
 export function SettingsGroup({
   title,
   titleId,
@@ -43,15 +38,10 @@ export function SettingsGroup({
 export interface SettingsRowProps extends Omit<ComponentProps<'div'>, 'children'> {
   label: ReactNode;
   description?: ReactNode;
-  /** Renders the label as a `<label>` for this control id. */
   htmlFor?: string;
   children?: ReactNode;
 }
 
-/**
- * One setting: a label and description, with its value or control beside
- * them from 36rem of group width and below them on narrower groups.
- */
 export function SettingsRow({ label, description, htmlFor, className, children, ...props }: SettingsRowProps) {
   return (
     <div data-slot="settings-row" className={cn('sprout-settings-row', className)} {...props}>

@@ -132,8 +132,6 @@ describe('Sidebar in a real browser', () => {
     setTheme(theme, mode);
     const screen = await render(<App />);
     await settle();
-    // The canvas fill is the bg-sprout-canvas Tailwind utility, which
-    // this harness does not compile; the border comes from sidebar.css.
     expect(getComputedStyle(panel()).borderInlineEndColor).toBe(colorOf('--sprout-line'));
     await expect
       .element(screen.getByRole('link', { name: 'Overview', exact: true }))

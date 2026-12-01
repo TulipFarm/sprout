@@ -42,8 +42,6 @@ function Example({
   );
 }
 
-/* ---------- Workspace credits: the Credits page adapter ---------- */
-
 type Split = 'model' | 'agent' | 'activity';
 type Range = 7 | 30;
 type View = 'data' | 'empty' | 'loading' | 'error';
@@ -326,8 +324,6 @@ export function ChartCredits() {
   );
 }
 
-/* ---------- Canvas chart results: the chat canvas adapter ---------- */
-
 type CanvasChart = {
   title: string;
   category: string;
@@ -385,8 +381,6 @@ export function ChartCanvas() {
     </Example>
   );
 }
-
-/* ---------- Playground: the internal playground adapter ---------- */
 
 const playgroundSeries: UsageSeries[] = [
   { key: 'tasks', label: 'Tasks', color: 'var(--sprout-chart-1)' },
@@ -474,8 +468,6 @@ export function ChartPlayground() {
     </Example>
   );
 }
-
-/* ---------- Tooltip and legend options ---------- */
 
 const optionConfig = {
   chat: { label: 'Normal chat', color: 'var(--sprout-chart-1)', icon: GlobeIcon },
@@ -584,8 +576,6 @@ export function ChartOptions() {
     </Example>
   );
 }
-
-/* ---------- Custom composition ---------- */
 
 const trendConfig = {
   chats: {

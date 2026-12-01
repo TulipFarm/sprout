@@ -33,7 +33,6 @@ function Frame({ title, children, wide }: { title: string; children: ReactNode; 
   );
 }
 
-// Sample adapter: a brand glyph supplied by the application.
 function DriveGlyph({ size = 20 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
@@ -391,7 +390,6 @@ export function StatePanelSamples() {
 type Outcome = 'success' | 'error' | 'empty' | 'unavailable';
 type FlowState = { kind: 'idle' } | { kind: 'loading' } | { kind: Outcome };
 
-// Sample adapter: stands in for an application request.
 function useSampleRequest(next: Outcome) {
   const [state, setState] = useState<FlowState>({ kind: 'loading' });
   const timer = useRef<number | undefined>(undefined);

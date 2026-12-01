@@ -3,7 +3,6 @@
 import { lazy, Suspense, useRef, useState, type ComponentProps, type PointerEvent, type ReactNode } from 'react';
 import { cn } from '../internal/classes.js';
 
-// Loaded on first hover or focus, so a page of marks doesn't pay for the tooltip until it is used.
 const StatusTooltip = lazy(() => import('./status-tooltip.js'));
 
 export const statusStateNames = [
@@ -24,21 +23,9 @@ export const statusSizeNames = ['sm', 'md', 'lg'] as const;
 export type StatusSize = (typeof statusSizeNames)[number];
 
 export interface StatusProps extends Omit<ComponentProps<'span'>, 'children' | 'color'> {
-  /** What the task is doing. Defaults to `"pending"`. */
   state?: StatusState | undefined;
-  /**
-   * How much of a `"running"` task is done, from 0 to 100. Leave it out while
-   * the amount is unknown and the ring spins instead. Other states ignore it.
-   */
   value?: number | null | undefined;
-  /** `"sm"` is 12px, `"md"` 16px, and `"lg"` 20px, the same as Spinner. */
   size?: StatusSize | undefined;
-  /**
-   * Shown on mouse hover, and on keyboard focus if you make the mark
-   * focusable. Defaults to the state's name, such as “Succeeded” or
-   * “Running, 40%”. Pass `false` to show no tooltip. The tooltip code loads
-   * on first use.
-   */
   tooltip?: ReactNode;
 }
 
@@ -58,15 +45,6 @@ const statusSegments = 8;
 const clampValue = (value: number | null | undefined) =>
   typeof value === 'number' && Number.isFinite(value) ? Math.min(100, Math.max(0, value)) : null;
 
-/**
- * A small round mark for the state of a task, run, or step: pending, running
- * (with or without a known amount), paused, success, warning, error, stopped,
- * or skipped. It animates in when it mounts and whenever the state changes.
- * It is an `img` named after the state, such as “Running, 40%”, and shows
- * that name in a tooltip unless `tooltip` says otherwise. Set
- * `aria-label` to name it, or `aria-hidden="true"` when visible text beside
- * it already says the state.
- */
 export function Status({
   state = 'pending',
   value,
@@ -90,7 +68,6 @@ export function Status({
   const determinate = amount !== null;
   const decorative = hidden === true || hidden === 'true';
   const name = label ?? (determinate ? `${stateLabels.running}, ${Math.round(amount)}%` : stateLabels[state]);
-  // A new key replays the entrance whenever the mark itself changes, but not when only the amount moves.
   const mark = determinate ? 'progress' : state;
   const tip = tooltip === undefined ? name : tooltip;
   const hasTip = tip != null && tip !== false && tip !== '';
@@ -160,7 +137,6 @@ export function Status({
 
 const replayEasing = 'cubic-bezier(0.2, 0.8, 0.2, 1)';
 
-// CSS would also replay on pointer leave, so the hover redraw runs once through Web Animations.
 function replayGlyph(event: PointerEvent<HTMLSpanElement>) {
   if (event.pointerType !== 'mouse') return;
   const root = event.currentTarget;
@@ -185,7 +161,6 @@ function replayGlyph(event: PointerEvent<HTMLSpanElement>) {
 function StatusMark({ mark, amount }: { mark: StatusState | 'progress'; amount: number }) {
   switch (mark) {
     case 'progress': {
-      // Each segment is an eighth of the amount; the one being worked on fades in and out until it fills.
       const done = Math.floor(amount / (100 / statusSegments));
       return (
         <g className="sprout-status-segments">

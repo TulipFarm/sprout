@@ -11,7 +11,6 @@ export type ContextMenuItemVariant = (typeof contextMenuItemVariantNames)[number
 
 export type ContextMenuProps = ContextMenuPrimitive.Root.Props;
 
-/** Opens a menu at the pointer on right-click, or after a long press on touch screens. */
 export function ContextMenu(props: ContextMenuProps) {
   return <ContextMenuPrimitive.Root {...props} />;
 }
@@ -24,7 +23,6 @@ export function ContextMenuPortal(props: ContextMenuPortalProps) {
 
 export type ContextMenuTriggerProps = ContextMenuPrimitive.Trigger.Props;
 
-/** The area that opens the menu. It renders a `div`; pass `render` to use another element. */
 export function ContextMenuTrigger({ className, ...props }: ContextMenuTriggerProps) {
   return (
     <ContextMenuPrimitive.Trigger
@@ -48,14 +46,9 @@ type PositionerProps = Pick<
 >;
 
 export interface ContextMenuContentProps extends ContextMenuPrimitive.Popup.Props, PositionerProps {
-  /** Where the portal renders. Defaults to `document.body`. */
   container?: ContextMenuPrimitive.Portal.Props['container'];
 }
 
-/**
- * The menu surface. It renders its own portal and positioner and opens beside
- * the pointer, so place it directly inside `ContextMenu` or `ContextMenuSub`.
- */
 export function ContextMenuContent({
   align = 'start',
   alignOffset = 4,
@@ -99,7 +92,6 @@ export function ContextMenuGroup(props: ContextMenuGroupProps) {
 }
 
 interface Inset {
-  /** Indents the text to line up with items that have a leading icon. */
   inset?: boolean;
 }
 
@@ -159,7 +151,6 @@ export function ContextMenuSubTrigger({ className, inset, children, ...props }: 
 
 export type ContextMenuSubContentProps = ContextMenuContentProps;
 
-/** A nested menu surface. It opens to the side of its sub trigger. */
 export function ContextMenuSubContent({
   alignOffset = -5,
   side = 'right',
@@ -243,7 +234,6 @@ export function ContextMenuSeparator({ className, ...props }: ContextMenuSeparat
 
 export type ContextMenuShortcutProps = ComponentProps<'span'>;
 
-/** Right-aligned hint text, such as a keyboard shortcut. It does not bind keys. */
 export function ContextMenuShortcut({ className, ...props }: ContextMenuShortcutProps) {
   return (
     <span data-slot="context-menu-shortcut" {...props} className={cn('sprout-context-menu-shortcut', className)} />

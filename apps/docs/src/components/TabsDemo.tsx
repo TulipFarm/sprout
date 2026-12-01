@@ -44,10 +44,6 @@ function Controls({ children }: { children: ReactNode }) {
   return <div className="tabs-demo-controls">{children}</div>;
 }
 
-/* ------------------------------------------------------------------ */
-/* Playground: Cloud's internal playground, one variant at a time      */
-/* ------------------------------------------------------------------ */
-
 const variantLabels: Record<TabsListVariant, string> = {
   default: 'Default',
   line: 'Line',
@@ -99,10 +95,6 @@ export function TabsHero() {
     </Example>
   );
 }
-
-/* ------------------------------------------------------------------ */
-/* Default: workspace members settings                                 */
-/* ------------------------------------------------------------------ */
 
 const sampleMembers = [
   { name: 'Priya Raman', email: 'priya@meadow.example', role: 'Admin' },
@@ -164,10 +156,6 @@ export function TabsMembers() {
     </Example>
   );
 }
-
-/* ------------------------------------------------------------------ */
-/* Line: model settings, controlled by the address                     */
-/* ------------------------------------------------------------------ */
 
 type ModelState = 'ready' | 'loading' | 'empty' | 'error';
 
@@ -279,10 +267,6 @@ export function TabsModels() {
     </Example>
   );
 }
-
-/* ------------------------------------------------------------------ */
-/* Steps: agent builder with a line-tab preview card                   */
-/* ------------------------------------------------------------------ */
 
 const builderSteps = [
   { id: 'basics', label: 'Basics' },
@@ -546,10 +530,6 @@ function TestChat() {
   );
 }
 
-/* ------------------------------------------------------------------ */
-/* Agent detail page: capability-filtered line tabs                    */
-/* ------------------------------------------------------------------ */
-
 type AgentTab = 'overview' | 'instructions' | 'access' | 'execution' | 'slack' | 'schedules' | 'settings';
 type Role = 'viewer' | 'editor' | 'manager';
 
@@ -687,10 +667,6 @@ export function TabsAgentPage() {
   );
 }
 
-/* ------------------------------------------------------------------ */
-/* Table search popover: line tabs in a panel, conditional tab         */
-/* ------------------------------------------------------------------ */
-
 type SearchMode = 'text' | 'ai' | 'rsql';
 
 export function TabsSearchPopover() {
@@ -802,10 +778,6 @@ export function TabsSearchPopover() {
     </Example>
   );
 }
-
-/* ------------------------------------------------------------------ */
-/* Variants side by side, each with its Cloud content                  */
-/* ------------------------------------------------------------------ */
 
 export function TabsVariants() {
   return (

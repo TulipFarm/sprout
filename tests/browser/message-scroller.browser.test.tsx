@@ -164,7 +164,6 @@ const frames = (count = 2) =>
     const step = (left: number) => (left ? requestAnimationFrame(() => step(left - 1)) : resolve());
     step(count);
   });
-/** Resolves once the viewport has held still for a few frames. */
 const still = (el = viewport()) =>
   new Promise<void>(resolve => {
     let last = el.scrollTop;
@@ -376,7 +375,6 @@ describe('MessageScroller in a real browser', () => {
     await page.getByRole('button', { name: 'm7 end' }).click();
     await expect.poll(() => Math.abs(Math.round(viewport().getBoundingClientRect().bottom - item().bottom))).toBe(0);
 
-    // The start button sits at the top with its arrow turned up.
     const start = button('start').getBoundingClientRect();
     expect(Math.round(start.top - viewport().getBoundingClientRect().top)).toBe(16);
     await userEvent.click(button('start'));
@@ -406,7 +404,6 @@ describe('MessageScroller in a real browser', () => {
         expect(button('end')).toHaveAttribute('data-active', 'true');
         expect(button('start')).toHaveAttribute('data-active', 'true');
       } else if (position === 'end') {
-        // Exact end landing dropped: scrollToEnd skips measuringFrom, so content-visibility estimates can leave it ~68px short.
         await expect.poll(() => viewport().scrollTop).toBeGreaterThan(0);
         expect(button('start')).toHaveAttribute('data-active', 'true');
       } else {

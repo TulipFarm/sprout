@@ -23,10 +23,6 @@ import {
 import { ToggleGroup, ToggleGroupItem } from '@tulipfarm/sprout/toggle-group';
 import '../styles/navigation-menu-demo.css';
 
-/* ------------------------------------------------------------------ */
-/* Sample data                                                         */
-/* ------------------------------------------------------------------ */
-
 type Align = NonNullable<NavigationMenuProps['align']>;
 const aligns = ['start', 'center', 'end'] as const;
 
@@ -87,7 +83,6 @@ const resources: Destination[] = [
 
 function useDestination(initial = 'Nothing selected.') {
   const [selected, setSelected] = useState(initial);
-  /** Sample links stay on this page and report where they would go. */
   const go = (label: string) => (event: MouseEvent) => {
     event.preventDefault();
     setSelected(`Selected locally: ${label}.`);
@@ -114,10 +109,6 @@ function RichLink({
     </NavigationMenuLink>
   );
 }
-
-/* ------------------------------------------------------------------ */
-/* Playground: the Cloud composition                                   */
-/* ------------------------------------------------------------------ */
 
 export function NavigationMenuPlayground() {
   const [align, setAlign] = useState<Align>('start');
@@ -173,10 +164,6 @@ export function NavigationMenuPlayground() {
     </section>
   );
 }
-
-/* ------------------------------------------------------------------ */
-/* Site header: rich panels, active page, indicator, disabled          */
-/* ------------------------------------------------------------------ */
 
 export function NavigationMenuSiteHeader() {
   const [selected, go] = useDestination('Current page: Overview.');

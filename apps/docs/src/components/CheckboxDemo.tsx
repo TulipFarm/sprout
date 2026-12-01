@@ -32,8 +32,6 @@ const states: { name: StateName; label: string }[] = [
   { name: 'invalid', label: 'Invalid' },
 ];
 
-/* Each variant shows the labels Cloud pairs with it: primary boxes for
-   settings and consent, neutral boxes for filter lists. */
 const samples: Record<CheckboxVariant, Record<StateName, string>> = {
   default: {
     unchecked: 'Include child pages',
@@ -54,7 +52,6 @@ const samples: Record<CheckboxVariant, Record<StateName, string>> = {
 };
 
 function StateSample({ variant, state }: { variant: CheckboxVariant; state: StateName }) {
-  // A mixed box resolves to checked on click, as a "select all" box would.
   const [mixed, setMixed] = useState(state === 'mixed');
   return (
     <Label>

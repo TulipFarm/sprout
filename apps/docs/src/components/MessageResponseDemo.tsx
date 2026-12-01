@@ -80,8 +80,6 @@ function Segmented<Value extends string>({
   );
 }
 
-/* Sample replies ------------------------------------------------------------- */
-
 const gardenPlan = `### Garden plan
 
 A **small plan** for the fictional Meadow project.
@@ -137,8 +135,6 @@ const replies = {
 } as const;
 type ReplyKey = keyof typeof replies;
 
-/* Playground ------------------------------------------------------------------ */
-
 export function MessageResponsePlayground() {
   const [reply, setReply] = useState<ReplyKey>('pipeline');
   const [streaming, setStreaming] = useState(false);
@@ -178,8 +174,6 @@ export function MessageResponsePlayground() {
     </Frame>
   );
 }
-
-/* Every Markdown feature --------------------------------------------------------- */
 
 const everything = `# Launch checklist
 
@@ -238,8 +232,6 @@ export function MessageResponseMarkdown() {
     </Frame>
   );
 }
-
-/* Streaming ------------------------------------------------------------------- */
 
 const streamed = `Here is a **partially streamed** response for the Meadow beds.
 
@@ -307,8 +299,6 @@ export function MessageResponseStreaming() {
   );
 }
 
-/* Table viewport (records canvas) ---------------------------------------------------- */
-
 const leads = Array.from({ length: 12 }, (_, index) => {
   const names = ['Northwind', 'Blue Harbor', 'Fennel & Co.', 'Lumen Labs', 'Orchard Supply', 'Kestrel Health'];
   const stages = ['Discovery', 'Proposal', 'Security review', 'Closed won'];
@@ -354,8 +344,6 @@ export function MessageResponseTables() {
     </div>
   );
 }
-
-/* Custom links (GitHub downloads and knowledge citations) ---------------------------- */
 
 const workspaceId = 'ws_meadow';
 const chatId = '3f6b2c1e-8a4d-4f7e-9b1c-2d5e6f7a8b9c';
@@ -476,7 +464,6 @@ function SampleDownload({ path, children }: { path: string; children: ReactNode 
   );
 }
 
-/** Sample adapter: citations open a passage, workspace downloads fetch a file, and other links open a new tab. */
 function githubLinks(id: string, task: boolean): MessageResponseRenderLink {
   const prefix = `/v1/workspaces/${workspaceId}/github/${task ? 'tasks' : 'chats'}/${id}/downloads/`;
   return (href, label) => {
@@ -569,8 +556,6 @@ export function MessageResponseTaskHistory() {
   );
 }
 
-/* File viewer ---------------------------------------------------------------- */
-
 const plan = `# Spring planting plan
 
 Plant **400 tulip bulbs** across four beds before the ground freezes.
@@ -619,8 +604,6 @@ export function MessageResponseFile() {
     </Frame>
   );
 }
-
-/* Compaction handoff ------------------------------------------------------------ */
 
 const handoff = `## Handoff
 

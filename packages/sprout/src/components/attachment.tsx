@@ -46,13 +46,11 @@ export type FileTypeIconSize = (typeof fileTypeIconSizeNames)[number];
 export type { FileKind };
 
 export interface AttachmentProps extends ComponentProps<'div'> {
-  /** `idle` dashes the border, `uploading` and `processing` shimmer the title and dim image media, `error` turns it red. */
   state?: AttachmentState | undefined;
   size?: AttachmentSize | undefined;
   orientation?: AttachmentOrientation | undefined;
 }
 
-/** A file card built from media, content, and actions. */
 export function Attachment({
   className,
   state = 'done',
@@ -78,7 +76,6 @@ export function Attachment({
 }
 
 export interface AttachmentMediaProps extends ComponentProps<'div'> {
-  /** `icon` centers an icon or spinner; `image` crops an `img` to the square. */
   variant?: AttachmentMediaVariant | undefined;
 }
 
@@ -97,7 +94,6 @@ export function AttachmentContent({ className, ...props }: ComponentProps<'div'>
   return <div data-slot="attachment-content" className={cn('sprout-attachment-content', className)} {...props} />;
 }
 
-/** A single-line name. It shimmers while the attachment uploads or processes. */
 export function AttachmentTitle({ className, ...props }: ComponentProps<'span'>) {
   return <span data-slot="attachment-title" className={cn('sprout-attachment-title', className)} {...props} />;
 }
@@ -108,19 +104,16 @@ export function AttachmentDescription({ className, ...props }: ComponentProps<'s
   );
 }
 
-/** Sits above the trigger. Vertical attachments float it over the media corner. */
 export function AttachmentActions({ className, ...props }: ComponentProps<'div'>) {
   return <div data-slot="attachment-actions" className={cn('sprout-attachment-actions', className)} {...props} />;
 }
 
-/** A ghost `icon-xs` Button. Give icon-only actions an `aria-label`. */
 export function AttachmentAction({ variant, size = 'icon-xs', ...props }: ButtonProps) {
   return <Button data-slot="attachment-action" variant={variant ?? 'ghost'} size={size} {...props} />;
 }
 
 export type AttachmentTriggerProps = useRender.ComponentProps<'button'>;
 
-/** Stretches over the whole attachment so a click anywhere opens it. Name it with `aria-label`. */
 export function AttachmentTrigger({ className, render, type, ...props }: AttachmentTriggerProps) {
   return useRender({
     defaultTagName: 'button',
@@ -137,10 +130,6 @@ export function AttachmentTrigger({ className, render, type, ...props }: Attachm
 }
 
 export interface AttachmentGroupProps extends ComponentProps<'div'> {
-  /**
-   * `carousel` scrolls one row sideways with edge arrows, `grid` makes two
-   * columns (three from 640px), `inline` wraps, and `list` stacks.
-   */
   variant?: AttachmentGroupVariant | undefined;
 }
 
@@ -165,7 +154,6 @@ interface OpenSet {
 const byDocumentOrder = (a: { node: HTMLElement | null }, b: { node: HTMLElement | null }) =>
   a.node && b.node && a.node.compareDocumentPosition(b.node) & Node.DOCUMENT_POSITION_PRECEDING ? 1 : -1;
 
-/** One FileViewer for every viewable attachment in a group, stepping through them in page order. */
 function SharedFileViewer({ children }: { children: ReactNode }) {
   const entries = useRef(new Map<string, ViewerEntry>());
   const [set, setSet] = useState<OpenSet | null>(null);
@@ -339,11 +327,9 @@ function AttachmentCarousel({ className, children, onKeyDownCapture, ...props }:
 export interface FileTypeIconProps extends Omit<ComponentProps<'svg'>, 'children'> {
   name: string;
   mediaType: string;
-  /** `sm` is 20 × 24px for rows and chips; `lg` is 30 × 36px for grid previews. */
   size?: FileTypeIconSize | undefined;
 }
 
-/** A paper glyph with a colored extension badge, such as PDF or XLSX. Decorative. */
 export function FileTypeIcon({ name, mediaType, size = 'sm', className, ...props }: FileTypeIconProps) {
   const label = name.includes('.') ? (name.split('.').at(-1) ?? '').toUpperCase().slice(0, 4) : '';
   const badgeWidth = label.length > 3 ? 13 : 11;
@@ -390,9 +376,7 @@ export interface AttachmentFile {
   id: string;
   name: string;
   mediaType: string;
-  /** A formatted size or a short source line, such as “48 KB” or “Google Drive”. */
   size: string;
-  /** An image preview URL. */
   url?: string | undefined;
   source?: AttachmentFileSource | undefined;
   state: FileAttachmentState;
@@ -403,17 +387,9 @@ export interface FileAttachmentProps {
   variant?: FileAttachmentVariant | undefined;
   onRemove?: (() => void) | undefined;
   onRetry?: (() => void) | undefined;
-  /** Opens the file your own way, instead of `viewable`. Disabled while the file uploads or processes. */
   onOpen?: (() => void) | undefined;
-  /**
-   * Opens the file in the full-screen `FileViewer` on click. Needs a
-   * `source` or `url`. Wrap the app in `FileRenderersProvider` to view
-   * sheets, Office files, and formatted Markdown.
-   */
   viewable?: boolean | undefined;
-  /** Peeks at images, text, code, JSON, and Markdown in a card on hover or focus. Needs a `source` or `url`. */
   preview?: boolean | undefined;
-  /** The verb in the open button's name, such as “Download report.pdf”. */
   actionLabel?: 'Inspect' | 'Download' | undefined;
   className?: string | undefined;
 }
@@ -445,7 +421,6 @@ function stateLabelFor(file: AttachmentFile) {
         : 'Processing…';
 }
 
-/** A ready-made file row, card, inline mention, or chip with upload states, retry, and remove. */
 export function FileAttachment({
   file,
   variant = 'list',
@@ -631,12 +606,10 @@ export function FileAttachment({
 export interface AttachmentDropzoneProps {
   onFiles: (files: File[]) => void;
   disabled?: boolean | undefined;
-  /** File types the picker offers. Defaults to documents, sheets, slides, PDF, text, Google shortcuts, and images. */
   accept?: string | undefined;
   className?: string | undefined;
 }
 
-/** A dashed drop target with a “Choose files” button. Files are handed to `onFiles`; nothing is uploaded. */
 export function AttachmentDropzone({
   onFiles,
   disabled = false,
@@ -696,7 +669,6 @@ export interface LocalFileAttachmentProps {
   preview?: boolean | undefined;
 }
 
-/** A chip for a `File` still in browser memory, with a live image preview. */
 export function LocalFileAttachment({ file, onRemove, onOpen, viewable, preview }: LocalFileAttachmentProps) {
   const [url, setUrl] = useState<string>();
   const source = useMemo<AttachmentFileSource>(() => ({ kind: 'local', file }), [file]);

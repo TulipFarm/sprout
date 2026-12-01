@@ -10,7 +10,6 @@ const stages = Array.from({ length: 31 }, (_, i) => `{ "stage": ${i + 1}, "name"
 const curl = `curl -X POST 'https://hooks.example.com/v1/workflows/wf_8c2d1e/trigger?source=docs&retry=3' -H 'Authorization: Bearer $TULIPFARM_WEBHOOK_KEY' -d '{"lead":"northwind"}'`;
 
 const original = Object.getOwnPropertyDescriptor(navigator, 'clipboard');
-/** Replaces `navigator.clipboard` for one test; `afterEach` restores it. */
 function stubClipboard(value: Partial<Clipboard> | undefined) {
   Object.defineProperty(navigator, 'clipboard', { configurable: true, value });
 }

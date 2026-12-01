@@ -70,23 +70,16 @@ import { SearchField } from './search-field.js';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './select.js';
 import { Skeleton } from './skeleton.js';
 
-/** `loading` shows skeleton cards, `error` a message with Try again, `unavailable` a message only. */
 export type BoardColumnStatus = 'loading' | 'error' | 'unavailable';
 
 export interface BoardColumn {
   id: string;
   title: string;
-  /** Most cards the column should hold. Over it, the header says so in words. */
   limit?: number | undefined;
-  /** All cards in the column, such as a count from the server. Defaults to the cards in `items`. */
   total?: number | undefined;
-  /** Leave out when the cards are ready. The other columns are not affected. */
   status?: BoardColumnStatus | undefined;
-  /** Message for the `error` or `unavailable` status. */
   error?: ReactNode;
-  /** Draws the title inside a Badge of this variant. */
   tone?: BadgeVariant | undefined;
-  /** Small decorative icon before the title, such as a status icon. */
   icon?: ReactNode;
 }
 
@@ -98,13 +91,11 @@ export interface BoardLane {
 export interface BoardItem {
   id: string;
   columnId: string;
-  /** Needed when the board has `lanes`. Cards in an unknown lane are not shown. */
   laneId?: string | undefined;
   title: string;
 }
 
 export interface BoardLaneBy {
-  /** Text before the select. Defaults to "Lanes by". */
   label?: string | undefined;
   value: string;
   options: { value: string; label: string }[];
@@ -117,79 +108,44 @@ export interface BoardNewItem {
   laneId: string | undefined;
 }
 
-/** Where a dragged card would land. `laneId` is undefined on a board without lanes. */
 export interface BoardDropTarget {
   columnId: string;
   laneId: string | undefined;
 }
 
 export interface BoardColumnText {
-  /** Shown in a ready column with no cards. Defaults to "No cards". */
   empty?: ReactNode;
-  /** Visible text of the Show all button. Defaults to "Show all N". Its accessible name still ends with the column title. */
   showAll?: ((total: number, column: BoardColumn) => ReactNode) | undefined;
 }
 
 export interface BoardCardParts {
-  /** The title, or the rename field while the card is renamed. */
   title: ReactNode;
-  /** The actions menu button. Null when the card has no menu. */
   menu: ReactNode;
 }
 
 export interface BoardProps<T extends BoardItem> {
   columns: BoardColumn[];
-  /** Cards in each cell show in the order they have here. */
   items: T[];
-  /** Swimlanes across every column. Leave out for a plain board. */
   lanes?: BoardLane[] | undefined;
-  /** Gets the whole new list after a move, rename, or column delete. Without it cards do not drag or rename. */
   onItemsChange?: ((items: T[]) => void) | undefined;
-  /** Gets the new columns after a reorder, rename, or delete. Without it columns are fixed. */
   onColumnsChange?: ((columns: BoardColumn[]) => void) | undefined;
-  /** Shows "Add card" in every cell. The app makes the card and its id. */
   onItemAdd?: ((item: BoardNewItem) => void) | undefined;
-  /** Shows "Add column" after the last column. */
   onColumnAdd?: ((title: string) => void) | undefined;
-  /** Shows "Try again" on a column with `status: 'error'`. Load that column again here. */
   onColumnRetry?: ((column: BoardColumn) => void) | undefined;
-  /** Shows "Show all N" at the foot of a column whose `total` is more than its cards in `items`. */
   onColumnShowAll?: ((column: BoardColumn) => void) | undefined;
-  /** Replaces the column texts, such as "No rows" or "Show all 40 in table". */
   columnText?: BoardColumnText | undefined;
-  /** Whether a card can be picked up. Defaults to every card when `onItemsChange` is set. */
   canDrag?: ((item: T) => boolean) | undefined;
-  /**
-   * Whether a card may land in a cell. Blocked cells dim while the card is
-   * dragged, do not take it, and send it back when it is dropped there. A
-   * card's own cell is checked too, so returning false for it stops reordering.
-   */
   canDrop?: ((item: T, to: BoardDropTarget) => boolean) | undefined;
-  /** Shown in each allowed cell while a card is dragged, such as what the drop will do. */
   dropText?: ((item: T, to: BoardDropTarget) => ReactNode) | undefined;
-  /** Set to false to keep rename off while cards still drag. Defaults to true. */
   renamable?: boolean | undefined;
-  /** Click or Enter on a card. Open your own Sheet or Dialog here. */
   onItemOpen?: ((item: T) => void) | undefined;
-  /** Card body under the title: badges, people, dates. */
   renderBody?: ((item: T) => ReactNode) | undefined;
-  /** Title content, such as an icon or key before the text. Screen readers still use `item.title`. */
   renderTitle?: ((item: T) => ReactNode) | undefined;
-  /**
-   * The whole inside of a card, with no default frame. Place `parts.title` and
-   * `parts.menu` so rename and actions keep working. The board still owns
-   * drag, focus, keys, click, and selection.
-   */
   renderCard?: ((item: T, parts: BoardCardParts) => ReactNode) | undefined;
-  /** `DropdownMenuItem`s for the card's actions menu. */
   itemActions?: ((item: T) => ReactNode) | undefined;
-  /** Adds a search field that filters cards by title. */
   searchable?: boolean | undefined;
-  /** Extra text search matches, such as a description or assignee. */
   searchText?: ((item: T) => string) | undefined;
-  /** Adds a "Lanes by" select. The app regroups `lanes` and `laneId`. */
   laneBy?: BoardLaneBy | undefined;
-  /** Accessible name of the board. Defaults to "Board". */
   label?: string | undefined;
   className?: string | undefined;
 }
@@ -212,8 +168,6 @@ const keyboardCodes = {
   end: ['Space'],
 };
 
-// dnd-kit only animates neighbors while the moved card is still in their list,
-// so cards in a cell the dragged card just left would jump without this.
 const animateLayoutChanges: AnimateLayoutChanges = args => defaultAnimateLayoutChanges({ ...args, wasDragging: true });
 
 const dropAnimation: DropAnimation = {
@@ -223,7 +177,6 @@ const dropAnimation: DropAnimation = {
 const reducedMotion = () =>
   typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// Touch goes to TouchSensor, which waits for a press so a swipe still scrolls.
 class NoTouchPointerSensor extends PointerSensor {
   static override activators = [
     {
@@ -252,7 +205,6 @@ const collide: CollisionDetection = args => {
   return card ? [card] : hits.slice(0, 1);
 };
 
-/** Moves `ids` into `to`, before `beforeId`, or to the end of that cell. */
 function place<T extends BoardItem>(
   list: T[],
   ids: string[],
@@ -289,12 +241,6 @@ function place<T extends BoardItem>(
   return rest;
 }
 
-/**
- * A Kanban board. Columns run across, optional lanes run down, and cards sit
- * in the cell where they meet. Cards drag to any cell, columns drag by their
- * header, and titles rename in place. Lanes and the cards in each cell are
- * virtualized, so thousands of cards stay fast.
- */
 export function Board<T extends BoardItem>({
   columns,
   items,
@@ -350,7 +296,6 @@ export function Board<T extends BoardItem>({
     item.title.toLowerCase().includes(needle) ||
     (searchText?.(item).toLowerCase().includes(needle) ?? false);
 
-  // Unchanged cells keep their array, so memoized cells skip re-rendering mid-drag.
   const cellsRef = useRef(new Map<string, T[]>());
   const cells = useMemo(() => {
     const map = new Map<string, T[]>();
@@ -398,7 +343,6 @@ export function Board<T extends BoardItem>({
   const draggable = (item: T) => canDrag?.(item) ?? true;
   const sameCell = (a: Cell, b: Cell) => a.laneId === b.laneId && a.columnId === b.columnId;
   const originOf = (id: string) => items.find(item => item.id === id);
-  /** The cell under the pointer: a cell, or the cell of the card there. */
   const overCell = (target: DragData | undefined): Cell | undefined => {
     if (target?.type === 'cell') return target.cell;
     if (target?.type !== 'card') return undefined;
@@ -422,8 +366,6 @@ export function Board<T extends BoardItem>({
     if (!data) return;
     setActive(data);
     if (data.type !== 'card') return;
-    // Lanes may grow but not shrink mid-drag, so the lane under the pointer
-    // does not move away when a card leaves it.
     setLaneLock(new Map(laneVirtualizer.getVirtualItems().map(row => [laneList[row.index]?.id ?? '', row.size])));
     const others = selected.has(data.id)
       ? shown.filter(item => selected.has(item.id) && item.id !== data.id && draggable(item)).map(item => item.id)
@@ -460,7 +402,6 @@ export function Board<T extends BoardItem>({
     if (sameCell(from, to)) return;
     const origin = originOf(data.id);
     if (origin && !sameCell(cellOf(origin), to) && !allowed(origin, to)) {
-      // Back to where it started, so a drop on a blocked cell changes nothing.
       if (!sameCell(from, cellOf(origin))) setDraftBoth(items.filter(i => !extras.includes(i.id)));
       return;
     }
@@ -504,7 +445,6 @@ export function Board<T extends BoardItem>({
         list = place(list, [data.id], cell, order[to + 1] ?? null, laneOf, withLanes);
       }
     }
-    // Selected cards that may not land here stay where they were.
     const kept = extras.filter(id => {
       const extra = originOf(id);
       return extra && (sameCell(cellOf(extra), cell) || allowed(extra, cell));
@@ -603,7 +543,6 @@ export function Board<T extends BoardItem>({
   useLayoutEffect(() => {
     setBodyTop(bodyRef.current?.offsetTop ?? 0);
   });
-  // Writes data attributes directly so scrolling never re-renders the board.
   useEffect(() => {
     const viewport = viewportRef.current;
     const frame = viewport?.parentElement;
@@ -646,9 +585,6 @@ export function Board<T extends BoardItem>({
     },
   });
 
-  // Lanes sit in normal flow after one spacer, so a lane that grows pushes the
-  // ones below it in the same frame. The dragged card's lane, kept rendered
-  // outside the range, is placed on its own.
   const laneRows = laneVirtualizer.getVirtualItems().map((row, i, rows) => ({
     ...row,
     pinned:
@@ -682,12 +618,9 @@ export function Board<T extends BoardItem>({
     column.total > loadedIn(column)
       ? column.total
       : undefined;
-  // With lanes, a column's message and "Show all" show once, under its header
-  // and at the board foot, instead of in every lane.
   const laneNotices = withLanes && columns.some(c => c.status === 'error' || c.status === 'unavailable');
   const laneFoot = withLanes && columns.some(c => showAllCount(c) !== undefined);
 
-  // Only set while a card is dragged on a board with drop rules or drop text.
   const dragOrigin = active?.type === 'card' && (canDrop || dropText) ? originOf(active.id) : undefined;
   const dropState = (laneId: string, columnId: string): 'allowed' | 'blocked' | undefined => {
     if (!dragOrigin) return undefined;
@@ -970,7 +903,6 @@ interface BoardCellProps<T extends BoardItem> {
   items: T[];
   collapsed: boolean;
   fill: boolean;
-  /** Hint for a ready column with no cards. Undefined otherwise. */
   empty: ReactNode;
   showAll: number | undefined;
   onShowAll: ((column: BoardColumn) => void) | undefined;
@@ -979,7 +911,6 @@ interface BoardCellProps<T extends BoardItem> {
   activeId: string | null;
   movable: boolean;
   canDrag: ((item: T) => boolean) | undefined;
-  /** While a card is dragged: whether it may land here. */
   drop: 'allowed' | 'blocked' | undefined;
   dropText: ReactNode;
   selected: Set<string>;
@@ -1223,7 +1154,6 @@ const BoardCard = memo(function BoardCard<T extends BoardItem>({
       onDoubleClick={onRename && !onOpen && !editing ? () => setEditing(true) : undefined}
       onKeyDown={event => {
         onKeyDown(event);
-        // Space in the menu button or title must not pick the card up.
         if (event.target === event.currentTarget && !event.defaultPrevented) sortable.listeners?.onKeyDown?.(event);
       }}
     >
@@ -1275,7 +1205,6 @@ const BoardCard = memo(function BoardCard<T extends BoardItem>({
 
 interface BoardColumnHeaderProps {
   column: BoardColumn;
-  /** Cards of this column in `items`. */
   loaded: number;
   collapsed: boolean;
   onCollapse: () => void;
@@ -1298,7 +1227,6 @@ function BoardColumnHeader({ column, loaded, collapsed, onCollapse, onRename, on
     disabled: !onRename || editing,
   });
   const total = column.total ?? loaded;
-  // Without a `total`, the loaded count means nothing until the column is ready.
   const counted = column.total !== undefined || !column.status;
   const over = counted && column.limit !== undefined && total > column.limit;
   const count =
@@ -1467,7 +1395,6 @@ function ColumnTitle({ column }: { column: BoardColumn }) {
   );
 }
 
-/** The error or unavailable message of a column. Nothing for other states. */
 function ColumnNotice({
   column,
   onRetry,
@@ -1553,7 +1480,6 @@ function AddColumn({ onAdd }: { onAdd: (title: string) => void }) {
   );
 }
 
-/** Enter saves, Escape cancels, blur saves. With `keepOpen` it clears after each save. */
 function InlineText({
   label,
   placeholder,

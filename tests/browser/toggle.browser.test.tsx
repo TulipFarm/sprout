@@ -44,7 +44,6 @@ function Gallery() {
   );
 }
 
-/** Tabs from the top of the page, whatever the previous test left focused. */
 async function tabFromStart() {
   const start = document.createElement('button');
   document.body.prepend(start);

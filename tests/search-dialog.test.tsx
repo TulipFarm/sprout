@@ -27,7 +27,6 @@ function tag(html: string, slot: string) {
   return match![0];
 }
 
-/** Dialog parts need the Dialog and Command contexts; the popup itself only renders in a browser. */
 function inPalette(children: ReactNode) {
   return renderToString(
     <Dialog open>

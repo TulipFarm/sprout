@@ -12,7 +12,6 @@ import {
 // @ts-expect-error untyped build script
 import { generate, output } from '../packages/sprout/scripts/agent-avatars.mjs';
 
-// The order agents were assigned artwork in when it lived at avatars.tulipfarm.ai.
 // prettier-ignore
 const frozenObjects = [
   "tulip", "tulip-bouquet", "cactus", "sunflower", "daisy", "sprout", "bonsai", "monstera", "fern",

@@ -21,9 +21,6 @@ import { SettingsGroup, SettingsRow } from '@tulipfarm/sprout/settings-list';
 import DocsSelect from './DocsSelect';
 import '../styles/settings-list-demo.css';
 
-/* Sample adapters. Sprout has no Switch, Checkbox, Input, or Toggle Group yet,
-   so these docs-only stand-ins play the controls Cloud puts in rows. */
-
 function SampleSwitch(props: Switch.Root.Props) {
   return (
     <Switch.Root className="settings-list-demo-switch" {...props}>

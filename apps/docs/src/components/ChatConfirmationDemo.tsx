@@ -12,8 +12,6 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@tulipfarm/
 import DocsSelect from './DocsSelect';
 import '../styles/chat-confirmation-demo.css';
 
-/* Shared frame -------------------------------------------------------------- */
-
 function Frame({
   id,
   title,
@@ -64,8 +62,6 @@ function Picker<Value extends string>({
     </span>
   );
 }
-
-/* Sample data: table schema approvals, as Cloud's chat sends them ----------- */
 
 type Effect = 'drop-field' | 'convert' | 'delete-rows' | 'unavailable';
 
@@ -194,8 +190,6 @@ function useDecision(initial: ConfirmationState, delay = 600) {
   return { state, decide, set };
 }
 
-/* Playground ---------------------------------------------------------------- */
-
 export function ChatConfirmationPlayground() {
   const [effect, setEffect] = useState<Effect>('drop-field');
   const [locked, setLocked] = useState<'no' | 'yes'>('no');
@@ -238,8 +232,6 @@ export function ChatConfirmationPlayground() {
     </section>
   );
 }
-
-/* Every state, each with its own request ------------------------------------ */
 
 const stateSamples: {
   state: ConfirmationState;
@@ -333,8 +325,6 @@ export function ChatConfirmationStates() {
     </Frame>
   );
 }
-
-/* Table approval in chat: the card plus its request status ------------------ */
 
 type RequestStatus = 'ready' | 'refresh-error';
 
@@ -438,8 +428,6 @@ export function ChatConfirmationTableApproval() {
     </Frame>
   );
 }
-
-/* Internal playground: a fictional reminder --------------------------------- */
 
 export function ChatConfirmationReminder() {
   const [choice, setChoice] = useState<StateChoice>('pending');

@@ -41,7 +41,6 @@ export interface SchemaField {
   type: string;
   required: boolean;
   unique?: boolean | undefined;
-  /** A second, muted line under the field, such as a relation target. */
   detail?: string | undefined;
   change?: SchemaChange | undefined;
 }
@@ -53,10 +52,8 @@ export interface SchemaTable {
   fields: SchemaField[];
 }
 
-/** A link starts at a field row and ends at the target table header. */
 export interface SchemaLink {
   id: string;
-  /** The table that holds `field`. */
   source: string;
   field: string;
   target: string;
@@ -82,7 +79,6 @@ const stateBadge: Record<SchemaTableState, { label: string; variant: BadgeVarian
   unchanged: null,
 };
 
-/** Referenced tables sit one column right of (or below) the tables that link to them. */
 function layout(tables: readonly SchemaTable[], links: readonly SchemaLink[], direction: Direction): TableNode[] {
   const node = (table: SchemaTable, x: number, y: number): TableNode => ({
     id: table.id,
@@ -294,19 +290,10 @@ function DiagramFlow({
 export interface SchemaDiagramProps extends Omit<HTMLAttributes<HTMLDivElement>, 'role' | 'children'> {
   tables: readonly SchemaTable[];
   links: readonly SchemaLink[];
-  /** Names the diagram for assistive tech, such as “Schema diagram for Launch tracker”. */
   label: string;
-  /**
-   * `auto` stacks tables top to bottom on viewports under 768px and lays them
-   * out in columns otherwise.
-   */
   layout?: SchemaDiagramLayout | undefined;
 }
 
-/**
- * A pan-and-zoom diagram of tables, their fields, and the links between them,
- * with proposed changes marked on each table and field.
- */
 export function SchemaDiagram({
   tables,
   links,
@@ -348,7 +335,6 @@ export function SchemaDiagram({
       <p id={hintId} className="sprout-schema-sr-only">
         {keyboardHint}
       </p>
-      {/* A new layout direction moves every table, so start a fresh viewport and fit. */}
       <ReactFlowProvider key={direction}>
         <DiagramFlow nodes={nodes} edges={edges} direction={direction} label={label} hintId={hintId} />
       </ReactFlowProvider>
@@ -358,7 +344,6 @@ export function SchemaDiagram({
 
 export interface SchemaLegendProps extends Omit<HTMLAttributes<HTMLUListElement>, 'children'> {}
 
-/** Explains the change colors, the unique key, and the required mark. */
 export function SchemaLegend({ className, ...props }: SchemaLegendProps) {
   return (
     <ul aria-label="Legend" data-slot="schema-legend" {...props} className={cn('sprout-schema-legend', className)}>

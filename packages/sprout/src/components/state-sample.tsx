@@ -4,13 +4,9 @@ import { cn } from '../internal/classes.js';
 export type SampleIcon = ComponentType<{ size?: number }>;
 
 export interface SampleWindowProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children'> {
-  /** Page icon at the start of the title bar. */
   icon: SampleIcon;
-  /** Breadcrumb parts. The last part is the current page. */
   trail: readonly string[];
-  /** Tab labels. The first tab is shown as selected. */
   tabs?: readonly string[] | undefined;
-  /** Chip at the end of the title bar. */
   label?: ReactNode;
   children: ReactNode;
 }

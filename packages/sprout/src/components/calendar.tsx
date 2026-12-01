@@ -23,7 +23,6 @@ export const calendarCaptionLayoutNames = ['label', 'dropdown', 'dropdown-months
 export type CalendarCaptionLayout = (typeof calendarCaptionLayoutNames)[number];
 
 export type CalendarProps = ComponentProps<typeof DayPicker> & {
-  /** The Button variant for the previous and next month buttons. Defaults to `ghost`. */
   buttonVariant?: ButtonVariant;
 };
 
@@ -46,7 +45,6 @@ function CalendarWeekNumber({ children, week: _week, ...props }: WeekNumberProps
   );
 }
 
-/** Month and year pickers use a Base UI select, never a native `<select>`. */
 function CalendarDropdown({
   options = [],
   value,
@@ -86,12 +84,6 @@ function CalendarDropdown({
   );
 }
 
-/**
- * A month grid for picking one date, several dates, or a range. It takes every
- * React DayPicker prop, including `mode`, `selected`, `onSelect`,
- * `defaultMonth`, `disabled`, `weekStartsOn`, `showWeekNumber`, and
- * `numberOfMonths`.
- */
 export function Calendar({
   className,
   classNames,
@@ -162,11 +154,6 @@ export type CalendarDayButtonProps = DayButtonProps & {
   locale?: DayPickerLocale;
 };
 
-/**
- * The button inside each day cell. Use it in `components.DayButton` to add
- * content under the date, such as an event count in a `span`. `locale`
- * defaults to the calendar's locale.
- */
 export function CalendarDayButton({ className, day, modifiers, locale, ...props }: CalendarDayButtonProps) {
   const calendarLocale = useDayPicker().dayPickerProps.locale;
   const ref = useRef<HTMLButtonElement>(null);

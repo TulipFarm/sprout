@@ -21,14 +21,12 @@ import { SearchField } from './search-field.js';
 import { StatePanel } from '../internal/state-panel.js';
 
 export interface FileExplorerTextFile {
-  /** A slash-separated path, such as `agents/scout/persona.md`. Folders come from the paths. */
   path: string;
   content: string;
 }
 
 export interface FileExplorerUnavailableFile {
   path: string;
-  /** Why the file has no text to show, such as “Binary files cannot be displayed.” */
   unavailable: string;
 }
 
@@ -36,9 +34,7 @@ export type FileExplorerFile = FileExplorerTextFile | FileExplorerUnavailableFil
 
 export interface FileExplorerProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children'> {
   files: FileExplorerFile[];
-  /** Heads the sidebar and names the tree, such as “Soul”. */
   label?: string | undefined;
-  /** The file open at first. Its folders start expanded. */
   defaultPath?: string | undefined;
 }
 
@@ -50,7 +46,6 @@ type Row = { node: Node; depth: number; size: number; position: number };
 type Range = [start: number, end: number];
 type Hit = { line: number; text: string; ranges: Range[] };
 
-/** Search stops after this many matching lines, so one common word cannot flood the list. */
 export const fileExplorerMaxMatches = 500;
 
 const nameOf = (path: string) => path.slice(path.lastIndexOf('/') + 1);
@@ -129,7 +124,6 @@ function searchFiles(files: FileExplorerFile[], query: string) {
   return { names, hits, total, capped: total >= fileExplorerMaxMatches };
 }
 
-/** Splits text pieces at the match ranges and wraps the matches in `mark`. */
 function marked(pieces: { content: string; className?: string | undefined }[], ranges: Range[]) {
   const out: ReactNode[] = [];
   let offset = 0;
@@ -188,7 +182,6 @@ const glyphs: Partial<Record<CodeLanguage, [label: string, tone: Tone]>> = {
   ruby: ['RB', 'danger'],
 };
 
-/** A 16px tile with a short language label, tinted by language. Decorative. */
 function FileGlyph({ name }: { name: string }) {
   const language = languageForFilename(name);
   const extension = name.includes('.') ? (name.split('.').at(-1) ?? '') : '';
@@ -235,7 +228,6 @@ function CodeView({ file, query, line }: { file: FileExplorerTextFile; query: st
       ) ?? file.content.split('\n').map(content => [{ content }]),
     [tokens, file.content],
   );
-  // ponytail: one DOM row per line; virtualize if files past ~20k lines matter.
   return (
     <div
       className="sprout-file-explorer-code"
@@ -277,11 +269,6 @@ function CodeView({ file, query, line }: { file: FileExplorerTextFile; query: st
   );
 }
 
-/**
- * A read-only code explorer: a folder tree, open tabs, and a syntax-colored
- * file pane. Search filters file names and lists matching lines across every
- * file; picking a line opens the file there.
- */
 export function FileExplorer({ files, label = 'Files', defaultPath, className, ...props }: FileExplorerProps) {
   const tree = useMemo(() => buildTree(files), [files]);
   const byPath = useMemo(() => new Map(files.map(file => [file.path, file])), [files]);

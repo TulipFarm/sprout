@@ -8,25 +8,13 @@ export const mentionStatusToneNames = ['loading', 'empty', 'error'] as const;
 export type MentionStatusTone = (typeof mentionStatusToneNames)[number];
 
 export interface MentionListProps extends Omit<ComponentProps<'div'>, 'id' | 'children'> {
-  /** The listbox id. Point the text field's `aria-controls` at it. */
   id: string;
-  /** Names the listbox, such as “Files you can add”. */
   label: string;
-  /** One or more `MentionStatus` rows shown under the options. */
   status?: ReactNode;
-  /**
-   * Read by screen readers when it changes. A textarea keeps its textbox
-   * role, so this tells people the panel opened and how to use it.
-   */
   announcement?: string | undefined;
-  /** `MentionOption` rows, or `MentionGroup`s of them. */
   children?: ReactNode;
 }
 
-/**
- * A suggestion panel for `@` and `/` triggers. The text field keeps focus and
- * owns the arrow keys; it points `aria-activedescendant` at the active option.
- */
 export function MentionList({ id, label, status, announcement, children, className, ...props }: MentionListProps) {
   return (
     <div data-slot="mention-list" className={cn('sprout-mention-list', className)} {...props}>
@@ -42,12 +30,9 @@ export function MentionList({ id, label, status, announcement, children, classNa
 }
 
 export interface MentionOptionProps extends Omit<ComponentProps<'li'>, 'id' | 'title' | 'children' | 'onSelect'> {
-  /** Unique id the text field uses in `aria-activedescendant`. */
   id: string;
-  /** The keyboard-highlighted option. It scrolls into view when it becomes active. */
   active: boolean;
   onSelect: () => void;
-  /** A 16px icon, file icon, brand glyph, or small avatar. */
   media?: ReactNode;
   title: string;
   description?: string | undefined;
@@ -68,7 +53,6 @@ export function MentionOption({
     const el = option.current;
     const list = el?.closest<HTMLElement>('.sprout-mention-list-options');
     if (!active || !el || !list) return;
-    // Scroll only the listbox; scrollIntoView would also scroll the page.
     const item = el.getBoundingClientRect();
     const view = list.getBoundingClientRect();
     if (item.top < view.top + 4) list.scrollTop -= view.top + 4 - item.top;
@@ -84,7 +68,6 @@ export function MentionOption({
       data-active={active ? '' : undefined}
       className={cn('sprout-mention-option', className)}
       {...props}
-      // Keeps focus (and the caret) in the text field.
       onMouseDown={event => event.preventDefault()}
       onClick={onSelect}
     >
@@ -104,12 +87,10 @@ export function MentionOption({
 }
 
 export interface MentionGroupProps {
-  /** The source, such as “Files” or “Google Drive”. */
   label: string;
   children: ReactNode;
 }
 
-/** A labelled run of options inside the same listbox, so arrow keys move across groups. */
 export function MentionGroup({ label, children }: MentionGroupProps) {
   const id = useId();
   return (
@@ -130,10 +111,8 @@ export interface MentionStatusAction {
 }
 
 export interface MentionStatusProps {
-  /** `loading` adds a spinner; `error` is an alert in the danger color. */
   tone: MentionStatusTone;
   children: ReactNode;
-  /** A small outline button, usually Retry. */
   action?: MentionStatusAction | undefined;
 }
 

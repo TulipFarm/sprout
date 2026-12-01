@@ -47,7 +47,6 @@ function Pop({
 const popup = () => document.querySelector<HTMLElement>('[data-slot="popover-content"][data-open]')!;
 const popups = () => page.getByRole('dialog');
 
-/** The panel stays in the viewport, and nothing inside it spills sideways. */
 function contained(node: Element) {
   const box = node.getBoundingClientRect();
   const inside = [...node.querySelectorAll('*')].every(child => {

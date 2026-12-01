@@ -11,7 +11,6 @@ export const themes = [
   ['tulipfarm', 'dark'],
 ] as const satisfies ReadonlyArray<readonly [Theme, Mode]>;
 
-/** Applies a Sprout theme and color mode to the whole document. */
 export function setTheme(theme: Theme, mode: Mode) {
   const root = document.documentElement;
   root.setAttribute('data-sprout-theme', theme);
@@ -19,11 +18,6 @@ export function setTheme(theme: Theme, mode: Mode) {
   root.classList.toggle('light', mode === 'light');
 }
 
-/**
- * Runs axe on `node` (default: the whole page, so portaled popups count)
- * against WCAG 2.2 AA and returns `id: target` per failure. Base UI's
- * invisible focus guards are skipped.
- */
 export async function axeViolations(node: Element = document.body) {
   const context = { include: [node], exclude: ['[data-base-ui-focus-guard]'] };
   const { violations } = await axe.run(context, {
@@ -32,12 +26,10 @@ export async function axeViolations(node: Element = document.body) {
   return violations.flatMap(violation => violation.nodes.map(n => `${violation.id}: ${n.target.join(' ')}`));
 }
 
-/** Waits for fonts, two frames, and every finite animation, so layout and color settle. */
 export async function settle() {
   await document.fonts.ready;
   await new Promise(requestAnimationFrame);
   await new Promise(requestAnimationFrame);
-  // Spinners loop forever and `fill: both` keeps finished animations listed.
   const running = () =>
     document
       .getAnimations()
@@ -50,10 +42,6 @@ export async function settle() {
 
 const pixel = document.createElement('canvas').getContext('2d', { willReadFrequently: true })!;
 
-/**
- * Any CSS color (`oklch()`, `color-mix()`, a computed style) as the 8-bit sRGB
- * it paints, written `rgb(r, g, b)` like a hex color's computed style.
- */
 export function srgb(color: string) {
   pixel.clearRect(0, 0, 1, 1);
   pixel.fillStyle = color;
@@ -62,7 +50,6 @@ export function srgb(color: string) {
   return a === 255 ? `rgb(${r}, ${g}, ${b})` : `rgba(${r}, ${g}, ${b}, ${Math.round((a! / 255) * 100) / 100})`;
 }
 
-/** The computed outline width of `--sprout-focus-width`, the shared focus ring. */
 export function focusWidth() {
   const probe = document.createElement('span');
   probe.style.outline = 'var(--sprout-focus-width) solid';
@@ -72,13 +59,11 @@ export function focusWidth() {
   return width;
 }
 
-/** The border-box size of `node`, rounded to whole pixels. */
 export function size(node: Element) {
   const box = node.getBoundingClientRect();
   return [Math.round(box.width), Math.round(box.height)] as const;
 }
 
-/** Moves the mouse to the bottom-right corner so nothing renders hovered. */
 export async function parkPointer() {
   const corner = document.createElement('div');
   corner.style.cssText = 'position:fixed;right:0;bottom:0;width:4px;height:4px;z-index:9999';
@@ -88,13 +73,8 @@ export async function parkPointer() {
 }
 
 let emulated = false;
-// The visual project starts with reduced motion on; resets must keep it.
 const startsReduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/**
- * Emulates reduced motion; `resetEmulation` undoes it. Touch lives in its own
- * project because turning touch emulation off on Linux leaves no hover at all.
- */
 export async function emulate({ reducedMotion = startsReduced }: { reducedMotion?: boolean }) {
   emulated = reducedMotion !== startsReduced;
   await cdp().send('Emulation.setEmulatedMedia', {

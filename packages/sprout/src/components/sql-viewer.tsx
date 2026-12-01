@@ -52,7 +52,6 @@ export interface SqlViewerOption {
   retired: boolean;
 }
 
-/** One field of a TulipFarm table definition (format 2) or table document (format 3). */
 export type SqlViewerField = {
   id: string;
   label: string;
@@ -69,7 +68,6 @@ export type SqlViewerField = {
     }
   | {
       kind: 'relationship';
-      /** A table name (format 3) or table UUID (format 2), matching a table's `id`. */
       targetTableId: string;
       cardinality: SqlViewerCardinality;
       inverseCardinality: SqlViewerCardinality;
@@ -88,7 +86,6 @@ export interface SqlViewerUniqueKey {
   fieldIds: readonly string[];
 }
 
-/** A TulipFarm table definition or table document. Extra keys are ignored. */
 export interface SqlViewerTable {
   id: string;
   label: string;
@@ -121,7 +118,6 @@ interface Focus {
 const moreId = '~more';
 const groupId = (key: string) => `~group:${key}`;
 
-// Card geometry. The CSS uses the same numbers so layout never waits for a measure.
 const cardWidth = 272;
 const cardChrome = 4;
 const headerHeight = 40;
@@ -176,7 +172,6 @@ interface Block {
   tables: SqlViewerTable[];
 }
 
-/** Places tables in team groups. Linked tables sit one column right of the tables that link to them. */
 function arrange(
   visible: readonly SqlViewerTable[],
   hidden: readonly SqlViewerTable[],
@@ -516,7 +511,6 @@ function handlePoint(node: InternalNode, type: 'source' | 'target', id: string) 
   };
 }
 
-/** A crow's foot for many, a bar for one, drawn outward from the card edge. */
 function endMark(x: number, y: number, side: Side, many: boolean) {
   const out = side === 'right' ? 1 : -1;
   return many
@@ -524,7 +518,6 @@ function endMark(x: number, y: number, side: Side, many: boolean) {
     : `M ${x + out * 9} ${y - 5} L ${x + out * 9} ${y + 5}`;
 }
 
-// Picks the facing sides of the two cards on every render, so links stay tidy while tables are dragged.
 function JoinLine({ id, source, target, sourceHandleId, targetHandleId, data }: EdgeProps<JoinEdge>) {
   const from = useInternalNode(source);
   const to = useInternalNode(target);
@@ -637,7 +630,6 @@ function ViewerFlow({
     [edges, state.activeEdges],
   );
 
-  // Phones fit the first block to the width and let people pan down; wider panes fit everything.
   const fitFirst = useMemo<FitViewOptions>(
     () =>
       direction === 'vertical' && layoutNodes[0]
@@ -748,22 +740,13 @@ function ViewerFlow({
 }
 
 export interface SqlViewerProps extends Omit<HTMLAttributes<HTMLDivElement>, 'role' | 'children'> {
-  /** TulipFarm table definitions or table documents, in display order. */
   tables: readonly SqlViewerTable[];
-  /** Names the diagram for assistive tech, such as “Tables in Sales”. */
   label: string;
-  /** Team names by `owningTeamId`. Tables of a named team sit in one tinted group. */
   groups?: Readonly<Record<string, string>> | undefined;
-  /** Tables shown before the rest collapse into one “+N tables” card. Default 4. */
   maxVisible?: number | undefined;
-  /** `auto` stacks tables under 768px and uses columns otherwise. */
   layout?: SqlViewerLayout | undefined;
 }
 
-/**
- * A pan-and-zoom map of SQL tables, their columns and keys, and the joins
- * between them. Hover or pin a table or a foreign key to trace its joins.
- */
 export function SqlViewer({
   tables,
   label,
@@ -808,7 +791,6 @@ export function SqlViewer({
       {tables.length === 0 ? (
         <p className="sprout-sql-empty">No tables to show</p>
       ) : (
-        // A new layout direction moves every table, so start a fresh viewport.
         <ReactFlowProvider key={direction}>
           <ViewerFlow
             layoutNodes={layoutNodes}

@@ -14,7 +14,6 @@ const local = (name: string, type: string, parts: BlobPart[]): ViewableFile => (
 
 const notes = local('Harvest notes.txt', 'text/plain', ['Harvest notes\nBed 2 tomatoes are ready on Friday.\n']);
 
-/** A real PNG, so the browser has something to decode. */
 async function png(width: number, height: number) {
   const canvas = document.createElement('canvas');
   canvas.width = width;
@@ -54,7 +53,6 @@ const dialog = () => page.getByRole('dialog');
 const css = (node: Element) => getComputedStyle(node);
 const header = () => document.querySelector<HTMLElement>('[data-slot="file-viewer-header"]')!;
 
-/** The dialog sits inside the viewport and nothing in the header spills. */
 function fits() {
   const rect = dialog().element().getBoundingClientRect();
   return {

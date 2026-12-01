@@ -25,7 +25,6 @@ export function useCodeTokens(code: string, language: CodeLanguage | null) {
   }, [key]);
   return useMemo(
     () => (highlightable ? codeTokens(code, language) : null),
-    // `loaded` and `key` re-run this once the grammars arrive.
     [code, language, highlightable, loaded, key],
   );
 }

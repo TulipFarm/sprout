@@ -29,8 +29,6 @@ import { Spinner } from '@tulipfarm/sprout/spinner';
 import DocsSelect from './DocsSelect';
 import '../styles/review-card-demo.css';
 
-/* Shared frame -------------------------------------------------------------- */
-
 function Frame({
   title,
   note,
@@ -115,8 +113,6 @@ function useFocusOnSettle(settled: boolean) {
   }, [settled]);
   return { result, submitted };
 }
-
-/* Playground: a row change -------------------------------------------------- */
 
 type DraftStatus = 'pending' | 'preparing' | 'saved' | 'dismissed' | 'stale' | 'failed';
 type RowKind = 'create' | 'update' | 'delete';
@@ -293,8 +289,6 @@ export function ReviewCardPlayground() {
   );
 }
 
-/* Badge variants ------------------------------------------------------------ */
-
 const badgeSamples: {
   badge: ReviewCardBadge;
   title: string;
@@ -352,8 +346,6 @@ export function ReviewCardBadges() {
     </Frame>
   );
 }
-
-/* Chat confirmation --------------------------------------------------------- */
 
 type ConfirmationState =
   | { kind: 'pending' }
@@ -525,8 +517,6 @@ export function ReviewCardConfirmation() {
     </Frame>
   );
 }
-
-/* Authoring drafts ---------------------------------------------------------- */
 
 type DraftKind = 'workflow' | 'agent-create' | 'agent-update' | 'skill';
 type Feedback = 'none' | 'sending' | 'uncertain' | 'rejected' | 'refresh-error' | 'delayed';
@@ -795,8 +785,6 @@ export function ReviewCardAuthoring() {
   );
 }
 
-/* Agent setup --------------------------------------------------------------- */
-
 type SetupStatus = 'pending' | 'preparing' | 'active' | 'saved' | 'blocked' | 'stale' | 'failed' | 'dismissed';
 
 const setupBadges: Record<SetupStatus, ReviewCardBadge> = {
@@ -934,8 +922,6 @@ export function ReviewCardAgentSetup() {
     </Frame>
   );
 }
-
-/* Workflow details ---------------------------------------------------------- */
 
 type TriggerKind = 'cron' | 'webhook' | 'row' | 'record' | 'manual';
 
@@ -1143,8 +1129,6 @@ export function ReviewCardWorkflow() {
   );
 }
 
-/* Table proposal (redacted) ------------------------------------------------- */
-
 type ProposalStatus =
   | 'pending'
   | 'approved'
@@ -1251,8 +1235,6 @@ export function ReviewCardTableProposal() {
     </Frame>
   );
 }
-
-/* Generic composition ------------------------------------------------------- */
 
 export function ReviewCardComposition() {
   const [decision, setDecision] = useState('No review action taken.');
