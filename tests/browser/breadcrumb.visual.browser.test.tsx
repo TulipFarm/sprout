@@ -48,7 +48,6 @@ it.each(themes)('breadcrumb %s %s', async (theme, mode) => {
       </Breadcrumb>
     </div>,
   );
-  // Park the pointer on the padding so no link renders its hover color.
   await screen.getByTestId('shot').hover({ position: { x: 2, y: 2 } });
   await settle();
   await expect.element(screen.getByTestId('shot')).toMatchScreenshot(`breadcrumb-${theme}-${mode}`);

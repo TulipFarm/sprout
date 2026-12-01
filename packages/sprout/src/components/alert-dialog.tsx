@@ -41,16 +41,10 @@ export function AlertDialogOverlay({ className, ...props }: AlertDialogOverlayPr
 }
 
 export interface AlertDialogContentProps extends AlertDialogPrimitive.Popup.Props {
-  /** `sm` centers the header and splits the footer into two equal buttons. */
   size?: AlertDialogSize;
-  /** Where the portal renders. Defaults to `document.body`. */
   container?: AlertDialogPrimitive.Portal.Props['container'];
 }
 
-/**
- * The alert dialog surface. It renders its own portal and overlay, so place
- * it directly inside `AlertDialog`.
- */
 export function AlertDialogContent({ className, size = 'md', container, ...props }: AlertDialogContentProps) {
   return (
     <AlertDialogPortal container={container}>
@@ -85,21 +79,10 @@ function part(slot: PartSlot, base: string) {
   };
 }
 
-/**
- * Groups media, title, and description. Centered on narrow screens and in
- * `sm` dialogs; from 640px an `md` dialog aligns it to the start with the
- * media beside the text.
- */
 export const AlertDialogHeader = part('alert-dialog-header', 'sprout-alert-dialog-header');
 
-/**
- * A tinted action bar pinned to the bottom edge. Actions stack in reverse
- * order on narrow screens and align right from 640px; `sm` dialogs always
- * split it into two equal columns.
- */
 export const AlertDialogFooter = part('alert-dialog-footer', 'sprout-alert-dialog-footer');
 
-/** A 40px tile for an icon above or beside the title. */
 export const AlertDialogMedia = part('alert-dialog-media', 'sprout-alert-dialog-media');
 
 export type AlertDialogTitleProps = AlertDialogPrimitive.Title.Props;
@@ -128,10 +111,6 @@ export function AlertDialogDescription({ className, ...props }: AlertDialogDescr
 
 export type AlertDialogActionProps = ButtonProps;
 
-/**
- * The confirming button. It does not close the dialog by itself, so the
- * caller can keep it open while work is pending and close it on success.
- */
 export function AlertDialogAction(props: AlertDialogActionProps) {
   return <Button data-slot="alert-dialog-action" {...props} />;
 }
@@ -141,7 +120,6 @@ export interface AlertDialogCancelProps extends AlertDialogPrimitive.Close.Props
   size?: ButtonSize | null;
 }
 
-/** Closes the dialog. An outline button unless `variant` says otherwise. */
 export function AlertDialogCancel({ variant = 'outline', size = 'md', ...props }: AlertDialogCancelProps) {
   return (
     <AlertDialogPrimitive.Close

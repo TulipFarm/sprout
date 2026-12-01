@@ -11,10 +11,8 @@ import { Spinner } from './spinner.js';
 export type ChatSource = {
   id: string;
   title: string;
-  /** Where the passage lives, such as a collection or a heading. */
   location: string;
   excerpt: string;
-  /** Opens the source in a new tab. */
   href: string;
 };
 
@@ -55,14 +53,9 @@ function SourceContent({ source, number }: { source: ChatSource; number?: number
 
 export interface InlineCitationProps {
   source: ChatSource;
-  /** The citation number shown in the reply and in the sources list. */
   number: number;
 }
 
-/**
- * A numbered citation inside a reply. Hovering, clicking, tapping, or pressing
- * Enter shows the cited passage and where it comes from.
- */
 export function InlineCitation({ source, number }: InlineCitationProps) {
   return (
     <Popover>
@@ -84,16 +77,10 @@ export function InlineCitation({ source, number }: InlineCitationProps) {
 }
 
 export interface ChatSourcesProps extends Omit<ComponentProps<'div'>, 'children'> {
-  /** Sources in citation order. With none, it says no sources were used. */
   sources: readonly ChatSource[];
-  /** Start with the list open. */
   defaultOpen?: boolean | undefined;
 }
 
-/**
- * The sources a reply used. A count opens the numbered list; numbers match
- * each `InlineCitation`.
- */
 export function ChatSources({ sources, defaultOpen, className, ...props }: ChatSourcesProps) {
   if (sources.length === 0)
     return (
@@ -141,20 +128,12 @@ export type CitationState =
   | { kind: 'error'; message: string };
 
 export interface CheckedCitationProps {
-  /** The linked words in the reply. */
   label: string;
   state: CitationState;
-  /** Called each time the passage opens, to check access again. */
   onOpen: () => void;
-  /** Called by “Load source again” after an error. */
   onRetry: () => void;
 }
 
-/**
- * A citation link whose passage is checked each time it opens, on hover or
- * click. While checking it shows a spinner; an unavailable source never shows
- * an old passage.
- */
 export function CheckedCitation({ label, state, onOpen, onRetry }: CheckedCitationProps) {
   const popup = useRef<HTMLDivElement>(null);
   const openReason = useRef<string | undefined>(undefined);
@@ -166,8 +145,6 @@ export function CheckedCitation({ label, state, onOpen, onRetry }: CheckedCitati
           onOpen();
           return;
         }
-        // Base UI keeps a hover-close timer from before a reopen; a passage
-        // opened by click or keyboard closes only by click, Escape, or outside press.
         if (details.reason === 'trigger-hover' && openReason.current === 'trigger-press') details.cancel();
       }}
     >
@@ -209,7 +186,6 @@ export function CheckedCitation({ label, state, onOpen, onRetry }: CheckedCitati
                 size="sm"
                 className="sprout-chat-sources-retry"
                 onClick={() => {
-                  // The button leaves as loading starts; keep focus in the passage.
                   popup.current?.focus();
                   onRetry();
                 }}

@@ -11,7 +11,6 @@ async function drawn() {
   await settle();
 }
 
-/** Each label row's vertical middle against the middle of its SVG mark. */
 function offsets() {
   const rows = [...root().querySelectorAll('[data-slot="timeline-row"]')];
   const marks = [...root().querySelectorAll('.recharts-bar-rectangle')];
@@ -76,7 +75,6 @@ describe('Record timeline in a real browser', () => {
     const bars = [...root().querySelectorAll('.recharts-bar-rectangle')];
     const path = (index: number) =>
       bars[index]!.querySelector('path:not(.sprout-timeline-chevron)')!.getAttribute('d')!;
-    // Plan starts before October; Build sits inside it.
     expect(path(0)).toMatch(/^M\s*[\d.]+,\s*[\d.]+\s*L/);
     expect(path(1)).toMatch(/A\s*3/);
     expect(bars[0]!.querySelectorAll('.sprout-timeline-chevron')).toHaveLength(1);

@@ -16,11 +16,6 @@ export type SelectProps<Value = unknown, Multiple extends boolean | undefined = 
   Multiple
 >;
 
-/**
- * Holds the value and open state. It takes every Base UI select root prop,
- * including `items`, `value`, `defaultValue`, `onValueChange`, `disabled`,
- * `required`, and `name`.
- */
 export const Select = SelectPrimitive.Root;
 
 export type SelectGroupProps = SelectPrimitive.Group.Props;
@@ -37,10 +32,6 @@ export function SelectGroup({ className, ...props }: SelectGroupProps) {
 
 export type SelectValueProps = SelectPrimitive.Value.Props;
 
-/**
- * Shows the chosen item. Pass `placeholder` for the empty state, or children
- * to show a custom label such as a name looked up from the value.
- */
 export function SelectValue({ className, ...props }: SelectValueProps) {
   return (
     <SelectPrimitive.Value
@@ -52,9 +43,7 @@ export function SelectValue({ className, ...props }: SelectValueProps) {
 }
 
 export interface SelectTriggerProps extends SelectPrimitive.Trigger.Props {
-  /** `sm` is 28px, `md` is 32px (`--sprout-control-height`), and `lg` is 36px. */
   size?: SelectTriggerSize;
-  /** `fit` sizes to the value. `full` fills the parent, as in form fields. */
   width?: SelectTriggerWidth;
 }
 
@@ -93,15 +82,9 @@ type PositionerProps = Pick<
 >;
 
 export interface SelectContentProps extends SelectPrimitive.Popup.Props, PositionerProps {
-  /** Where the portal renders. Defaults to `document.body`. */
   container?: SelectPrimitive.Portal.Props['container'];
 }
 
-/**
- * The list surface. It renders its own portal, positioner, list, and scroll
- * arrows. By default the chosen item lines up over the trigger; pass
- * `alignItemWithTrigger={false}` to open below it instead.
- */
 export function SelectContent({
   side = 'bottom',
   sideOffset = 4,
@@ -160,10 +143,6 @@ export function SelectLabel({ className, ...props }: SelectLabelProps) {
 
 export type SelectItemProps = SelectPrimitive.Item.Props;
 
-/**
- * One choice. Children may hold an icon, rich content, or plain text. Long
- * text wraps instead of being cut off.
- */
 export function SelectItem({ className, children, ...props }: SelectItemProps) {
   return (
     <SelectPrimitive.Item

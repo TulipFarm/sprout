@@ -23,7 +23,6 @@ function Row({ testId, label, children }: { testId: string; label: string; child
   );
 }
 
-/* Number values arrive as a number, ranges as an array. */
 const first = (next: number | readonly number[]) => (typeof next === 'number' ? next : (next[0] ?? 0));
 
 export function SliderStates() {

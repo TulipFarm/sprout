@@ -13,7 +13,6 @@ test('a repeated selector keeps its place in the cascade', () => {
 });
 
 test('every installed file has a unique basename', () => {
-  // shadcn resolves an import to whichever installed file shares its basename.
   const owners = new Map();
   for (const item of items) {
     for (const file of item.files ?? []) {

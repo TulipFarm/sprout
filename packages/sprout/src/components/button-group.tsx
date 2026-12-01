@@ -20,14 +20,9 @@ export function buttonGroupVariants({ orientation, className }: ButtonGroupVaria
 }
 
 export interface ButtonGroupProps extends ComponentProps<'div'> {
-  /** `"vertical"` stacks the controls and joins them top to bottom. */
   orientation?: ButtonGroupOrientation | null;
 }
 
-/**
- * Joins buttons, text, and separators into one control. Give it an
- * `aria-label` that names what the buttons act on.
- */
 export function ButtonGroup({ className, orientation, ...props }: ButtonGroupProps) {
   return (
     <div
@@ -42,7 +37,6 @@ export function ButtonGroup({ className, orientation, ...props }: ButtonGroupPro
 
 export type ButtonGroupTextProps = useRender.ComponentProps<'div'>;
 
-/** A muted, non-interactive cell for a label or value inside a group. */
 export function ButtonGroupText({ className, render, ref, ...props }: ButtonGroupTextProps) {
   return useRender({
     defaultTagName: 'div',
@@ -60,10 +54,6 @@ export function ButtonGroupText({ className, render, ref, ...props }: ButtonGrou
 
 export type ButtonGroupSeparatorProps = SeparatorLineProps;
 
-/**
- * A line between grouped controls. It runs across the group, so it is
- * `"vertical"` (the default) in a row and `"horizontal"` in a column.
- */
 export function ButtonGroupSeparator({
   className,
   orientation = 'vertical',

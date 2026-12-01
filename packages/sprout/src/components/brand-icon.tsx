@@ -49,7 +49,6 @@ export const brandNames: Record<Brand, string> = {
   calendly: 'Calendly',
 };
 
-/** `md-lg` is 40px. `row` is 40px below 640px and 48px (`lg`) from 640px, for app list rows. */
 export const brandTileSizeNames = ['sm', 'md', 'md-lg', 'lg', 'xl', 'action', 'row'] as const;
 export const brandIconSizeNames = ['inline', 'glyph', 'fill', 'sm', 'md', 'md-lg', 'lg', 'xl', 'row'] as const;
 
@@ -125,7 +124,6 @@ export interface BrandStackItem {
 
 export interface BrandStackProps extends Omit<ComponentProps<'span'>, 'children' | 'role'> {
   brands: readonly BrandStackItem[];
-  /** Accessible name for the whole stack. Defaults to the brand names. */
   label?: string;
 }
 

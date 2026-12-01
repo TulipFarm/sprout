@@ -122,7 +122,6 @@ const initialSteps: Step[] = [
 
 type Outcome = 'success' | 'warning' | 'error';
 
-/* What each step ends in, and what it says, for a run that goes well or one that fails at the tests. */
 const script: Record<string, { duration: number; known: boolean; finish: (fail: boolean) => [StatusState, string] }> = {
   install: { duration: 1200, known: false, finish: () => ['success', '14s'] },
   build: { duration: 2000, known: true, finish: () => ['warning', '41s · 3 warnings'] },

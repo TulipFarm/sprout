@@ -14,25 +14,16 @@ export { languageForFilename };
 export const codeBlockVariantNames = ['inline', 'file', 'preview'] as const;
 export type CodeBlockVariant = (typeof codeBlockVariantNames)[number];
 
-/** Every language that gets syntax colors. Aliases and file extensions such as `ts`, `py`, and `yml` work too. */
 export const codeBlockLanguages = codeLanguageIds;
 
 export type CodeBlockCopyState = 'idle' | 'copying' | 'copied' | 'error';
 
 export interface CodeBlockProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children'> {
   code: string;
-  /** A language name, alias, or extension. Defaults to the one `filename` implies, else plain text. */
   language?: string | undefined;
-  /** Shown in the header instead of the language, and names the copy button and the scroll region. */
   filename?: string | undefined;
   lineNumbers?: boolean | undefined;
-  /** Wraps long lines instead of scrolling sideways, for prose such as notes and Markdown. Hides line numbers. */
   wrap?: boolean | undefined;
-  /**
-   * `inline` is a bordered card capped at 24rem. `file` fills its parent's
-   * height without a frame. `preview` is a frameless, headerless snippet
-   * clipped to its parent, for hover cards and thumbnails.
-   */
   variant?: CodeBlockVariant | undefined;
 }
 
@@ -42,16 +33,11 @@ export function isHighlightedLanguage(language: string) {
   return resolveCodeLanguage(language) !== null;
 }
 
-/** The display name for a language, alias, or extension, such as “TypeScript” for `ts`. */
 export function codeLanguageName(language: string) {
   const resolved = resolveCodeLanguage(language);
   return resolved ? codeLanguageNames[resolved] : 'Plain text';
 }
 
-/**
- * Loads the grammars for these languages, so the next render colors them
- * at once. Await it before server rendering to send highlighted HTML.
- */
 export async function preloadCodeLanguages(...languages: string[]) {
   await Promise.all(
     languages.flatMap(language => {

@@ -57,8 +57,6 @@ export type QuestionnaireInputType =
   | 'url'
   | 'week';
 
-/* Helpers ------------------------------------------------------------------- */
-
 type AnswerControl =
   | {
       type: 'choice';
@@ -176,8 +174,6 @@ function shortcutsForDefinition(
   return map;
 }
 
-/* Contexts ------------------------------------------------------------------ */
-
 interface RootContextValue {
   current: number;
   first: boolean;
@@ -232,8 +228,6 @@ function useItem(part: string) {
   return context;
 }
 
-/* Root ---------------------------------------------------------------------- */
-
 export interface QuestionnaireState extends Record<string, unknown> {
   current: number;
   first: boolean;
@@ -242,26 +236,13 @@ export interface QuestionnaireState extends Record<string, unknown> {
 }
 
 export type QuestionnaireProps = Omit<ComponentProps<'form'>, 'defaultValue' | 'value'> & {
-  /** The item shown first when uncontrolled. Falls back to the first enabled item. */
   defaultItem?: string | undefined;
-  /** The shown item, when controlled. */
   item?: string | undefined;
-  /**
-   * The ordered list of items and choices. Sets the step order, progress
-   * total, and which letters or numbers each choice gets as a shortcut.
-   * Without it, rendered items are used in document order.
-   */
   items?: readonly QuestionnaireItemDefinition[] | undefined;
   onItemChange?: ((item: string) => void) | undefined;
-  /** Press a letter or number to pick a choice. Off by default. */
   shortcuts?: QuestionnaireShortcutMode | undefined;
 };
 
-/**
- * A form that asks one question at a time. It moves between items with
- * Next, Previous, and Skip, checks required answers before moving on, and
- * submits after the last item.
- */
 export function Questionnaire({
   className,
   defaultItem,
@@ -551,11 +532,8 @@ export function Questionnaire({
   return <RootContext.Provider value={context}>{element}</RootContext.Provider>;
 }
 
-/* Progress ------------------------------------------------------------------ */
-
 export type QuestionnaireProgressProps = useRender.ComponentProps<'div', QuestionnaireState>;
 
-/** "Question 2 of 3", announced politely as the step changes. */
 export function QuestionnaireProgress({ children, className, render, ...props }: QuestionnaireProgressProps) {
   const { current, first, last, total } = useRoot('QuestionnaireProgress');
   const text = total ? `Question ${current} of ${total}` : undefined;
@@ -581,8 +559,6 @@ export function QuestionnaireProgress({ children, className, render, ...props }:
   });
 }
 
-/* Item ---------------------------------------------------------------------- */
-
 export interface QuestionnaireItemState extends Record<string, unknown> {
   active: boolean;
   disabled: boolean;
@@ -594,16 +570,12 @@ export interface QuestionnaireItemState extends Record<string, unknown> {
 
 export type QuestionnaireItemProps = Omit<ComponentProps<'fieldset'>, 'name' | 'value'> & {
   name: string;
-  /** Checkbox choices instead of radios. */
   multiple?: boolean | undefined;
-  /** Must be answered; hides Skip. */
   required?: boolean | undefined;
-  /** Shows the error even after an answer, such as for a server-side check. */
   invalid?: boolean | undefined;
   onStatusChange?: ((status: QuestionnaireItemStatus) => void) | undefined;
 };
 
-/** One question. Only the current item is shown; the rest are hidden and inert. */
 export function QuestionnaireItem({
   'aria-describedby': ariaDescribedBy,
   'aria-keyshortcuts': ariaKeyShortcuts,
@@ -955,11 +927,8 @@ export function QuestionnaireItem({
   );
 }
 
-/* Text ---------------------------------------------------------------------- */
-
 export type QuestionnaireTitleProps = useRender.ComponentProps<'legend'>;
 
-/** The question, as the item's `legend`. */
 export function QuestionnaireTitle({ className, render, ...props }: QuestionnaireTitleProps) {
   useItem('QuestionnaireTitle');
   return useRender({
@@ -977,7 +946,6 @@ export function QuestionnaireTitle({ className, render, ...props }: Questionnair
 
 export type QuestionnaireDescriptionProps = useRender.ComponentProps<'p'>;
 
-/** Help text under the question. The item references it with `aria-describedby`. */
 export function QuestionnaireDescription({ className, id, render, ...props }: QuestionnaireDescriptionProps) {
   const { registerDescription } = useItem('QuestionnaireDescription');
   const generated = useId();
@@ -997,15 +965,12 @@ export function QuestionnaireDescription({ className, id, render, ...props }: Qu
   });
 }
 
-/* Choices ------------------------------------------------------------------- */
-
 export interface QuestionnaireChoicesState extends Record<string, unknown> {
   shortcuts: QuestionnaireShortcutMode | null;
 }
 
 export type QuestionnaireChoicesProps = useRender.ComponentProps<'div', QuestionnaireChoicesState>;
 
-/** Stacks the item's choices. */
 export function QuestionnaireChoices({ className, render, ...props }: QuestionnaireChoicesProps) {
   useItem('QuestionnaireChoices');
   const { shortcuts } = useRoot('QuestionnaireChoices');
@@ -1039,10 +1004,6 @@ export type QuestionnaireChoiceProps = Omit<useRender.ComponentProps<'label', Qu
   onChange?: ChangeEventHandler<HTMLInputElement> | undefined;
 };
 
-/**
- * One answer row. A radio in single-answer items and a checkbox in
- * `multiple` items; the whole row is the hit area.
- */
 export function QuestionnaireChoice({
   checked,
   children,
@@ -1182,7 +1143,6 @@ export function QuestionnaireChoice({
 
 export type QuestionnaireChoiceDescriptionProps = ComponentProps<'span'>;
 
-/** A muted second line inside a choice. */
 export function QuestionnaireChoiceDescription({ className, ...props }: QuestionnaireChoiceDescriptionProps) {
   return (
     <span
@@ -1192,8 +1152,6 @@ export function QuestionnaireChoiceDescription({ className, ...props }: Question
     />
   );
 }
-
-/* Input --------------------------------------------------------------------- */
 
 export interface QuestionnaireInputState extends Record<string, unknown> {
   disabled: boolean;
@@ -1208,10 +1166,6 @@ export type QuestionnaireInputProps = Omit<
   type?: QuestionnaireInputType | undefined;
 };
 
-/**
- * A typed answer. It counts as answered once it has text, and is only sent
- * with the form while it does.
- */
 export function QuestionnaireInput({
   className,
   defaultValue,
@@ -1319,15 +1273,12 @@ export function QuestionnaireInput({
   );
 }
 
-/* Error --------------------------------------------------------------------- */
-
 export interface QuestionnaireErrorState extends Record<string, unknown> {
   invalid: boolean;
 }
 
 export type QuestionnaireErrorProps = useRender.ComponentProps<'p', QuestionnaireErrorState>;
 
-/** Shown after someone tries to move on without a valid answer. */
 export function QuestionnaireError({ children, className, id, render, ...props }: QuestionnaireErrorProps) {
   const { invalid, registerError, required } = useItem('QuestionnaireError');
   const generated = useId();
@@ -1351,11 +1302,8 @@ export function QuestionnaireError({ children, className, id, render, ...props }
   });
 }
 
-/* Actions ------------------------------------------------------------------- */
-
 export type QuestionnaireActionsProps = ComponentProps<'div'>;
 
-/** Previous on the start side; Skip and Next or Submit on the end side. */
 export function QuestionnaireActions({ className, ...props }: QuestionnaireActionsProps) {
   return <div data-slot="questionnaire-actions" className={cn('sprout-questionnaire-actions', className)} {...props} />;
 }
@@ -1368,9 +1316,7 @@ export interface QuestionnaireNavigationState extends Record<string, unknown> {
 }
 
 export type QuestionnaireNavigationProps = useRender.ComponentProps<'button', QuestionnaireNavigationState> & {
-  /** A Button variant. */
   variant?: ButtonVariant | undefined;
-  /** A Button size. */
   size?: ButtonSize | undefined;
 };
 
@@ -1448,7 +1394,6 @@ function useNavigationButton(
   });
 }
 
-/** Goes back one item. Hidden on the first item. */
 export function QuestionnairePrevious(props: QuestionnairePreviousProps) {
   const root = useRoot('QuestionnairePrevious');
   return useNavigationButton('previous', props, {
@@ -1459,7 +1404,6 @@ export function QuestionnairePrevious(props: QuestionnairePreviousProps) {
   });
 }
 
-/** Clears the answer and moves on. Shown only on optional items; submits on the last one. */
 export function QuestionnaireSkip(props: QuestionnaireSkipProps) {
   const root = useRoot('QuestionnaireSkip');
   return useNavigationButton('skip', props, {
@@ -1470,7 +1414,6 @@ export function QuestionnaireSkip(props: QuestionnaireSkipProps) {
   });
 }
 
-/** Checks the answer and moves on. Hidden on the last item. */
 export function QuestionnaireNext(props: QuestionnaireNextProps) {
   const root = useRoot('QuestionnaireNext');
   return useNavigationButton('next', props, {
@@ -1482,7 +1425,6 @@ export function QuestionnaireNext(props: QuestionnaireNextProps) {
   });
 }
 
-/** Submits the form. Shown only on the last item. */
 export function QuestionnaireSubmit(props: QuestionnaireSubmitProps) {
   const root = useRoot('QuestionnaireSubmit');
   return useNavigationButton('submit', props, {

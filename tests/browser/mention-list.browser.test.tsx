@@ -29,7 +29,6 @@ const files = [
   'Vendor list',
 ];
 
-/** A minimal composer: the textarea keeps focus and owns the arrow keys. */
 function Composer({ onRetry, count = files.length }: { onRetry?: () => void; count?: number }) {
   const shown = files.slice(0, count);
   const [active, setActive] = useState(0);
@@ -102,8 +101,6 @@ const options = () => document.querySelector('[role="listbox"]')!;
 describe('MentionList in a real browser', () => {
   it.each(themes)('%s %s passes axe and tones errors apart from empty', async (theme, mode) => {
     setTheme(theme, mode);
-    // A short list doesn't scroll, as on the docs page. A scrolling one trips
-    // scrollable-region-focusable because focus stays in the textarea.
     const screen = await render(<Composer onRetry={() => {}} count={3} />);
     await settle();
     expect(await axeViolations(screen.container)).toEqual([]);

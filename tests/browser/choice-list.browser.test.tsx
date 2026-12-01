@@ -87,7 +87,6 @@ const rowsOf = (root: Element, layout: string) => [
   ...root.querySelectorAll<HTMLElement>(`[data-layout="${layout}"] .sprout-choice-list-option`),
 ];
 
-/** Tabs from the top of the page, whatever the previous test left focused. */
 async function tabFromStart() {
   const start = document.createElement('button');
   document.body.prepend(start);
@@ -96,7 +95,6 @@ async function tabFromStart() {
   start.remove();
 }
 
-/** Moves the pointer off the fixture; earlier files can leave it hovering here. */
 describe('ChoiceList in a real browser', () => {
   it.each(themes)('%s %s passes axe and tints the checked row', async (theme, mode) => {
     setTheme(theme, mode);

@@ -1,5 +1,3 @@
-// Regenerates src/internal/languages.ts from Shiki's bundled grammars.
-// Run after upgrading shiki: node packages/sprout/scripts/languages.mjs
 import { writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
@@ -9,7 +7,6 @@ const shiki = require.resolve('shiki/package.json');
 const { version } = require(shiki);
 const { bundledLanguagesInfo } = await import(new URL('dist/langs.mjs', `file://${shiki}`).href);
 
-// Extensions Shiki does not list as an alias, chosen like GitHub Linguist's defaults.
 const extensions = {
   c: 'h',
   cpp: 'cc cxx hpp hh hxx ipp ino tpp',
@@ -63,7 +60,6 @@ const extensions = {
   kotlin: 'ktm',
 };
 
-// Whole filenames, matched case-insensitively.
 const filenames = {
   docker: 'dockerfile containerfile',
   make: 'makefile gnumakefile',

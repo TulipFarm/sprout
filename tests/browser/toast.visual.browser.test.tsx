@@ -6,7 +6,6 @@ import { setTheme, settle, themes } from './support.js';
 
 it.each(themes)('toast %s %s', async (theme, mode) => {
   setTheme(theme, mode);
-  // Toasts measure their height once on mount; a late font leaves them too short.
   await document.fonts.load('14px "Inter Variable"');
   await page.viewport(440, 320);
   const manager = createToastManager();

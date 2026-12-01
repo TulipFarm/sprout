@@ -35,10 +35,6 @@ import { StatePanel } from '@tulipfarm/sprout/state-panel';
 import { Example, Row, Skeleton, Spinner, TextField, useLater } from './dialog-demo-parts';
 import { CalendarFilters, PendingWork, SelectField } from './SheetDemo';
 
-/* ------------------------------------------------------------------ */
-/* Workspace navigation (sidebar mobile drawer)                        */
-/* ------------------------------------------------------------------ */
-
 const navItems = ['Home', 'Chats', 'Calendar', 'Tables', 'Files', 'Integrations'];
 
 function NavigationDrawer({ side }: { side: Extract<SheetSide, 'left' | 'right'> }) {
@@ -90,10 +86,6 @@ function NavigationDrawer({ side }: { side: Extract<SheetSide, 'left' | 'right'>
     </Sheet>
   );
 }
-
-/* ------------------------------------------------------------------ */
-/* Table more menu                                                     */
-/* ------------------------------------------------------------------ */
 
 const deletedRows = [
   {
@@ -167,10 +159,6 @@ function TableMore() {
   );
 }
 
-/* ------------------------------------------------------------------ */
-/* Import skills (agent builder)                                       */
-/* ------------------------------------------------------------------ */
-
 function ImportSkills() {
   const [open, setOpen] = useState(false);
   const [error, setError] = useState('');
@@ -229,10 +217,6 @@ function ImportSkills() {
   );
 }
 
-/* ------------------------------------------------------------------ */
-/* GitHub integration: initialFocus on the title                       */
-/* ------------------------------------------------------------------ */
-
 function GitHubIntegration() {
   const title = useRef<HTMLHeadingElement>(null);
   const [repos, setRepos] = useState<string[]>(['meadow/web']);
@@ -286,10 +270,6 @@ function GitHubIntegration() {
     </Sheet>
   );
 }
-
-/* ------------------------------------------------------------------ */
-/* Calendar                                                            */
-/* ------------------------------------------------------------------ */
 
 type CalendarPanel = 'filters' | 'tasks' | 'follow' | 'find';
 
@@ -438,10 +418,6 @@ function CreateEvent() {
   );
 }
 
-/* ------------------------------------------------------------------ */
-/* Member profile: locked while a save runs                            */
-/* ------------------------------------------------------------------ */
-
 function MemberProfile() {
   const [mounted, setMounted] = useState(false);
   const [locked, setLocked] = useState(false);
@@ -513,10 +489,6 @@ function MemberProfile() {
     </>
   );
 }
-
-/* ------------------------------------------------------------------ */
-/* Record editor: sticky footer, confirm before leaving                */
-/* ------------------------------------------------------------------ */
 
 function RecordEditor({
   title = 'Edit row',
@@ -687,10 +659,6 @@ export function SheetPatterns() {
     </Example>
   );
 }
-
-/* ------------------------------------------------------------------ */
-/* States: member profile status                                       */
-/* ------------------------------------------------------------------ */
 
 type Result = 'loading' | 'error' | 'empty' | 'ready';
 

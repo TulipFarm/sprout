@@ -27,23 +27,13 @@ export type SpinnerActivity = (typeof spinnerActivityNames)[number];
 
 export interface LoaderSpinnerProps extends Omit<ComponentProps<'svg'>, 'children' | 'color'> {
   variant?: 'default' | undefined;
-  /**
-   * `"sm"` is 12px, `"md"` 16px, and `"lg"` 20px. The size holds inside
-   * buttons; badges shrink it to their 12px icon size.
-   */
   size?: SpinnerSize | undefined;
   activity?: never;
 }
 
 export interface ThinkingSpinnerProps extends Omit<ComponentProps<'span'>, 'children' | 'color'> {
-  /** A dotted thought orb for AI and agent work, in place of the spinning loader. */
   variant: 'thinking';
-  /**
-   * `"lg"` is 20px, for inline text. `"xl"` is 64px, for avatar-scale status.
-   * Each is a separately tuned design, so no other sizes exist.
-   */
   size?: ThinkingSpinnerSize | undefined;
-  /** What the agent is doing. Each activity is a distinct animation. */
   activity?: SpinnerActivity | undefined;
 }
 
@@ -51,17 +41,8 @@ export type SpinnerProps = LoaderSpinnerProps | ThinkingSpinnerProps;
 
 const orbPixels = { lg: 20, xl: 64 } as const satisfies Record<ThinkingSpinnerSize, number>;
 
-// Loaded on first thinking render, so apps showing only the loader never download the orb.
 const ThinkingOrb = lazy(() => import('thinking-orbs').then(({ ThinkingOrb }) => ({ default: ThinkingOrb })));
 
-/**
- * A loading indicator. By default it is a spinning loader that takes the
- * current text color; `variant="thinking"` shows a monochrome thought orb
- * that follows the light or dark theme. It is a `status` named “Loading”,
- * or “Thinking” for the orb. Set `aria-label` to name it, or
- * `aria-hidden="true"` when visible text beside it already says what is
- * happening.
- */
 export function Spinner(props: SpinnerProps) {
   if (props.variant === 'thinking') return <ThinkingSpinner {...props} />;
   const {

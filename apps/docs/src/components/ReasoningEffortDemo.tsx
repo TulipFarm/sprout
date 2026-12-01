@@ -22,7 +22,6 @@ function Example({ title, description, children }: { title: string; description:
 
 const playgroundLevels = ['Quick', 'Balanced', 'Thorough', 'Maximum'];
 
-/** Cloud's internal playground: four named levels, no label. */
 export function ReasoningEffortPlayground() {
   const [value, setValue] = useState(1);
   return (
@@ -40,7 +39,6 @@ export function ReasoningEffortPlayground() {
   );
 }
 
-/* Cloud's composer vocabulary: the effort ids map to these labels. */
 type Effort = 'low' | 'medium' | 'high' | 'max';
 const effortLabel: Record<Effort, string> = {
   low: 'Low',
@@ -153,7 +151,6 @@ function ModelPicker() {
   );
 }
 
-/** Cloud's chat composer: the effort slider sits under the model list. */
 export function ReasoningEffortComposer() {
   return (
     <Example
@@ -211,7 +208,6 @@ function LevelRow({
   );
 }
 
-/** Ticks spread evenly however many levels a model offers. */
 export function ReasoningEffortLevels() {
   return (
     <Example

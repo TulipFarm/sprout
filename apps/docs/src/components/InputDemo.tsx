@@ -19,7 +19,6 @@ function Example({ title, description, children }: { title: string; description:
   );
 }
 
-/* A sample field built on Base UI Field. Sprout's own Field is a separate component. */
 function DemoField({
   label,
   required = false,

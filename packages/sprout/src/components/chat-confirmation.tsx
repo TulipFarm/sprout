@@ -31,17 +31,12 @@ export type ConfirmationState =
 export type ChatConfirmationDetail = { label: string; value: string };
 
 export interface ChatConfirmationProps extends Omit<ComponentProps<'div'>, 'title' | 'children'> {
-  /** What the agent wants to do, such as “Remove the Notes field”. */
   title: string;
-  /** One line above the facts, such as “Review these changes before approving.” */
   description: string;
-  /** Labeled facts about the action, in order. */
   details: readonly ChatConfirmationDetail[];
   state: ConfirmationState;
   onDecision: (decision: ChatConfirmationDecision) => void;
-  /** Locks both buttons, such as while the request is refreshing or cannot be verified. */
   disabled?: boolean | undefined;
-  /** Names the action on the approve button, such as “Approve 3 drafts”. */
   approveLabel?: ReactNode;
 }
 
@@ -64,11 +59,6 @@ const outcomes: Partial<Record<ConfirmationState['kind'], string>> = {
   cancelled: 'This approval was cancelled. No approval was granted.',
 };
 
-/**
- * Asks someone in chat to approve or decline an action an agent proposed.
- * Built on `ReviewCard`: it folds once decided, and when the decision was
- * made from inside the card, focus moves to the outcome.
- */
 export function ChatConfirmation({
   title,
   description,

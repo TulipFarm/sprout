@@ -63,7 +63,6 @@ function Frame({
   );
 }
 
-/** Opens a demo's canvas on load only where it fits beside the chat. */
 function useOpenWhenWide() {
   const [open, setOpen] = useState(false);
   useEffect(() => {
@@ -92,8 +91,6 @@ function Conversation({ label = 'Conversation', children }: { label?: string; ch
     </div>
   );
 }
-
-/* ---------- Sample results, shaped like TulipFarm canvas items ---------- */
 
 const customers = [
   {
@@ -453,8 +450,6 @@ function GoogleFileErrorResult() {
   );
 }
 
-/* ---------- Playground: the chat-with-canvas screen ---------- */
-
 type Kind = 'records' | 'calendar' | 'chart' | 'browser' | 'code' | 'plan' | 'report';
 type Item = {
   id: string;
@@ -537,7 +532,6 @@ export function CanvasPlayground() {
   const [splitWidth, setSplitWidth] = useState<number | null>(null);
   const stage = useRef<HTMLDivElement>(null);
 
-  // TulipFarm reads the split width the same way to decide sheet vs. side by side.
   useEffect(() => {
     const split = stage.current?.querySelector<HTMLElement>('[data-slot="chat-split"]');
     if (!split) return;
@@ -682,8 +676,6 @@ export function CanvasPlayground() {
   );
 }
 
-/* ---------- Toggle ---------- */
-
 export function CanvasToggleStates() {
   const [open, setOpen] = useState(false);
   const rows = [
@@ -722,8 +714,6 @@ export function CanvasToggleStates() {
     </Frame>
   );
 }
-
-/* ---------- Sections ---------- */
 
 function SectionSample({ label, children }: { label: string; children: ReactNode }) {
   return (
@@ -780,8 +770,6 @@ export function CanvasFrameDemo() {
     </Frame>
   );
 }
-
-/* ---------- Recipes from TulipFarm screens ---------- */
 
 const outcomes = [
   { value: 'review', label: 'Not yet applied' },

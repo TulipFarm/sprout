@@ -10,18 +10,9 @@ export const checkboxVariantNames = ['default', 'neutral'] as const;
 export type CheckboxVariant = (typeof checkboxVariantNames)[number];
 
 export interface CheckboxProps extends BaseCheckbox.Root.Props {
-  /**
-   * `default` fills with the primary color. `neutral` fills with the text
-   * color, for filter lists that should not look branded.
-   */
   variant?: CheckboxVariant | undefined;
 }
 
-/**
- * A 16px checkbox with a larger hit area. Name it with a wrapping `Label`,
- * a `Label htmlFor` pointing at its `id`, or `aria-label`. Pass
- * `indeterminate` to show a mixed state, such as a "select all" box.
- */
 export function Checkbox({
   variant = 'default',
   indeterminate = false,

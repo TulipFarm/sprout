@@ -188,7 +188,6 @@ describe('MessageScroller', () => {
     });
     expect(controller.scrollToEnd()).toBe(false);
     expect(controller.scrollToStart()).toBe(false);
-    // An empty history queues the jump until the message renders.
     expect(controller.scrollToMessage('m1')).toBe(true);
     controller.dispose();
   });

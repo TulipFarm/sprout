@@ -3,7 +3,6 @@
 import { Button } from '@base-ui/react/button';
 import { useRender } from '@base-ui/react/use-render';
 
-// Base UI gives non-native renders role="button"; navigation needs real link semantics.
 export function Pressable({
   nativeButton = true,
   render,

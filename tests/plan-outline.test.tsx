@@ -123,7 +123,6 @@ describe('PlanOutline', () => {
     expect(html.indexOf('Actions affect this example only.')).toBeLessThan(
       html.indexOf('Showing the last loaded plan'),
     );
-    // One segment per work task: groups flatten to their children; cancelled is left out.
     const rail = html.match(/<div[^>]*data-slot="plan-outline-rail"[\s\S]*?<\/div>/)![0];
     expect([...rail.matchAll(/data-mark="(\w+)"/g)].map(match => match[1])).toEqual([
       'pending',

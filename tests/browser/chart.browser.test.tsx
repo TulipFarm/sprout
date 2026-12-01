@@ -22,7 +22,6 @@ const series: UsageSeries[] = [
 const days: UsageDay[] = Array.from({ length: 14 }, (_, index) => ({
   date: `2025-10-${String(index + 1).padStart(2, '0')}`,
   tasks: 4 + (index % 5),
-  // Oct 5 has no notes, so its tooltip lists only the other series.
   notes: index === 4 ? null : 2 + (index % 3),
   rest: 1 + (index % 2),
 }));
@@ -61,13 +60,11 @@ const tooltip = (id: string) =>
   page.getByTestId(id).element().querySelector<HTMLElement>('[data-slot="chart-tooltip"]');
 const tooltipLabel = (id: string) => tooltip(id)?.querySelector('.sprout-chart-tooltip-label')?.textContent;
 
-/** Waits for Recharts to measure its box and draw the bars. */
 async function drawn() {
   await expect.poll(() => document.querySelectorAll('.recharts-bar-rectangle').length).toBeGreaterThan(0);
   await settle();
 }
 
-/** Moves the pointer off the fixture; earlier files can leave it hovering here. */
 describe('Chart in a real browser', () => {
   it.each(themes)('%s %s passes axe and paints theme colors', async (theme, mode) => {
     setTheme(theme, mode);
@@ -90,7 +87,6 @@ describe('Chart in a real browser', () => {
     const category = page.getByTestId('category').element().firstElementChild!;
     expect(category.getBoundingClientRect().height).toBeCloseTo(288, 0);
     expect(bars('usage')).toHaveLength(3);
-    // Only the top series is rounded.
     expect(bars('usage')[2]!.querySelector('path')!.getAttribute('d')).toContain('A');
     expect(bars('usage')[0]!.querySelector('path')!.getAttribute('d')).not.toContain('A');
     const legend = [...category.querySelectorAll('[data-slot="chart-legend-item"]')].map(item => item.textContent);
@@ -109,7 +105,6 @@ describe('Chart in a real browser', () => {
     const chart = surface('usage');
     chart.focus();
     await expect.element(page.elementLocator(chart)).toHaveFocus();
-    // Recharts focuses with focus-visible only from the keyboard.
     await userEvent.keyboard('{ArrowRight}');
     expect(getComputedStyle(chart).outlineStyle).toBe('solid');
     await expect.poll(() => tooltipLabel('usage')).toBe('Oct 2');

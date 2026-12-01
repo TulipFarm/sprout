@@ -2,7 +2,6 @@ import { LinkOffIcon } from '../components/icons.js';
 import type { RichTextKeyword } from '../components/rich-text-editor.js';
 import { accountLabel } from './keywords.js';
 
-/** What a keyword chip says on hover, in the composer and in sent messages alike. */
 export function KeywordHintBody({ keyword }: { keyword: RichTextKeyword }) {
   if (keyword.connected === false)
     return (

@@ -23,8 +23,6 @@ function Example({ title, description, children }: { title: string; description:
   );
 }
 
-/* Sample controls. The docs draw them with Base UI so Label has real
-   checkboxes, switches, and radios to name. */
 function DemoCheckbox(props: Checkbox.Root.Props) {
   return (
     <Checkbox.Root className="label-demo-checkbox" {...props}>

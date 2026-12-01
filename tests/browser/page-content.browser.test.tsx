@@ -61,7 +61,6 @@ describe('PageContent in a real browser', () => {
       expect(style.animationName).toBe('none');
       const outer = rect(content);
       expect(outer.width).toBeCloseTo(rect(screen.getByRole('region').element()).width, 0);
-      // The hidden file input comes first and adds no space.
       const header = rect(screen.getByTestId('header').element());
       expect(header.top - outer.top).toBeCloseTo(block, 0);
       const alert = rect(screen.getByRole('alert').element());

@@ -35,16 +35,12 @@ import {
 } from '../chart-kit.js';
 
 interface PartChartProps extends ReadyChartProps {
-  /** One row per part, keyed by `category` and `value`. */
   rows: ChartRow[];
-  /** The row key whose value names each part. */
   category: string;
-  /** The row key holding each part's number. */
   value: string;
 }
 
 const centerText = (viewBox: unknown, main: string, sub: string | undefined, lift = 0) => {
-  // A Pie hands its Label the plot box; a polar axis hands it the circle.
   const box = viewBox as
     | {
         cx?: number;
@@ -74,16 +70,10 @@ const centerText = (viewBox: unknown, main: string, sub: string | undefined, lif
 };
 
 export interface DonutChartProps extends PartChartProps {
-  /** `donut` leaves a hole with the total in it; `pie` fills the circle. */
   variant?: 'donut' | 'pie';
-  /** Words under the total in the hole, such as "Visitors". */
   totalLabel?: string;
 }
 
-/**
- * Shares of a whole as slices, largest first, 288px tall with a legend. The
- * top five parts get chart colors; the rest fold into one muted "N more".
- */
 export function DonutChart({
   rows,
   category,
@@ -128,15 +118,9 @@ export function DonutChart({
 }
 
 export interface StepFunnelChartProps extends PartChartProps {
-  /** Any CSS color for the first step. Later steps get lighter shades. */
   color?: string;
 }
 
-/**
- * Drop-off from step to step, as centered bars that narrow like a funnel.
- * Step names sit on the left; each step's count and share of the first sit
- * on the right. One 40px row per step.
- */
 export function StepFunnelChart({
   rows,
   category,
@@ -158,7 +142,6 @@ export function StepFunnelChart({
         detail: `${valueFormatter(count)} · ${share}%`,
         count,
         range: [(top - count) / 2, (top + count) / 2],
-        // Fades only to about half, so the last, smallest step stays visible.
         fill: chartShade(color, rows.length * 2 - index, rows.length * 2),
       };
     });
@@ -243,10 +226,6 @@ const treemapBox = (node: TreemapNode, format: (value: number) => string) => {
 
 export type TreemapChartProps = PartChartProps;
 
-/**
- * Boxes sized by value, largest top left, 288px tall. The top five get chart
- * colors; the rest fold into one muted "N more" box.
- */
 export function TreemapChart({
   rows,
   category,
@@ -280,24 +259,17 @@ export function TreemapChart({
 }
 
 export interface GaugeChartProps {
-  /** How far along, in the same unit as `max`. */
   value: number;
-  /** The goal. Defaults to 100. */
   max?: number;
-  /** Words under the number, such as "of quota". */
   label?: string;
-  /** Names the gauge for screen readers, such as "Q3 quota attainment". */
   title: string;
-  /** Any CSS color. Defaults to `--sprout-chart-1`. */
   color?: string;
-  /** Formats the number in the middle. Defaults to percent of `max`. */
   valueFormatter?: (value: number, max: number) => string;
   className?: string;
 }
 
 const percentOfMax = (value: number, max: number) => `${Math.round((value / (max || 1)) * 100)}%`;
 
-/** Progress toward a goal as a half ring with the number in the middle. */
 export function GaugeChart({
   value,
   max = 100,

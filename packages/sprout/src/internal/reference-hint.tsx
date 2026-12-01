@@ -4,7 +4,6 @@ import { FilePreview, isPreviewableFile, type ViewableFile } from '../components
 import { HoverCardContent, type HoverCardContentProps } from '../components/hover-card.js';
 import type { ChatReferenceKind } from './chat-reference.js';
 
-/** A tagged agent, skill, or file as stored in a message. */
 export interface ChatReferenceDetail {
   kind: ChatReferenceKind;
   id: string;
@@ -12,7 +11,6 @@ export interface ChatReferenceDetail {
   description?: string | undefined;
 }
 
-/** What the app knows about a tagged item beyond the message: its icon, and for files, the file itself. */
 export interface ChatReferenceResolved {
   media?: ReactNode;
   file?: ViewableFile | undefined;
@@ -20,7 +18,6 @@ export interface ChatReferenceResolved {
 
 const fallbackIcons = { agent: UserIcon, skill: BookOpenIcon } as const;
 
-/** What an `@` or `/` chip says on hover, in the composer and in sent messages alike. */
 export function ReferenceHintBody({ reference, media }: { reference: ChatReferenceDetail; media?: ReactNode }) {
   const Fallback = reference.kind === 'file' ? DocumentTextIcon : fallbackIcons[reference.kind];
   return (
@@ -34,7 +31,6 @@ export function ReferenceHintBody({ reference, media }: { reference: ChatReferen
   );
 }
 
-/** A `#` chip's hover card: a peek at the file, the same as an attachment chip shows. */
 export function ReferencePeek({
   file,
   anchor,
@@ -57,13 +53,11 @@ export function ReferencePeek({
   );
 }
 
-/** Which hover a reference chip gets: a file peek, a name card, or none for a file the app can't show. */
 export function referenceHover(reference: ChatReferenceDetail, resolved: ChatReferenceResolved | undefined) {
   if (reference.kind !== 'file') return 'hint';
   return resolved?.file && isPreviewableFile(resolved.file) ? 'peek' : null;
 }
 
-/** Reads a reference chip's stored details from its element or node attributes. */
 export function referenceDetail(attrs: Record<string, unknown> | undefined): ChatReferenceDetail {
   const kind = String(attrs?.kind ?? 'file') as ChatReferenceKind;
   return {

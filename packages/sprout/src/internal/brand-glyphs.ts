@@ -1,6 +1,3 @@
-// Generated from simple-icons 16.33.0 (CC0-1.0), @lobehub/icons-static-svg 1.95.1 (MIT),
-// and TulipFarm's Google SVGs. Paths without `fill` follow currentColor so
-// near-black marks stay visible on dark surfaces.
 // prettier-ignore
 export const brandGlyphs = {
   "claude": {

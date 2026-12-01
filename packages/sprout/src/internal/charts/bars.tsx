@@ -32,21 +32,13 @@ import {
 export type UsageDay = { date: string } & Record<string, number | string | null>;
 
 export interface UsageChartProps {
-  /** One row per UTC day (`YYYY-MM-DD`), keyed by series. */
   days: UsageDay[];
   series: UsageSeries[];
-  /** Names the chart for screen readers. */
   title?: string;
-  /** Locale for day labels. Defaults to the reader's. */
   locale?: string;
   className?: string;
 }
 
-/**
- * Stacked daily bars, 256px tall. Days are rows keyed by series; a missing or
- * null value keeps that series out of the day's tooltip. The top series gets
- * rounded corners.
- */
 export function UsageChart({ days, series, title = 'Usage by day', locale, className }: UsageChartProps) {
   const config = useMemo(() => seriesConfig(series), [series]);
   const usageDay = (date: unknown) => dayLabel(date, locale);
@@ -73,26 +65,17 @@ export function UsageChart({ days, series, title = 'Usage by day', locale, class
 }
 
 export interface CategoryChartProps extends ReadyChartProps {
-  /** One row per category, keyed by `category` and by each series key. */
   rows: ChartRow[];
-  /** The row key whose value names each group of bars. */
   category: string;
   series: ChartSeries[];
-  /** Bars grow sideways, one row per category. Good for long names. */
   horizontal?: boolean;
-  /** `stacked` piles series in one bar; `percent` stacks them to 100%. */
   stack?: ChartStack;
-  /** Ends the value axis here, such as 10 for scores out of 10. */
   max?: number;
 }
 
 const hasNegative = (rows: ChartRow[], series: ChartSeries[]) =>
   rows.some(row => series.some(item => Number(row[item.key]) < 0));
 
-/**
- * Bars per category with a legend in series order, 288px tall. Negative
- * values hang below a zero line, for profit and loss.
- */
 export function CategoryChart({
   rows,
   category,
@@ -160,19 +143,10 @@ export function CategoryChart({
 }
 
 export interface WaterfallChartProps extends ReadyChartProps {
-  /** One row per step. `value` is the change that step adds or takes away. */
   rows: ChartRow[];
-  /** The row key whose value names each step. */
   category: string;
-  /** The row key holding each step's change. */
   value: string;
-  /**
-   * Steps drawn as a full bar from zero, like a start or end balance. A total
-   * with a value starts the running total there; one without shows the
-   * running total so far.
-   */
   totals?: string[];
-  /** Legend labels for rises, falls, and totals. */
   labels?: { increase?: string; decrease?: string; total?: string };
 }
 
@@ -184,10 +158,6 @@ const waterfallColors: Record<WaterfallKind, string> = {
   total: 'var(--sprout-blue)',
 };
 
-/**
- * A running total, step by step: green bars rise, red bars fall, and blue
- * totals stand on zero. 288px tall.
- */
 export function WaterfallChart({
   rows,
   category,

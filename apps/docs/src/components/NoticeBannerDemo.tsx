@@ -17,7 +17,6 @@ function Example({ title, description, children }: { title: string; description:
   );
 }
 
-/** A fake page so the banner sits at the top of an app surface, as in Cloud. */
 function Frame({ label, children, testId }: { label: string; children: ReactNode; testId?: string }) {
   return (
     <figure className="notice-banner-demo-figure" data-testid={testId}>
@@ -92,10 +91,6 @@ function detail(item: Attention) {
   return `Tasks using ${item.name} need renewed access.`;
 }
 
-/**
- * The Cloud reauthorization banner's presentation, with the data and auth
- * calls replaced by props. It renders nothing when no item needs attention.
- */
 function ReauthorizationNotice({
   items,
   chosen,

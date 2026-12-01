@@ -35,66 +35,34 @@ import {
 } from '../chart-kit.js';
 import { DAY, dayTime, isCalendarDate, plainSpaces, wallClock, type TimelineRange } from './timeline-dates.js';
 
-/** Rows the app read but could not draw, because their start is empty. */
 export interface TimelineUndated {
-  /** How many rows have no start. A string passes through, such as "1,204". */
   count: number | string;
-  /** The start field's name, as in "3 rows without Due date". */
   field: string;
-  /** A link or button, such as one that opens Table filtered to those rows. */
   action?: ReactNode;
 }
 
 export type TimelineStatus = 'ready' | 'loading' | 'error';
 
 export interface TimelineChartProps<T extends ChartRow = ChartRow> extends ReadyChartProps {
-  /** One row per task or record. Rows with no start are not drawn. */
   rows: T[];
-  /** The row key whose value names each row. */
   category: string;
-  /** The row key holding the start, as `YYYY-MM-DD` or a time in ms. */
   start: string;
-  /**
-   * The row key holding the end, in the same form as `start`. Without it,
-   * or when a row's end is empty, the row is a point. An end before the
-   * start is a point marked "End before start".
-   */
   end?: string | undefined;
-  /** The row key naming each row's series, for color and legend. */
   seriesKey?: string | undefined;
-  /** Colors and legend labels, matched by `seriesKey`. */
   series?: ChartSeries[] | undefined;
-  /** Locale for dates. Defaults to the reader's. */
   locale?: string | undefined;
-  /**
-   * The days to show, both inclusive, from `timelineRange`. Bars are cut at
-   * its edges and the cut ends are marked. Rows outside it are left out.
-   * Without it the axis fits the rows.
-   */
   window?: TimelineRange | undefined;
-  /** Today as `YYYY-MM-DD`. Draws a line labeled "Today". */
   today?: string | undefined;
-  /** Time zone for times in ms. Defaults to the reader's when a list or window is shown. */
   timeZone?: string | undefined;
-  /** The row key holding a stable id. Defaults to the row's position. */
   rowKey?: string | undefined;
-  /** Title content in the list beside the chart. Defaults to the `category` value. */
   renderLabel?: ((row: T) => ReactNode) | undefined;
-  /** Actions at the end of each list row, such as an edit button and a menu. */
   renderActions?: ((row: T) => ReactNode) | undefined;
-  /** Click or Enter on a row. Open your own Sheet or Dialog here. */
   onRowOpen?: ((row: T) => void) | undefined;
-  /** Counts rows with no start, under the chart. */
   undated?: TimelineUndated | undefined;
-  /** A line above the chart, such as "Showing the first 100 of 340 rows". */
   notice?: ReactNode;
-  /** `loading` keeps drawn rows under `aria-busy`, or shows placeholders. */
   status?: TimelineStatus | undefined;
-  /** What went wrong, under "Couldn't load the timeline". */
   error?: ReactNode;
-  /** Shows "Try again" on the error. */
   onRetry?: (() => void) | undefined;
-  /** Replaces the empty message when the window has no rows. */
   empty?: ReactNode;
 }
 
@@ -104,10 +72,8 @@ type When = { time: number; date: boolean };
 
 interface Mark<T> {
   row: T;
-  /** Row id, the hidden category axis key. */
   id: string;
   name: string;
-  /** Series key, for the tooltip's config lookup. */
   key: string;
   fill: string;
   kind: MarkKind;
@@ -147,7 +113,6 @@ const timeFormat = (locale: string | undefined, timeZone: string | undefined) =>
     timeZone,
   });
 
-/** A mark's dates in words, like "1–9 Oct 2026". */
 function datesText<T>(mark: Mark<T>, hasEnd: boolean, locale: string | undefined, timeZone: string | undefined) {
   return plainSpaces(rawDatesText(mark, hasEnd, locale, timeZone));
 }
@@ -161,7 +126,6 @@ function rawDatesText<T>(mark: Mark<T>, hasEnd: boolean, locale: string | undefi
   return format.formatRange(mark.from.time, mark.to.time);
 }
 
-/** Saturdays and Sundays in a window of a month or less, as [from, to] times. */
 function weekends(from: number, to: number) {
   if (to - from > 31 * DAY) return [];
   const bands: [number, number][] = [];
@@ -175,7 +139,6 @@ function weekends(from: number, to: number) {
 
 const weekLength = (from: number, to: number) => to - from <= 7 * DAY;
 
-/** Tick times for a window: the middle of each day in a week, weekly in a month, twice a month in a quarter. */
 function windowTicks(from: number, to: number) {
   if (weekLength(from, to))
     return Array.from({ length: Math.round((to - from) / DAY) }, (_, i) => from + (i + 0.5) * DAY);
@@ -188,7 +151,6 @@ function windowTicks(from: number, to: number) {
   return ticks;
 }
 
-/** A week tick, like "Mon 12": weekday first in every locale so the days scan down one edge. */
 function weekdayTick(value: number, locale: string | undefined) {
   const parts = new Intl.DateTimeFormat(locale, { weekday: 'short', day: 'numeric', timeZone: 'UTC' }).formatToParts(
     value,
@@ -199,7 +161,6 @@ function weekdayTick(value: number, locale: string | undefined) {
 
 const diamond = (cx: number, cy: number) => `M${cx} ${cy - 6}L${cx + 6} ${cy}L${cx} ${cy + 6}L${cx - 6} ${cy}Z`;
 
-/** Bars for ranges, cut ends squared with a chevron; diamonds for points. */
 function markShape(props: BarShapeProps) {
   const mark = props.payload as Mark<ChartRow>;
   const { x = 0, y = 0, width = 0, height = 0 } = props;
@@ -253,10 +214,6 @@ const plural = (count: number | string) => (Number(String(count).replaceAll(',',
 
 const focusable = 'a[href], button, input, textarea, [tabindex]';
 
-/**
- * Gives only the active row's actions a place in the tab order, so the list
- * is one tab stop and Tab from a row reaches its own actions.
- */
 function syncActions(list: HTMLElement, active: number) {
   list.querySelectorAll<HTMLElement>('[data-slot="timeline-row"]').forEach((row, index) => {
     for (const element of row.querySelectorAll<HTMLElement>(`[data-slot="timeline-row-actions"] :is(${focusable})`)) {
@@ -274,14 +231,6 @@ function syncActions(list: HTMLElement, active: number) {
   });
 }
 
-/**
- * Rows as bars on a time axis, like a project plan. A row with only a start
- * is a diamond. Give it a `window`, `renderLabel`, `renderActions`, or
- * `onRowOpen` and it becomes a record timeline: a list of titles and dates
- * in words beside the chart, in start order, with one tab stop and arrow
- * keys. Without them it is a plain chart with names on the axis, one 32px
- * row per task, colored by `seriesKey`.
- */
 export function TimelineChart<T extends ChartRow = ChartRow>({
   rows,
   category,

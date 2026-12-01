@@ -9,11 +9,6 @@ export type TabsListVariant = (typeof tabsListVariantNames)[number];
 
 export type TabsProps = BaseTabs.Root.Props;
 
-/**
- * Groups a tab list with its panels. Pass `value` and `onValueChange` to
- * control the active tab, or `defaultValue` to let it manage itself.
- * `orientation="vertical"` stacks the list beside the panels.
- */
 export function Tabs({ className, orientation = 'horizontal', ...props }: TabsProps) {
   return (
     <BaseTabs.Root
@@ -30,17 +25,11 @@ export interface TabsListVariantOptions {
   className?: string;
 }
 
-/** Returns the list classes, for a custom element that should look like a tab list. */
 export function tabsListVariants({ variant, className }: TabsListVariantOptions = {}) {
   return cn('sprout-tabs-list', `sprout-tabs-list-${variant ?? 'default'}`, className);
 }
 
 export interface TabsListProps extends BaseTabs.List.Props {
-  /**
-   * `default` is a filled segmented control. `line` underlines the active
-   * tab for page and panel sections. `steps` spreads the tabs across the
-   * width for a numbered setup flow.
-   */
   variant?: TabsListVariant;
 }
 
@@ -61,10 +50,6 @@ export function TabsList({ className, variant = 'default', ...props }: TabsListP
 
 export type TabsTriggerProps = BaseTabs.Tab.Props;
 
-/**
- * One tab. Its `value` matches a `TabsContent`. Mark leading or trailing
- * icons with `data-icon="inline-start"` or `"inline-end"` to tighten padding.
- */
 export function TabsTrigger({ className, ...props }: TabsTriggerProps) {
   return (
     <BaseTabs.Tab
@@ -77,10 +62,6 @@ export function TabsTrigger({ className, ...props }: TabsTriggerProps) {
 
 export type TabsContentProps = BaseTabs.Panel.Props;
 
-/**
- * The panel for one tab. Add `keepMounted` to keep inactive panels in the
- * page, so form drafts and scroll positions survive tab changes.
- */
 export function TabsContent({ className, ...props }: TabsContentProps) {
   return (
     <BaseTabs.Panel

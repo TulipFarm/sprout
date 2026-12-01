@@ -25,13 +25,9 @@ export type CarouselAlign = (typeof carouselAlignNames)[number];
 export type CarouselEvent = 'select' | 'reInit';
 
 export interface CarouselOptions {
-  /** Where a slide lands in the viewport when it is the current one. Default `start`. */
   align?: CarouselAlign | undefined;
-  /** Scroll freely without snapping to slides. Arrows and keys still step one slide. */
   dragFree?: boolean | undefined;
-  /** Next on the last slide goes back to the first, and Previous on the first goes to the last. */
   loop?: boolean | undefined;
-  /** The slide to show first, without animation. Default `0`. */
   startIndex?: number | undefined;
 }
 
@@ -42,7 +38,6 @@ export interface CarouselApi {
   canScrollPrev(): boolean;
   canScrollNext(): boolean;
   selectedScrollSnap(): number;
-  /** Scroll offsets, in px, of each stop. Slides that share the end stop share one entry. */
   scrollSnapList(): number[];
   slideNodes(): HTMLElement[];
   on(event: CarouselEvent, listener: (api: CarouselApi) => void): CarouselApi;
@@ -52,12 +47,10 @@ export interface CarouselApi {
 export interface CarouselProps extends ComponentProps<'div'> {
   opts?: CarouselOptions | undefined;
   orientation?: CarouselOrientation | undefined;
-  /** Receives the carousel API once it mounts. */
   setApi?: ((api: CarouselApi) => void) | undefined;
 }
 
 export interface CarouselContextValue {
-  /** Attach to the scrolling viewport. `CarouselContent` does this. */
   carouselRef: RefCallback<HTMLDivElement>;
   api: CarouselApi;
   opts: CarouselOptions | undefined;
@@ -103,7 +96,6 @@ function measure(viewport: HTMLElement, horizontal: boolean, align: CarouselAlig
       align === 'start' ? start : align === 'center' ? start + length / 2 - view / 2 : start + length - view;
     snaps.push(Math.round(Math.min(max, Math.max(0, target))));
   }
-  // Like a contained scroll: the first stop is the start and the last is the end.
   if (snaps.length) {
     snaps[0] = 0;
     snaps[snaps.length - 1] = Math.round(max);
@@ -336,7 +328,6 @@ export function Carousel({
     };
   }, [node, emit, scheduleUpdate, scrollTo, startIndex, update]);
 
-  // Orientation, alignment, and looping change the stops.
   useEffect(() => {
     if (!node) return;
     update();
@@ -479,7 +470,6 @@ export function CarouselContent({ className, ...props }: ComponentProps<'div'>) 
     const moved = position - current.scroll;
     const snaps = api.scrollSnapList();
     const from = nearest(snaps, current.scroll);
-    // A short flick still moves one slide; a long drag lands on the nearest.
     const index =
       Math.abs(moved) > view * 0.5
         ? nearest(snaps, position)
@@ -488,8 +478,6 @@ export function CarouselContent({ className, ...props }: ComponentProps<'div'>) 
           : from;
     const target = snaps[Math.min(snaps.length - 1, Math.max(0, index))];
     if (target === undefined || Math.abs(target - position) < 1) return release();
-    // Snapping stays off until the settle scroll ends; turning it back on
-    // earlier makes the browser pull the viewport to the closest stop instead.
     let timer = 0;
     const settle = () => {
       window.clearTimeout(timer);

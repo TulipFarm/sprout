@@ -11,7 +11,6 @@ export function Breadcrumb({ className, 'aria-label': label = 'Breadcrumb', ...p
 }
 
 export interface BreadcrumbListProps extends ComponentProps<'ol'> {
-  /** Wrap long paths onto more lines. Set `false` to keep one line and let the current page shrink. */
   wrap?: boolean;
 }
 
@@ -50,7 +49,6 @@ export interface BreadcrumbLinkState extends Record<string, unknown> {
 }
 
 export interface BreadcrumbLinkProps extends useRender.ComponentProps<'a', BreadcrumbLinkState> {
-  /** Cut a long name to one line with an ellipsis. String names also get a `title`. */
   truncate?: boolean;
 }
 
@@ -71,7 +69,6 @@ export function BreadcrumbLink({ className, render, ref, truncate, children, ...
 }
 
 export interface BreadcrumbPageProps extends ComponentProps<'span'> {
-  /** Cut a long name to one line with an ellipsis. String names also get a `title`. */
   truncate?: boolean;
 }
 
@@ -108,7 +105,6 @@ export function BreadcrumbSeparator({ children, className, ...props }: Breadcrum
 
 export type BreadcrumbEllipsisProps = ComponentProps<'span'>;
 
-/** Marks hidden folders. It is hidden from screen readers, so put the reason in a visually hidden sibling. */
 export function BreadcrumbEllipsis({ className, ...props }: BreadcrumbEllipsisProps) {
   return (
     <span

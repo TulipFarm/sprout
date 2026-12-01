@@ -20,7 +20,6 @@ import {
 import { TimelineChart } from '../packages/sprout/src/components/timeline.js';
 import { BusinessFixture } from './browser/chart-business-fixture.js';
 
-// Recharts draws nothing until its box is measured, and jsdom measures 0.
 beforeEach(() => {
   vi.stubGlobal(
     'ResizeObserver',

@@ -25,7 +25,6 @@ const run = (lead: AgentFanoutAgent['status'] = 'running') =>
     ],
   });
 
-/** Fake layout: cards stack 120px apart, indented 40px per depth. */
 let width = 1400;
 let shift = 0;
 let reduce = false;

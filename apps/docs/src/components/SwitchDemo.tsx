@@ -31,8 +31,6 @@ const states: { name: StateName; label: string }[] = [
   { name: 'invalid', label: 'Invalid' },
 ];
 
-/* md sits in settings rows and the model access list. sm sits in dense
-   control strips, such as the avatar studio's motion toggle. */
 const samples: Record<SwitchSize, Record<StateName, string>> = {
   md: {
     off: 'Quiet hours',
@@ -127,8 +125,6 @@ export function SwitchSettings() {
   );
 }
 
-/* Sample adapter for Cloud's model access list. It fakes the save command,
-   a conflicting edit from another admin, and a reload. Nothing is sent. */
 interface ModelRow {
   id: string;
   name: string;

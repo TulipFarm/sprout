@@ -35,7 +35,6 @@ const curveType = {
 
 type Mark = 'line' | 'area' | 'bar';
 
-/** A series for `ComboChart`: drawn as bars or a line, on the left or right axis. */
 export type ComboSeries = ChartSeries & {
   kind?: 'bar' | 'line';
   axis?: 'left' | 'right';
@@ -183,58 +182,38 @@ function SeriesPlot({
 }
 
 interface TrendBaseProps extends ReadyChartProps {
-  /** One row per point on the x axis, keyed by `category` and each series. */
   rows: ChartRow[];
-  /** The row key for the x axis, such as a date or month. */
   category: string;
   series: ChartSeries[];
-  /** `smooth` curves, `linear` straight segments, or `step` stairs. */
   curve?: TrendCurve;
-  /** Draws a dot at every point. */
   dots?: boolean;
-  /** Formats x axis ticks and the tooltip label, for example dates. */
   categoryFormatter?: (value: unknown) => string;
-  /** Ends the value axis here, such as 100 for percentages. */
   max?: number;
 }
 
 export type TrendChartProps = TrendBaseProps;
 
-/** Lines over time, one per series, 288px tall. A legend shows past one series. */
 export function TrendChart({ curve = 'smooth', dots = false, ...props }: TrendChartProps) {
   return <SeriesPlot variant="trend" mark={() => 'line'} curve={curve} dots={dots} stack="none" {...props} />;
 }
 
 export interface AreaTrendChartProps extends TrendBaseProps {
-  /** `stacked` piles series; `percent` stacks them to 100%. */
   stack?: ChartStack;
 }
 
-/**
- * Filled areas over time with a soft gradient, 288px tall. Stack them to show
- * a total, or to 100% to show shares.
- */
 export function AreaTrendChart({ curve = 'smooth', dots = false, stack = 'none', ...props }: AreaTrendChartProps) {
   return <SeriesPlot variant="area" mark={() => 'area'} curve={curve} dots={dots} stack={stack} {...props} />;
 }
 
 export interface ComboChartProps extends ReadyChartProps {
-  /** One row per category, keyed by `category` and each series. */
   rows: ChartRow[];
   category: string;
-  /** Bars by default. Set `kind: "line"` and `axis: "right"` for a rate. */
   series: ComboSeries[];
-  /** Formats the right axis and its series in the tooltip, such as percent. */
   rightValueFormatter?: ValueFormatter;
   categoryFormatter?: (value: unknown) => string;
-  /** Stacks the bar series. */
   stacked?: boolean;
 }
 
-/**
- * Bars and lines on one chart, like revenue with its growth rate, 288px tall.
- * Series on `axis: "right"` get their own scale.
- */
 export function ComboChart({ stacked = false, ...props }: ComboChartProps) {
   return (
     <SeriesPlot
@@ -249,22 +228,14 @@ export function ComboChart({ stacked = false, ...props }: ComboChartProps) {
 }
 
 export interface SparklineProps {
-  /** The points, oldest first. */
   values: number[];
-  /** Names the trend for screen readers, such as "MRR, last 12 weeks". */
   title: string;
-  /** Any CSS color. Defaults to `--sprout-chart-1`. */
   color?: string;
-  /** Fills under the line. */
   area?: boolean;
   valueFormatter?: ValueFormatter;
   className?: string;
 }
 
-/**
- * A tiny trend line for a stat tile, 40px tall and as wide as its box. No
- * axes; hover shows the value.
- */
 export function Sparkline({
   values,
   title,

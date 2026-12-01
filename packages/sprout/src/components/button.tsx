@@ -43,9 +43,7 @@ export function buttonVariants({ variant, size, shape, className }: ButtonVarian
 }
 
 export type ButtonBlockerFix =
-  /** An element id on this page; scrolled into view and focused (or, when it has no tabindex, its first focusable descendant). */
   | { kind: 'jump'; label: string; target: string }
-  /** A link element, such as a router `<Link>`, rendered through Button `render`. */
   | { kind: 'link'; label: string; link: ReactElement }
   | { kind: 'action'; label: string; onClick: () => void };
 
@@ -57,16 +55,8 @@ export type ButtonState =
 export interface ButtonProps extends BaseButton.Props {
   variant?: ButtonVariant | null;
   size?: ButtonSize | null;
-  /** `pill` fully rounds the ends, and icon sizes become circles. Works with every variant and size. */
   shape?: ButtonShape | null;
-  /**
-   * Wraps the button in `data-slot="button-action"`, which also holds the
-   * blocked reason; `className` then styles that wrapper. Busy and blocked
-   * stay focusable. Keep passing a state (even `ready`) for the button's
-   * lifetime so changing kinds never remounts it.
-   */
   state?: ButtonState | undefined;
-  /** Replaces the label, with a spinner, while `state` is busy. */
   pendingLabel?: string | undefined;
 }
 
@@ -114,13 +104,11 @@ export interface ActionGroupItem {
 }
 
 export interface ActionGroupProps {
-  /** One state for every action, with one shared reason under the row. */
   state: ButtonState;
   actions: readonly ActionGroupItem[];
   className?: string | undefined;
 }
 
-/** A row of actions that share one busy or blocked state and one reason. */
 export function ActionGroup({ state, actions, className }: ActionGroupProps) {
   const action = useActionControl(state);
   return (
@@ -149,10 +137,6 @@ export function jumpTo(target: string | Element) {
   if (control instanceof HTMLElement) control.focus({ preventScroll: true });
 }
 
-/**
- * Busy and blocked actions stay focusable so the reason is reachable.
- * Absent ARIA keys are left out so spreading `button` keeps a caller's own.
- */
 export function useActionControl(state: ButtonState) {
   const reasonId = useId();
   return {

@@ -97,8 +97,6 @@ function Toggle({
   );
 }
 
-/* Sample data ---------------------------------------------------------------- */
-
 type Author = 'human' | 'assistant';
 interface Turn {
   id: string;
@@ -171,8 +169,6 @@ function History({ items, anchorHumans = true }: { items: Turn[]; anchorHumans?:
   ));
 }
 
-/* Conversation: the Cloud composition --------------------------------------- */
-
 export function MessageScrollerConversation() {
   const [count, setCount] = useState(script.length);
   const all = [...script, ...extra];
@@ -208,8 +204,6 @@ export function MessageScrollerConversation() {
     </Frame>
   );
 }
-
-/* Streaming with autoScroll -------------------------------------------------- */
 
 const streamedReply =
   'I checked the warehouse export job. It runs daily at 6:00 pm, so orders created later in the day wait for the next run. To catch late orders, move the run to 11:30 pm or add a second run. Moving it is one change in the job settings, and Jordan can approve it.';
@@ -294,8 +288,6 @@ export function MessageScrollerStreaming() {
   );
 }
 
-/* Navigation hooks ----------------------------------------------------------- */
-
 function NavigationControls({ align, ids }: { align: MessageScrollerScrollAlign; ids: string[] }) {
   const { scrollToMessage, scrollToStart, scrollToEnd } = useMessageScroller();
   const edges = useMessageScrollerScrollable();
@@ -376,8 +368,6 @@ export function MessageScrollerNavigation() {
   );
 }
 
-/* Opening position ----------------------------------------------------------- */
-
 export function MessageScrollerOpening() {
   const [position, setPosition] = useState<MessageScrollerDefaultScrollPosition>('last-anchor');
   const items: Turn[] = [
@@ -423,8 +413,6 @@ export function MessageScrollerOpening() {
     </Frame>
   );
 }
-
-/* Button pairings ------------------------------------------------------------ */
 
 const pairings = [
   {
@@ -485,8 +473,6 @@ export function MessageScrollerButtons() {
   );
 }
 
-/* Prepending older messages -------------------------------------------------- */
-
 export function MessageScrollerHistory() {
   const [loaded, setLoaded] = useState(false);
   const [keepPlace, setKeepPlace] = useState(true);
@@ -521,8 +507,6 @@ export function MessageScrollerHistory() {
     </Frame>
   );
 }
-
-/* States --------------------------------------------------------------------- */
 
 type LoadState = 'ready' | 'empty' | 'loading' | 'error';
 

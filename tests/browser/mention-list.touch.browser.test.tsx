@@ -29,7 +29,6 @@ const files = [
   'Vendor list',
 ];
 
-/** A minimal composer: the textarea keeps focus and owns the arrow keys. */
 function Composer({ onRetry, count = files.length }: { onRetry?: () => void; count?: number }) {
   const shown = files.slice(0, count);
   const [active, setActive] = useState(0);

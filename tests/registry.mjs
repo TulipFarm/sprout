@@ -1,6 +1,3 @@
-// Installs every Sprout registry item into a fresh shadcn app with the real shadcn CLI, then
-// type-checks the copied source, compiles its Tailwind CSS against the package's own CSS, and
-// renders components on the server.
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { createReadStream } from 'node:fs';
@@ -52,11 +49,9 @@ async function app(name) {
 
 const sorted = object => JSON.stringify(Object.entries(object).sort(([a], [b]) => a.localeCompare(b)));
 
-/** Each Sprout rule Tailwind emits, keyed by its at-rule context and selector, with its declarations. */
 async function sproutRules(cssFile, cwd) {
   const out = path.join(path.dirname(cssFile), `${path.basename(cssFile, '.css')}.out.css`);
   await run('node', ['node_modules/@tailwindcss/cli/dist/index.mjs', '-i', cssFile, '-o', out], cwd);
-  // lightningcss gives both stylesheets one spelling for quotes, pseudo-elements, and values.
   const { code } = transform({ filename: out, code: await readFile(out), minify: true });
   const rules = new Map();
   const context = node => {
@@ -74,7 +69,6 @@ async function sproutRules(cssFile, cwd) {
         if (child.type === 'decl') declarations[child.prop] = child.value;
       });
       for (const selector of node.selectors) {
-        // The registry keeps a repeated selector in cascade order as :is(selector).
         const plain = selector.replace(/^(?::is\()+(.*?)\)*$/, (_, inner) => inner);
         add(`${context(node)} ${plain}`.trim(), declarations);
       }
@@ -91,7 +85,6 @@ try {
   for (const item of items) registryItemSchema.parse(item);
   const components = items.filter(item => item.type === 'registry:ui');
 
-  // One component on its own, by its @sprout name, pulls everything it needs through registry dependencies.
   const single = await app('single');
   const config = path.join(single, 'components.json');
   await writeFile(
@@ -119,7 +112,6 @@ try {
   }
   await run('node_modules/.bin/tsc', ['-p', '.'], full);
 
-  // Installed CSS styles every Sprout selector the package's own stylesheet styles.
   const reference = path.join(full, 'reference.css');
   await writeFile(
     reference,

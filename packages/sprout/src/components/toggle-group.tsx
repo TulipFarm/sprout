@@ -26,22 +26,11 @@ const ToggleGroupContext = createContext<ToggleGroupContextValue>({
 });
 
 export interface ToggleGroupProps<Value extends string = string> extends BaseToggleGroup.Props<Value> {
-  /** `default` is borderless. `outline` draws a control border on each item. */
   variant?: ToggleGroupVariant;
-  /** `sm` is 28px, `md` 32px, and `lg` 36px tall. */
   size?: ToggleGroupSize;
-  /**
-   * Gap between items in 4px steps. `0` joins the items into one
-   * segmented control with shared borders and outer corners only.
-   */
   spacing?: number;
 }
 
-/**
- * A row or column of toggle buttons that share one value array. Pass
- * `multiple` to let several items stay pressed. Arrow keys move focus
- * between items; Space and Enter press the focused one.
- */
 export function ToggleGroup<Value extends string = string>({
   className,
   style,
@@ -81,11 +70,6 @@ export function ToggleGroup<Value extends string = string>({
 
 export type ToggleGroupItemProps<Value extends string = string> = BaseToggle.Props<Value>;
 
-/**
- * One toggle button in a `ToggleGroup`. Its `value` is added to the group
- * value while pressed. It takes the group's variant, size, and spacing.
- * An icon-only item needs an `aria-label`.
- */
 export function ToggleGroupItem<Value extends string = string>({ className, ...props }: ToggleGroupItemProps<Value>) {
   const { variant, size, spacing, orientation } = useContext(ToggleGroupContext);
   const base = cn(

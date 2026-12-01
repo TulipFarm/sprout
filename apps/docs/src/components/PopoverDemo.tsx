@@ -41,10 +41,6 @@ import { Input } from '@tulipfarm/sprout/input';
 import { Textarea } from '@tulipfarm/sprout/textarea';
 import '../styles/popover-demo.css';
 
-/* ------------------------------------------------------------------ */
-/* Sample adapters                                                     */
-/* ------------------------------------------------------------------ */
-
 function Segmented<Value extends string>({
   label,
   value,
@@ -109,7 +105,6 @@ interface Choice {
   disabled?: boolean;
 }
 
-/** Moves focus between enabled choices with the arrow keys. */
 function arrowFocus(event: KeyboardEvent<HTMLElement>) {
   if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) return;
   const buttons = [
@@ -129,7 +124,6 @@ function arrowFocus(event: KeyboardEvent<HTMLElement>) {
   buttons[next]?.focus();
 }
 
-/** A search box over grouped choices. Stands in for Cloud's Command list. */
 function ChoiceList({
   label,
   placeholder,
@@ -215,10 +209,6 @@ function Status({ children }: { children: ReactNode }) {
   );
 }
 
-/* ------------------------------------------------------------------ */
-/* Shared content used by the playground and the sections               */
-/* ------------------------------------------------------------------ */
-
 const people: readonly Choice[] = [
   { value: 'ama', label: 'Ama Owusu' },
   { value: 'jonas', label: 'Jonas Lindqvist' },
@@ -230,7 +220,6 @@ const people: readonly Choice[] = [
 
 type LoadState = 'ready' | 'loading' | 'error' | 'empty';
 
-/** query-bar's linked-row picker: search, then loading, error, empty, or a list. */
 function ReferencePicker({ state, label = 'Owner' }: { state: LoadState; label?: string }) {
   const id = useId();
   const [term, setTerm] = useState('');
@@ -321,7 +310,6 @@ const pendingWork = [
   },
 ];
 
-/** calendar.tsx's Pending work trigger and work-list panel. */
 function PendingWork({
   state,
   onRetry,
@@ -441,7 +429,6 @@ const resultApps: readonly ResultApp[] = [
   { name: 'Internal CRM', actions: [{ label: 'Update the account record' }] },
 ];
 
-/** result-card's app tile: opens on hover after 800ms, and on click or keyboard. */
 function AppActions({
   apps,
   disabled,
@@ -507,10 +494,6 @@ function AppActions({
   );
 }
 
-/* ------------------------------------------------------------------ */
-/* Playground                                                          */
-/* ------------------------------------------------------------------ */
-
 export function PopoverPlayground() {
   const [result, setResult] = useState('Open a size. Nothing here is saved.');
   const [budOpen, setBudOpen] = useState(false);
@@ -568,10 +551,6 @@ export function PopoverPlayground() {
     </section>
   );
 }
-
-/* ------------------------------------------------------------------ */
-/* Sources, status, and help (default size)                            */
-/* ------------------------------------------------------------------ */
 
 type Citation =
   | { kind: 'idle' }
@@ -807,10 +786,6 @@ export function PopoverStatus() {
   );
 }
 
-/* ------------------------------------------------------------------ */
-/* Pickers (menu and picker sizes)                                     */
-/* ------------------------------------------------------------------ */
-
 const modes: readonly Choice[] = [
   {
     value: 'mode:ask',
@@ -1007,7 +982,6 @@ const projects = [
 
 type ProjectState = 'ready' | 'loading' | 'failed' | 'none';
 
-/** project-scope: outline field, scope badge, or ghost "Personal chat" badge. */
 function ProjectScope({
   appearance,
   state,
@@ -1182,10 +1156,6 @@ export function PopoverPickers() {
     </Example>
   );
 }
-
-/* ------------------------------------------------------------------ */
-/* Panels (panel and menu sizes)                                       */
-/* ------------------------------------------------------------------ */
 
 function SearchPanel({ searchable = true }: { searchable?: boolean }) {
   const [query, setQuery] = useState('');
@@ -1458,7 +1428,6 @@ const metricItems = [
 type GroupField = (typeof groupFields)[number]['value'];
 type Metric = (typeof metricItems)[number]['value'];
 
-/** query-bar's "Group and calculate": menu size with a header and rows of selects. */
 function SummaryMenu() {
   const [groups, setGroups] = useState<GroupField[]>([]);
   const [metrics, setMetrics] = useState<Metric[]>([]);
@@ -1583,10 +1552,6 @@ export function PopoverPanels() {
     </Example>
   );
 }
-
-/* ------------------------------------------------------------------ */
-/* Calendar (work-list and default sizes)                               */
-/* ------------------------------------------------------------------ */
 
 const overlapping = [
   { id: 'e1', time: '09:00 – 09:30', title: 'Standup: Platform' },
@@ -1761,10 +1726,6 @@ export function PopoverCalendar() {
   );
 }
 
-/* ------------------------------------------------------------------ */
-/* Hover cards (app-actions)                                           */
-/* ------------------------------------------------------------------ */
-
 export function PopoverHoverCards() {
   const [result, setResult] = useState('');
   return (
@@ -1786,10 +1747,6 @@ export function PopoverHoverCards() {
     </Example>
   );
 }
-
-/* ------------------------------------------------------------------ */
-/* Anchored quick chat (bud)                                           */
-/* ------------------------------------------------------------------ */
 
 function BudWindow({
   onMinimize,
@@ -1970,10 +1927,6 @@ export function PopoverQuickChat() {
     </Example>
   );
 }
-
-/* ------------------------------------------------------------------ */
-/* Placement                                                           */
-/* ------------------------------------------------------------------ */
 
 const sides = ['top', 'right', 'bottom', 'left'] as const;
 const aligns = ['start', 'center', 'end'] as const;

@@ -11,43 +11,30 @@ export const modelSelectorMetricNames = ['speed', 'quality', 'cost'] as const;
 
 export type ModelSelectorMetric = (typeof modelSelectorMetricNames)[number];
 
-/** A rating from 1 to 5, or `null` when the model has no number for that metric. */
 export type ModelSelectorRating = Record<ModelSelectorMetric, number | null>;
 
 export interface ModelSelectorModel {
   id: string;
   label: string;
-  /** One short line under the name, such as "Everyday work". */
   description?: string | undefined;
-  /** Draws the vendor logo. Use `icon` for a mark that isn't a `Brand`. */
   brand?: Brand | undefined;
-  /** A 16px mark. Without `brand` or `icon`, the first letter of `label` stands in. */
   icon?: ReactNode;
   disabled?: boolean | undefined;
-  /** Any raw number where higher is faster, such as tokens per second. */
   speed?: number | undefined;
-  /** Any raw number where higher is better, such as a benchmark score. */
   quality?: number | undefined;
-  /** Any raw number where higher costs more, such as dollars per million tokens. */
   cost?: number | undefined;
 }
 
 export interface ModelSelectorProps {
   models: ModelSelectorModel[];
-  /** The chosen model's `id`. */
   value: string | undefined;
   onValueChange: (id: string) => void;
-  /** Names the picker and heads the first column. Defaults to `Model`. */
   label?: string | undefined;
-  /** Placeholder for the search field. Defaults to `Search models`. */
   searchPlaceholder?: string | undefined;
-  /** Shown when the search matches nothing. Defaults to `No model found.` */
   emptyMessage?: string | undefined;
   disabled?: boolean | undefined;
-  /** Which side of the trigger the list opens on. Defaults to `bottom`. */
   side?: 'top' | 'bottom' | undefined;
   align?: 'start' | 'center' | 'end' | undefined;
-  /** Swap the trigger element, such as an `InputGroupButton` inside a composer. */
   render?: ReactElement | undefined;
   className?: string | undefined;
 }
@@ -65,11 +52,6 @@ const levelNames: Record<ModelSelectorMetric, readonly string[]> = {
   cost: ['Cheapest', 'Cheaper', 'Middle', 'Pricier', 'Priciest'],
 };
 
-/**
- * Rates each model from 1 to 5 per metric, against the slowest, weakest, and
- * cheapest model in the list (1) and the fastest, strongest, and priciest (5).
- * When every model has the same number, they all get 3.
- */
 export function rateModels(models: readonly ModelSelectorModel[]): Map<string, ModelSelectorRating> {
   const ranges = {} as Record<ModelSelectorMetric, [number, number] | null>;
   for (const metric of modelSelectorMetricNames) {
@@ -133,7 +115,6 @@ function Segments({ level }: { level: number }) {
   ));
 }
 
-/** Explains a column heading: what it measures and what each count of bars means. */
 function Heading({ metric }: { metric: ModelSelectorMetric }) {
   return (
     <Tooltip>
@@ -168,12 +149,6 @@ const matches = (model: ModelSelectorModel, query: string) => {
   return [model.label, model.description, model.brand].some(text => text?.toLowerCase().includes(needle));
 };
 
-/**
- * A searchable model picker for chat. The trigger shows the vendor logo and
- * name. The list has a search field and shows each model with its logo, a
- * description and, when the models carry numbers, colored 5-step meters for
- * speed, quality, and cost, rated against the other models in the list.
- */
 export function ModelSelector({
   models,
   value,
@@ -188,7 +163,6 @@ export function ModelSelector({
   className,
 }: ModelSelectorProps) {
   const ratings = rateModels(models);
-  // A metric no model has a number for gets no column.
   const metrics = modelSelectorMetricNames.filter(metric =>
     [...ratings.values()].some(rating => rating[metric] !== null),
   );

@@ -68,8 +68,6 @@ describe('Progress', () => {
         <ProgressValue />
       </Progress>,
     );
-    // Base UI links aria-labelledby after hydration; the browser test reads
-    // the resulting accessible name.
     expect(html).toMatch(/<span[^>]*id="[^"]+"[^>]*data-slot="progress-label"/);
     expect(html).toMatch(/data-slot="progress-value"[^>]*>40%<\/span>/);
     expect(html.indexOf('progress-value')).toBeLessThan(html.indexOf('progress-track'));

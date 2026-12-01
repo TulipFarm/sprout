@@ -3,9 +3,7 @@ import { SampleBar, SampleMark, SampleTable, SampleWindow, type SampleColumn } f
 import { type StatePanelSampleProps } from './shared.js';
 
 export interface RecordsSampleProps extends StatePanelSampleProps {
-  /** Table name, shown as the current crumb. */
   table: string;
-  /** Field labels. The first three become columns; none falls back to “Row”. */
   fields: readonly string[];
 }
 

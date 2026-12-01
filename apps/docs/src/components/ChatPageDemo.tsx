@@ -65,7 +65,6 @@ const forecastFile: AttachmentFile = {
   url: '/file-viewer-samples/q3-forecast.csv',
 };
 
-// The message as plain text, for copying.
 function plainText(node: Node | RichTextValue): string {
   if (node.type === 'text') return node.text ?? '';
   if (node.type === 'chatReference') {
@@ -81,7 +80,6 @@ interface HumanTurn {
   id: string;
   author: 'human';
   value: RichTextValue;
-  /** The account each mentioned integration used when sent. */
   accounts?: Record<string, string>;
   attachments: AttachmentFile[];
   createdAt: string;

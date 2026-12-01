@@ -32,7 +32,6 @@ function Labels() {
 type Trigger = 'manual' | 'automatic' | 'inactivity';
 type Handoff = 'completed' | 'pending';
 
-// Sample adapter: the label a finished compaction shows in the transcript.
 function compactionLabel(trigger: Trigger) {
   return trigger === 'manual' ? 'Compacted' : 'Auto compacted';
 }

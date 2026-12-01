@@ -147,7 +147,6 @@ export const projects: ChatInputOption[] = [
   { id: 'billing', label: 'Billing revamp' },
   { id: 'q3', label: 'Q3 research' },
 ];
-/** Sample numbers: output tokens per second, a 0–100 eval score, and dollars per million output tokens. */
 export const models: ChatInputModel[] = [
   {
     id: 'claude-opus',
@@ -272,8 +271,6 @@ const integrationList: ChatInputIntegration[] = [
   integration('jira', 'Jira', { connected: false }),
 ];
 
-// Brand tints for the tinted sample, kept only where text passes 4.5:1 and the tint stays visible in light and dark.
-// Black or pale brands (ChatGPT, GitHub, Notion, Drive, Sheets, Slides) stay neutral.
 const tints: Partial<Record<string, string>> = {
   claude: '#d97757',
   slack: '#e01e5a',
@@ -285,7 +282,6 @@ const tints: Partial<Record<string, string>> = {
   jira: '#0052cc',
 };
 
-// Sample accounts per app; the first one is in use.
 const accountOptions: Record<string, readonly string[]> = {
   openai: ['dhruv@tulipfarm.ai', 'research@tulipfarm.ai'],
   claude: ['dhruv@tulipfarm.ai', 'research@tulipfarm.ai'],

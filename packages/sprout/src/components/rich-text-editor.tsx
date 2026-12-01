@@ -38,86 +38,49 @@ import { Spinner } from './spinner.js';
 export const richTextEditorSizeNames = ['md', 'sm'] as const;
 
 export type RichTextEditorSize = (typeof richTextEditorSizeNames)[number];
-/** A Tiptap JSON document, such as `{ type: "doc", content: [{ type: "paragraph" }] }`. */
 export type RichTextValue = JSONContent;
 export type RichTextEditorHandle = {
-  /** Puts the caret back in the editor. */
   focus: () => void;
-  /** The Tiptap editor, or `null` before it mounts. Use it for formatting commands. */
   editor: () => Editor | null;
-  /** Replaces the document and calls `onChange`. */
   setContent: (content: RichTextValue) => void;
 };
 
-/** An account a keyword can use, such as a Slack workspace or a Google login. */
 export interface RichTextKeywordAccount {
   id: string;
   label: string;
 }
 
-/** A word the editor shows as a chip while it's typed, such as an integration name. */
 export interface RichTextKeyword {
   id: string;
-  /** The name in the chip's tooltip and announcements, such as `Slack`. */
   label: string;
-  /** Whole words that become this chip, any case. Defaults to `[label]`. */
   match?: readonly string[] | undefined;
-  /** A static 16px icon, such as `<BrandIcon brand="slack" size="inline" />`. It's copied into each chip. */
   icon?: ReactNode;
-  /**
-   * Any CSS color. Tints the chip text and fill; the chip stays neutral without it. Use a mid-tone that holds
-   * 4.5:1 in both themes; black, white, or pale brand colors read poorly, so leave those neutral.
-   */
   color?: string | undefined;
-  /** `false` mutes the chip and adds a disconnected mark. Defaults to `true`. */
   connected?: boolean | undefined;
-  /** The account a connected keyword uses: an `accounts` id, or a label such as `acme.slack.com`. Shown in its tooltip. */
   account?: string | undefined;
-  /** Accounts to switch between. With two or more and `onKeywordAccountChange`, the tooltip offers a Switch menu. */
   accounts?: readonly RichTextKeywordAccount[] | undefined;
 }
 
 export interface RichTextEditorProps {
   ref?: Ref<RichTextEditorHandle> | undefined;
-  /**
-   * `md` is an 80px to 256px box with 16px text and a toolbar row below.
-   * `sm` is a 40px to 128px box with 14px text and the toolbar inline at
-   * the end.
-   */
   size?: RichTextEditorSize | null | undefined;
-  /** Shrinks a default editor to one compact row with an inline toolbar, such as while an agent question waits. */
   condensed?: boolean | undefined;
-  /**
-   * Lines of text the empty editor shows before it grows, such as `1` for a reply box under a
-   * conversation. It still grows to the size's cap as people type. Defaults to the size's height.
-   */
   minRows?: number | undefined;
   value: RichTextValue;
   onChange: (value: RichTextValue) => void;
-  /** Runs on Enter (outside lists and code) and on Cmd or Ctrl+Enter. */
   onSend: () => void;
-  /** Extra Tiptap extensions, such as mention nodes and suggestion triggers. */
   extensions?: Extensions | undefined;
-  /** Words shown as chips with an icon while typed. They stay plain text in `value`; read them with `findKeywords`. */
   keywords?: readonly RichTextKeyword[] | undefined;
-  /** Adds a Connect button to a disconnected chip's hint and runs when its mark is clicked. */
   onKeywordConnect?: ((keyword: RichTextKeyword) => void) | undefined;
-  /**
-   * Runs with the account id picked from a chip's Switch menu. Return a promise to keep the menu open with a
-   * spinner on that account until it settles; a rejection shows an error and keeps the menu open.
-   */
   onKeywordAccountChange?: ((keyword: RichTextKeyword, accountId: string) => void | Promise<unknown>) | undefined;
   placeholder?: string | undefined;
   disabled?: boolean | undefined;
-  /** Accessible name of the textbox. Defaults to `Message`. */
   ariaLabel?: string | undefined;
   ariaInvalid?: boolean | undefined;
   ariaDescribedBy?: string | undefined;
-  /** Set while a suggestion list is open; Enter then picks a suggestion instead of sending. */
   ariaExpanded?: boolean | undefined;
   ariaControls?: string | undefined;
   ariaActiveDescendant?: string | undefined;
-  /** Buttons and pickers shown with the editor: a row below, or inline when compact or condensed. */
   toolbarAddon?: ReactNode | undefined;
   className?: string | undefined;
 }
@@ -159,7 +122,6 @@ function markdownBlocks(schema: Schema, text: string) {
   return blocks;
 }
 
-// StarterKit's fence rule only fires at the start of a paragraph, but Shift+Enter leaves the fence after a hard break.
 const MarkdownCodeFence = Extension.create({
   name: 'markdownCodeFence',
   priority: 1000,
@@ -262,13 +224,11 @@ type KeywordSource = {
   glyph: (id: string) => Element | null;
   connect: (id: string) => void;
 };
-/** `hits` are the chips shown: every match in `all` but the one still being typed, which starts at `pending`. */
 type KeywordState = { all: KeywordHit[]; hits: KeywordHit[]; pending: number | null; decorations: DecorationSet };
 
 const statusTemplate = 'sprout-status';
 const keywordKey = new PluginKey<KeywordState>('richTextKeywords');
 
-// Code, inline nodes, and line breaks become one placeholder character each, so positions still line up and words don't join across them.
 function docKeywords(doc: ProseMirrorNode, pattern: KeywordPattern | null) {
   const hits: KeywordHit[] = [];
   if (!pattern) return hits;
@@ -288,7 +248,6 @@ function docKeywords(doc: ProseMirrorNode, pattern: KeywordPattern | null) {
   return hits;
 }
 
-/** The keywords a message mentions, in order of first mention. Code and code blocks don't count. */
 export function findKeywords(value: RichTextValue, keywords: readonly RichTextKeyword[]): RichTextKeyword[] {
   const pattern = keywordPattern(keywords);
   if (!pattern) return [];
@@ -309,10 +268,6 @@ export function findKeywords(value: RichTextValue, keywords: readonly RichTextKe
   return [...new Set(hits.map(hit => hit.keyword))];
 }
 
-/**
- * The account each mentioned keyword uses, by keyword id. Save it with a sent message and pass it to
- * `MessageRichText` as `accounts`, so the message keeps naming the account it was sent with.
- */
 export function keywordAccounts(value: RichTextValue, keywords: readonly RichTextKeyword[]): Record<string, string> {
   return Object.fromEntries(
     findKeywords(value, keywords)
@@ -331,7 +286,6 @@ function keywordWidget(kind: 'icon' | 'status', keyword: RichTextKeyword, glyph:
   const box = document.createElement('span');
   box.className = 'sprout-rich-text-keyword-glyph';
   if (glyph) box.append(glyph.cloneNode(true));
-  // The glyph is out of flow inside an empty inline box, which adds no line-break opportunity, so it never wraps away from its word.
   widget.append(box);
   return widget;
 }
@@ -342,7 +296,6 @@ function keywordDecorations(doc: ProseMirrorNode, hits: KeywordHit[], source: Ke
   for (const { keyword, from, to } of hits) {
     const index = seen.get(keyword.id) ?? 0;
     seen.set(keyword.id, index + 1);
-    // Keys keep widget DOM across edits, so the fade-in plays once per chip.
     const key = `${keyword.id}:${index}:${source.revision}`;
     const connected = keyword.connected !== false;
     const icon = keyword.icon != null ? source.glyph(keyword.id) : null;
@@ -378,7 +331,6 @@ function keywordDecorations(doc: ProseMirrorNode, hits: KeywordHit[], source: Ke
   return DecorationSet.create(doc, decorations);
 }
 
-// The caret is still in the word a match starts, so the person may be typing on (github-, slack-bot).
 function stillTyping(state: EditorState, hit: KeywordHit) {
   const { $from, empty, from } = state.selection;
   if (!empty || from <= hit.from || $from.start() !== state.doc.resolve(hit.from).start()) return false;
@@ -438,12 +390,6 @@ const baseExtensions: Extensions = [
   MessageFormatting,
 ];
 
-/**
- * A chat message editor built on Tiptap. Enter sends, Shift+Enter adds a
- * line, and lists, code fences, links, and headings work as you type. It marks
- * itself `data-slot="input-group-control"`, so an `InputGroup` around it draws
- * the border, focus, and invalid states.
- */
 export function RichTextEditor({
   ref,
   size,
@@ -533,7 +479,6 @@ export function RichTextEditor({
     content: value,
     editable: !disabled,
     editorProps: {
-      // useEditor re-applies editorProps on every render, so these stay current.
       attributes: {
         'data-slot': 'input-group-control',
         role: 'textbox',
@@ -542,7 +487,6 @@ export function RichTextEditor({
         'aria-multiline': 'true',
         'aria-autocomplete': 'list',
         'aria-invalid': ariaInvalid ? 'true' : 'false',
-        // ARIA forbids aria-expanded on a textbox; aria-controls and aria-activedescendant carry the open list.
         ...(ariaDescribedBy && { 'aria-describedby': ariaDescribedBy }),
         ...(ariaControls && { 'aria-controls': ariaControls }),
         ...(ariaActiveDescendant && {
@@ -585,7 +529,6 @@ export function RichTextEditor({
     [editor],
   );
 
-  // Runs after every render: keyword props are often inline arrays, so only a real change redraws the chips.
   useLayoutEffect(() => {
     const signature = JSON.stringify(
       keywordList.map(keyword => [
@@ -622,7 +565,6 @@ export function RichTextEditor({
       (editor.isFocused || bubbleFocused.current) && empty
         ? hinted.find(hit => from > hit.from && from < hit.to)
         : undefined;
-    // Screen readers can't see the tooltip, so say what it holds once when the caret enters a chip.
     if ((atCaret?.keyword.id ?? null) !== caretChip.current) {
       caretChip.current = atCaret?.keyword.id ?? null;
       if (atCaret && editor.isFocused) setAnnouncement(describeHint(atCaret.keyword));
@@ -669,7 +611,6 @@ export function RichTextEditor({
     const onBlur = ({ event }: { event: FocusEvent }) => {
       if (bubble.current?.contains(event.relatedTarget as Node | null)) bubbleFocused.current = true;
       source.focused = false;
-      // Leaving the editor finishes the word, so its chip shows.
       if (!editor.isDestroyed) editor.view.dispatch(editor.state.tr.setMeta(keywordKey, 'settle'));
       updateHintRef.current();
     };
@@ -694,7 +635,6 @@ export function RichTextEditor({
   }, [editor]);
   useEffect(() => () => clearTimeout(hoverTimer.current), []);
 
-  // Keeps the hint inside the editor's width, and fits an open menu into the taller side of the viewport.
   useLayoutEffect(() => {
     const el = bubble.current;
     const frame = root.current?.getBoundingClientRect();
@@ -734,7 +674,6 @@ export function RichTextEditor({
   useLayoutEffect(() => {
     if (!menuOpen) return;
     const items = [...(bubble.current?.querySelectorAll<HTMLElement>('[role="menuitemradio"]') ?? [])];
-    // The menu may still flip sides after this commit, so don't let focus scroll the page.
     (items.find(item => item.getAttribute('aria-checked') === 'true') ?? items[0])?.focus({ preventScroll: true });
     const close = (event: PointerEvent) => {
       if (bubble.current?.contains(event.target as Node)) return;
@@ -804,7 +743,6 @@ export function RichTextEditor({
       hovered.current = hit?.from ?? null;
       updateHint();
     } else if (hovered.current !== null && !menuOpenRef.current) {
-      // A short delay lets the pointer cross the gap into the hint.
       hoverTimer.current = setTimeout(() => {
         hovered.current = null;
         updateHintRef.current();

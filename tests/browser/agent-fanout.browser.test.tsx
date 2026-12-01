@@ -47,7 +47,6 @@ async function drawn(count: number) {
   await settle();
 }
 
-/** Where a wire ends, in page coordinates. */
 function end(path: SVGPathElement) {
   const point = path.getPointAtLength(path.getTotalLength());
   const svg = box(path.ownerSVGElement!);
@@ -207,7 +206,6 @@ describe('AgentFanout in a real browser', () => {
     await render(sized(1100, <AgentFanout agent={run([agent('Linter', 'running')])} />));
     await drawn(6);
     const lit = wires().filter(wire => wire.hasAttribute('data-active'));
-    // Root to Researcher and Builder, and Builder to Linter.
     expect(lit).toHaveLength(3);
     expect(getComputedStyle(lit[0]!).stroke).not.toBe(
       getComputedStyle(wires().find(wire => !wire.hasAttribute('data-active'))!).stroke,

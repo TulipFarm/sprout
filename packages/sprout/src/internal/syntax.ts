@@ -3,7 +3,6 @@ import { codeLanguageAliases, codeLanguageFilenames, type CodeLanguage } from '.
 
 const plain = new Set(['text', 'txt', 'plain', 'plaintext']);
 
-/** The Shiki language for a file name, from its whole name or its extension. */
 export function languageForFilename(name: string): CodeLanguage | null {
   const base = (name.split(/[\\/]/).at(-1) ?? '').toLowerCase();
   const whole = codeLanguageFilenames[base];
@@ -13,7 +12,6 @@ export function languageForFilename(name: string): CodeLanguage | null {
   return dot < 0 ? null : (codeLanguageAliases[base.slice(dot + 1)] ?? null);
 }
 
-/** Resolves a language name or alias, falling back to the file name. `null` means plain text. */
 export function resolveCodeLanguage(language: string | undefined, filename?: string): CodeLanguage | null {
   const key = language?.trim().toLowerCase();
   if (key && plain.has(key)) return null;
@@ -21,12 +19,10 @@ export function resolveCodeLanguage(language: string | undefined, filename?: str
   return named ?? (filename ? languageForFilename(filename) : null);
 }
 
-/** Longer code renders as plain text, so one huge file cannot freeze the page. */
 export const maxHighlightedLength = 200_000;
 
 const role = (name: string) => `var(--sprout-syntax-token-${name})`;
 
-// Shiki's CSS-variables theme leaves prose markup in the foreground color, so Markdown and diffs read as plain text.
 const markupRules = [
   {
     scope: ['markup.heading', 'entity.name.section', 'punctuation.definition.heading'],
@@ -112,7 +108,6 @@ export function loadCodeLanguage(language: CodeLanguage): Promise<void> {
   return loaded;
 }
 
-/** Languages a file needs beyond its own, such as the fences inside Markdown. */
 export function embeddedLanguages(code: string, language: CodeLanguage) {
   if (language !== 'markdown' && language !== 'mdx') return [];
   const found = new Set<CodeLanguage>();
@@ -127,7 +122,6 @@ export function isLanguageReady(language: CodeLanguage) {
   return highlighter?.getLoadedLanguages().includes(language) ?? false;
 }
 
-/** Tokens when the language is already loaded, otherwise `null`. */
 export function codeTokens(code: string, language: CodeLanguage): ThemedToken[][] | null {
   if (!highlighter || !isLanguageReady(language)) return null;
   return highlighter.codeToTokensBase(code, {

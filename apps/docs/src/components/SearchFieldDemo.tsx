@@ -446,7 +446,6 @@ export function SearchFieldHeaders() {
 
 type Read = 'loading' | 'ready' | 'error';
 
-/* A sample adapter: pretends to load rows for a search term after a short delay. */
 function useSampleRead<T>(term: string, load: (term: string) => T[], mode: Read) {
   const [state, setState] = useState<{ kind: Read; items: T[] }>({
     kind: 'loading',

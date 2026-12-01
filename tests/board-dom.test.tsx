@@ -52,7 +52,6 @@ function Harness({ withLanes = true, ...props }: Partial<BoardProps<BoardItem>> 
 const COLUMN_WIDTH = 300;
 const LANE_HEIGHT = 400;
 
-/** Columns 300px apart, lanes 400px apart, cards 60px apart in a cell. */
 function fakeRect(this: Element): DOMRect {
   const box = (x: number, y: number, width: number, height: number) =>
     ({
@@ -103,7 +102,6 @@ async function drag(from: Element, to: { x: number; y: number }) {
   await frame();
   fireEvent.pointerUp(document, { ...pointer, clientX: to.x, clientY: to.y });
   await frame();
-  // dnd-kit swallows document clicks until 50ms after a drop. Wait it out, or the next test's clicks can vanish.
   await act(() => new Promise<void>(resolve => setTimeout(resolve, 60)));
 }
 
@@ -117,7 +115,6 @@ const titlesIn = (name: string) =>
 const status = () => document.querySelector('.sprout-board-status')?.textContent;
 
 beforeEach(() => {
-  // The virtualizers read element sizes, which jsdom leaves at 0.
   vi.spyOn(Element.prototype, 'clientHeight', 'get').mockReturnValue(1000);
   vi.spyOn(Element.prototype, 'clientWidth', 'get').mockReturnValue(1200);
   vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockImplementation(function (this: HTMLElement) {
@@ -428,7 +425,6 @@ describe('Board drag and drop', () => {
 });
 
 describe('Board move rules', () => {
-  // Only Done takes cards from To do; nothing reorders within its own column.
   const rules = {
     canDrop: (item: BoardItem, to: { columnId: string }) => item.columnId === 'todo' && to.columnId === 'done',
   };
@@ -707,7 +703,6 @@ describe('Board column states', () => {
 
   it('leaves empty cells of a column with cards quiet', () => {
     render(<Board columns={startColumns} lanes={lanes} items={startItems} />);
-    // Done is empty in both lanes; To do is empty only for Ben.
     expect(screen.getAllByText('No cards')).toHaveLength(2);
   });
 

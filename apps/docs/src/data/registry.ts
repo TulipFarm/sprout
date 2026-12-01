@@ -40,7 +40,6 @@ interface RegistryItem {
   meta?: { source?: string };
 }
 
-// The docs scripts run tools/registry/build.mjs first, so the JSON is fresh in dev and build.
 export const registryItem = (name: string): RegistryItem =>
   JSON.parse(readFileSync(path.join(process.cwd(), 'public/r', `${name}.json`), 'utf8'));
 

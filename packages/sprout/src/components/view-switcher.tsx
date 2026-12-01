@@ -17,60 +17,37 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { Tabs, TabsList, TabsTrigger } from './tabs.js';
 
 export interface ViewSwitcherView {
-  /** Passed back in `onValueChange`, `onAdd`, and `onClose`. */
   id: string;
   label: string;
-  /** Drawn at 14px in the tab and 16px in the menu. */
   icon: ComponentType<{ size?: number }>;
-  /** Shows a close control on the tab. The app decides. It needs `onClose`. */
   closable?: boolean | undefined;
 }
 
 export interface ViewSwitcherOption extends ViewSwitcherView {
-  /** One line about what the view is for. */
   description: string;
-  /** Why the view cannot be added. When set, the option is disabled and shows this instead of the description. */
   unavailable?: string | undefined;
 }
 
 export interface ViewSwitcherProps {
-  /** The tabs in the bar, in order. Sprout shows exactly these. */
   views: ViewSwitcherView[];
-  /** The `id` of the active view. */
   value: string;
-  /** Called when a tab is chosen by click or arrow keys. */
   onValueChange: (id: string) => void;
-  /** The views in the "Add view" menu, in order. Leave out to hide the menu. */
   options?: ViewSwitcherOption[] | undefined;
-  /**
-   * Called with the chosen option. Options that are already in `views` show a
-   * check; the app decides what choosing one does, usually switching to it.
-   */
   onAdd?: ((id: string) => void) | undefined;
-  /** Called by a tab's close control or the Delete key. The app removes the view from `views`. */
   onClose?: ((id: string) => void) | undefined;
-  /** Accessible name of the tab list. Defaults to "Views". */
   label?: string | undefined;
-  /** Text of the menu button. Defaults to "Add view". */
   addLabel?: string | undefined;
-  /** Controls at the end of the bar, such as a settings button. */
   actions?: ReactNode;
-  /** The `id` of the panel that shows the active view. Every tab points to it with `aria-controls`. */
   panelId?: string | undefined;
   className?: string | undefined;
 }
 
-/** The `id` of a view's tab, for the panel's `aria-labelledby`. Needs the same `panelId` as the switcher. */
 export function viewSwitcherTabId(panelId: string, viewId: string) {
   return `${panelId}-tab-${viewId}`;
 }
 
 const fade = 24;
 
-/**
- * The bar of a table's open views, with an "Add view" menu. It is fully
- * controlled: the app owns which views exist, are open, or can close.
- */
 export function ViewSwitcher({
   views,
   value,

@@ -1,7 +1,3 @@
-// Measures each registry component for its docs page: bundle size, tests, React Compiler
-// coverage, and React Doctor findings. Writes apps/docs/src/data/component-stats.json.
-//   node tools/component-stats/stats.mjs           write the file
-//   node tools/component-stats/stats.mjs --check   fail when the file is stale
 import { transformAsync } from '@babel/core';
 import { execFile } from 'node:child_process';
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
@@ -23,11 +19,6 @@ const isBare = specifier => !specifier.startsWith('.') && !path.isAbsolute(speci
 const isComponent = file =>
   path.dirname(file) === componentsDir && path.basename(file) !== 'icons.tsx' && /\.tsx?$/.test(file);
 
-/**
- * Minified gzip bytes of what an entry loads up front, built on its own so shared chunks don't
- * carry other components' code. `own` keeps npm packages and other Sprout components out;
- * `total` bundles everything except React.
- */
 async function size(entry, mode) {
   const result = await build({
     entryPoints: { entry },
@@ -67,7 +58,6 @@ async function size(entry, mode) {
   });
   const files = new Map(result.outputFiles.map(file => [path.relative(root, file.path), file.contents]));
   const outputs = result.metafile.outputs;
-  // Lazy import() chunks (shiki languages, optional extras) load later, so they don't count.
   const seen = new Set();
   const visit = file => {
     if (seen.has(file)) return;
@@ -93,7 +83,6 @@ async function sizes(entries) {
   return Object.fromEntries(Object.keys(entries).map(name => [name, result[name]]));
 }
 
-/** Declared tests per test file name, and how many of them run axe. */
 async function tests() {
   const dir = await mkdtemp(path.join(tmpdir(), 'sprout-stats-'));
   const list = path.join(dir, 'tests.json');
@@ -116,7 +105,6 @@ async function tests() {
   }
 }
 
-/** React Compiler results for one file: compiled functions and bailouts. */
 async function compile(file) {
   const events = [];
   await transformAsync(await readFile(file, 'utf8'), {
@@ -137,7 +125,6 @@ async function compile(file) {
   };
 }
 
-/** React Doctor diagnostics keyed by absolute file path. */
 async function doctor() {
   const dir = await mkdtemp(path.join(tmpdir(), 'sprout-doctor-'));
   const report = path.join(dir, 'report.json');
@@ -147,7 +134,6 @@ async function doctor() {
       [pkgDir, '--json', '--json-out', report, '--no-supply-chain', '--no-telemetry', '--no-cache', '-y'],
       { cwd: root, maxBuffer: 64 * 1024 * 1024 },
     ).catch(error => {
-      // React Doctor exits non-zero when it finds errors; the report is still written.
       if (error.code !== 1) throw error;
     });
     const diagnostics = new Map();

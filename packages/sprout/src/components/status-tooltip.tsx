@@ -10,7 +10,6 @@ export interface StatusTooltipProps {
   children: ReactNode;
 }
 
-/** Status loads this on first hover, so the mark itself stays small. */
 export default function StatusTooltip({ anchor, open, onOpenChange, children }: StatusTooltipProps) {
   return (
     <Tooltip open={open} onOpenChange={onOpenChange}>

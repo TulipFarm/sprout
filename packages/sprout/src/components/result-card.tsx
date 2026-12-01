@@ -39,14 +39,9 @@ export type ResultAppActionState = (typeof resultAppActionStateNames)[number];
 
 export type ResultAppAction = { label: string; state: ResultAppActionState };
 
-/**
- * One app that took part in a result. `brand: null` shows `icon`, or a
- * generic plug when no icon is given.
- */
 export type ResultApp = {
   brand: Brand | null;
   name: string;
-  /** Shown when `brand` is null, such as a table icon for your own data. */
   icon?: ReactNode;
   actions: readonly ResultAppAction[];
 };
@@ -60,20 +55,11 @@ export type ResultCardAction = {
 export interface ResultCardProps extends Omit<ComponentProps<'section'>, 'title' | 'children'> {
   title: string;
   kind: ResultCardKind;
-  /** Apps used. Repeated brands merge; two tiles show, the rest fold into “+N”. */
   apps: readonly ResultApp[];
   status: string;
-  /**
-   * `loading` and `running` show a spinner and set `aria-busy`; `loading`
-   * also disables the action. `disabled` disables the action and app tiles.
-   * `success` and `error` tint the status and add a check or warning icon.
-   */
   state?: ResultCardState | undefined;
-  /** One outline button, beside the text from 28rem wide and below it under. */
   action?: ResultCardAction | undefined;
-  /** Shown in a tile when no app is listed. */
   icon?: ReactNode;
-  /** Extra content below the header, such as progress or controls. */
   children?: ReactNode;
 }
 
@@ -97,11 +83,6 @@ function mergeApps(apps: readonly ResultApp[]) {
   return [...byKey.values()];
 }
 
-/**
- * A compact card for something an agent made or did: a file, plan, workflow,
- * action, calendar read, or table result. It names the apps used, shows a
- * live status, and offers one action such as “Open in Canvas”.
- */
 export function ResultCard({
   title,
   kind,
@@ -242,14 +223,9 @@ function AppActionsPopover({
 
 export interface ResultAppActionsProps extends Omit<ComponentProps<'div'>, 'children'> {
   apps: readonly ResultApp[];
-  /** Show each app’s icon and name above its actions. Defaults to `true`. */
   showAppNames?: boolean | undefined;
 }
 
-/**
- * The actions each app took, grouped by app. A check marks completed
- * actions; every other state is spelled out, such as “Unconfirmed:”.
- */
 export function ResultAppActions({ apps, showAppNames = true, className, ...props }: ResultAppActionsProps) {
   return (
     <div data-slot="result-app-actions" {...props} className={cn('sprout-result-app-actions', className)}>

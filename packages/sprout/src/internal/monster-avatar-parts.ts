@@ -1,6 +1,3 @@
-// Monster avatar artwork. Every part is drawn on one 128 × 128 grid, so any
-// body, ears, eyes, mouth, hat and held item combine into one character.
-
 export const ink = '#1b1722';
 
 export interface Palette {
@@ -25,23 +22,13 @@ export const palettes = {
 export type MonsterColor = keyof typeof palettes;
 export const colors = Object.keys(palettes) as MonsterColor[];
 
-// ---------------------------------------------------------------------------
-// Bodies are generated once from a few numbers: a domed head that flows into
-// slightly flared sides, two stubby legs, and a fixed-seed wobble so the
-// outline looks hand drawn without a runtime SVG filter.
-
 interface BodySpec {
-  /** Half width at the shoulders, where the dome meets the sides. */
   a: number;
-  /** Half width at the hips. */
   w: number;
   top: number;
-  /** Height of the dome above the shoulders. */
   b: number;
-  /** Squareness of the dome: higher is flatter. */
   n: number;
   fur?: boolean;
-  /** Both arms up, waving. */
   raised?: boolean;
   seed: number;
 }
@@ -76,7 +63,6 @@ function random(seed: number) {
 
 type Point = [number, number];
 
-// Catmull-Rom spline through the points, as cubic Béziers, without the move.
 function spline(points: Point[]) {
   let d = '';
   for (let i = 1; i < points.length - 2; i++) {
@@ -91,24 +77,15 @@ function spline(points: Point[]) {
 export interface BodyGeometry {
   path: string;
   top: number;
-  /** Centre of the head, where ears and hats go. */
   cx: number;
-  /** Horizontal scale for parts drawn for a head 33.5 wide each side. */
   sx: number;
-  /** Shift of the face from where eyes and mouth are drawn. */
   face: Point;
-  /** Left and right edges of the body at a height, if it is inside. */
   span: (y: number) => [number, number] | undefined;
-  /** Where the held item's box goes, and whether a paw holds it. */
   item: Point;
   paw: boolean;
-  /** A raised arm drawn behind the body, and its shoulder. */
   wave?: { art: (fill: string) => string; shoulder: Point };
-  /** Toes, drawn over the feet. */
   toes: string;
-  /** Left arm, drawn over the body. */
   arm: (fill: string) => string;
-  /** Right arm, left off while the paw holds an item. */
   armRight: (fill: string) => string;
 }
 
@@ -124,7 +101,6 @@ const toeMarks = (feet: [number, number][], count: number) =>
     )
     .join('');
 
-// A long-nosed creature on four legs, facing left, drawn by hand.
 function anteater(): BodyGeometry {
   const path =
     'M11.5 104C9 92 13 80 21 70C17 52 28 39 44 38.5C54 38 60 41.5 66 43.5C90 35 116 39 120.5 62' +
@@ -182,7 +158,6 @@ export function bodyGeometry(kind: MonsterBody): BodyGeometry {
     return a * (1 - ((cy - y) / b) ** n) ** (1 / n);
   };
 
-  // Outline from the left hip, up and over the dome, down to the right hip.
   const outline: Point[] = [];
   const sideSteps = 5;
   for (let i = 0; i <= sideSteps; i++) {
@@ -207,7 +182,6 @@ export function bodyGeometry(kind: MonsterBody): BodyGeometry {
 
   let upper: string;
   if (fur) {
-    // Resample the outline evenly, then draw a pointed tuft between samples.
     const dense: Point[] = [];
     for (let i = 0; i < outline.length - 1; i++) {
       const [x0, y0] = outline[i]!;
@@ -240,7 +214,6 @@ export function bodyGeometry(kind: MonsterBody): BodyGeometry {
       const nx = ty / length;
       const ny = -tx / length;
       const depth = 3 + next() * 1.4;
-      // Round clumps whose tips lean the way the fur falls: outwards and down.
       const tip: Point = [p0[0] + tx * 0.82 + nx * depth * 0.8, p0[1] + ty * 0.82 + ny * depth * 0.8 + 0.5];
       upper +=
         `Q${r1(p0[0] + tx * 0.3 + nx * depth * 1.5)} ${r1(p0[1] + ty * 0.3 + ny * depth * 1.5)} ${r1(tip[0])} ${r1(tip[1])}` +
@@ -251,7 +224,6 @@ export function bodyGeometry(kind: MonsterBody): BodyGeometry {
     upper = spline(ends);
   }
 
-  // Legs: flat feet with a rounded notch between them.
   const gap = 5;
   const notch = 13;
   const path =
@@ -283,7 +255,6 @@ export function bodyGeometry(kind: MonsterBody): BodyGeometry {
     `<path d="${armPath(sign)}" fill="${fill}"/>` +
     `<path d="M${r1(64 + sign * (side(wrist) + 1.5))} ${wrist + 1.5}v3M${r1(64 + sign * (side(wrist) - 1.5))} ${wrist + 2}v3" stroke-width="1.5"/>`;
 
-  // Raised arms are thick round strokes behind the body, so it hides the shoulder.
   const up = (sign: 1 | -1) => (fill: string) => {
     const d =
       `M${r1(64 + sign * (side(cy + 12) - 6))} ${cy + 12}` +
@@ -315,7 +286,6 @@ export function bodyGeometry(kind: MonsterBody): BodyGeometry {
 
 const textures = new Map<string, string>();
 
-/** Fur strokes, spots or stripes, kept inside the body and off the face. */
 export function bodyTexture(kind: MonsterBody, pattern: MonsterPattern, color: string) {
   if (pattern === 'plain') return '';
   const key = `${kind}/${pattern}`;
@@ -364,9 +334,6 @@ export function bodyTexture(kind: MonsterBody, pattern: MonsterPattern, color: s
     : `<g stroke="${color}" opacity="${pattern === 'fur' ? 0.9 : 0.7}">${marks}</g>`;
 }
 
-// ---------------------------------------------------------------------------
-// Parts. Each is a function of the palette and returns SVG markup.
-
 export type Part = (p: Palette) => string;
 const record =
   <V>() =>
@@ -408,7 +375,6 @@ export const earParts = record<Part>()({
 export type MonsterEars = keyof typeof earParts;
 export const ears = Object.keys(earParts) as MonsterEars[];
 
-// Eyes sit close together near the top of the head, like the hand-drawn set.
 const L = 56;
 const R = 72;
 const eye = (cx: number, r = 7.6, pupil = 3.3) =>
@@ -489,7 +455,6 @@ const cups = (p: Palette) =>
 
 export interface Hat {
   art: Part;
-  /** Gentle sway for things that grow out of the head. */
   sway?: boolean;
 }
 
@@ -584,13 +549,11 @@ export const hatParts = record<Hat>()({
 export type MonsterHat = keyof typeof hatParts;
 export const hats = Object.keys(hatParts) as MonsterHat[];
 
-// Items sit in a 40 × 40 box at the monster's lower right, held by its paw.
 export type ItemMotion = 'bob' | 'ring' | 'float' | 'pulse' | 'sway';
 
 export interface Item {
   art: string;
   motion?: ItemMotion;
-  /** Where the paw holds the item, in the item's 40 × 40 box. */
   hand?: Point;
 }
 

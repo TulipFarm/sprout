@@ -46,7 +46,6 @@ describe('ReasoningEffort', () => {
     expect(html).toContain('data-slot="reasoning-effort-thumb"');
     expect(html).not.toContain('sprout-reasoning-effort-bubble-label');
     expect(html).toContain('<span class="sprout-reasoning-effort-bubble-level">Balanced</span>');
-    // The bubble is decorative; the slider's value text names the level.
     expect(html).toMatch(/data-slot="reasoning-effort-bubble" aria-hidden="true"/);
     expect(html).toMatch(/<svg[^>]*aria-hidden="true"/);
   });
@@ -71,7 +70,6 @@ describe('ReasoningEffort', () => {
     expect(tags[2]).toContain('left:240px');
     expect(tags[0]).toContain('height:4.8px');
     expect(tags[2]).toContain('height:9.6px');
-    // The resting thumb covers the first tick.
     expect(tags[0]).toContain('data-on-thumb="true"');
     expect(tags[1]).toContain('data-on-thumb="false"');
   });

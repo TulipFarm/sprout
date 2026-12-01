@@ -4,7 +4,6 @@ import { WebSource } from '../../packages/sprout/src/components/web-source.js';
 import { brandGlyphs } from '../../packages/sprout/src/internal/brand-glyphs.js';
 import { setTheme, settle, themes } from './support.js';
 
-// Real site marks from the bundled brand glyphs, so the shot needs no network.
 const sites: Record<string, { brand: keyof typeof brandGlyphs; color: string }> = {
   'docs.stripe.com': { brand: 'stripe', color: '#635BFF' },
   'linear.app': { brand: 'linear', color: '#5E6AD2' },

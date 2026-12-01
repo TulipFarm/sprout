@@ -10,15 +10,12 @@ export type ChatPlanStepState = (typeof chatPlanStepStateNames)[number];
 export type ChatPlanStep = {
   id: string;
   title: string;
-  /** One line under the title, such as why a step failed. */
   detail?: string | undefined;
   state: ChatPlanStepState;
 };
 
 export interface ChatPlanProps extends Omit<ComponentProps<'section'>, 'title' | 'children'> {
-  /** The plan name. It names the section and shows above the steps. */
   title: string;
-  /** Steps in order. With none, the plan says no steps were proposed yet. */
   steps: readonly ChatPlanStep[];
 }
 
@@ -36,10 +33,6 @@ function StepIcon({ state }: { state: ChatPlanStepState }) {
   return <ClockIcon size="md" aria-hidden="true" />;
 }
 
-/**
- * A plan an agent proposed in chat, with each step’s progress: not started,
- * in progress, complete, or failed. The header counts completed steps.
- */
 export function ChatPlan({ title, steps, className, ...props }: ChatPlanProps) {
   const complete = steps.filter(step => step.state === 'complete').length;
   return (

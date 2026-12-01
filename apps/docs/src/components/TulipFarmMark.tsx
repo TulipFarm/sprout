@@ -1,6 +1,5 @@
 import type { ComponentProps } from 'react';
 
-/** TulipFarm's mark, filled with the current text colour. */
 export function TulipFarmMark(props: ComponentProps<'svg'>) {
   return (
     <svg viewBox="0 0 128 128" fill="currentColor" aria-hidden="true" focusable="false" {...props}>

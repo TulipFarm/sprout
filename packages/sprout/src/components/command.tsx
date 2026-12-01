@@ -25,7 +25,6 @@ import {
   type DialogProps,
 } from './dialog.js';
 
-/** Scores how well `value` and `keywords` match `search`. `0` hides the item; higher ranks first. */
 export type CommandFilter = (value: string, search: string, keywords?: readonly string[]) => number;
 
 const normalize = (text: string) =>
@@ -51,11 +50,6 @@ function tokenScore(haystack: string, token: string) {
   return Math.max(0.05, 0.5 - gaps * 0.02);
 }
 
-/**
- * The default filter. Every word of the search must appear in the value or a
- * keyword, as a substring or in order with gaps. Prefix and word-start matches
- * rank above loose ones. Case and accents are ignored.
- */
 export const defaultCommandFilter: CommandFilter = (value, search, keywords = []) => {
   const haystack = normalize([value, ...keywords].join(' '));
   const tokens = normalize(search).trim().split(/\s+/).filter(Boolean);
@@ -118,7 +112,6 @@ class CommandStore {
     this.count = count;
   }
 
-  /** Coalesces item registrations into one refilter and render. */
   schedule() {
     if (this.scheduled) return;
     this.scheduled = true;
@@ -180,7 +173,6 @@ function orderOf(element: Element | null) {
   return element instanceof HTMLElement ? Number(element.style.order || 0) : 0;
 }
 
-/** Enabled items in visual order: groups and items reorder by score while searching. */
 function enabledItems(root: HTMLElement) {
   const items = [...root.querySelectorAll<HTMLElement>(`${ITEM}:not([aria-disabled="true"])`)].filter(
     item => item.closest('[data-slot="command"]') === root,
@@ -195,21 +187,12 @@ function enabledItems(root: HTMLElement) {
 }
 
 export interface CommandProps extends ComponentProps<'div'> {
-  /** Accessible name for the search input when it has no `aria-label`. */
   label?: string;
-  /** Set to `false` to filter items yourself and render only the matches. */
   shouldFilter?: boolean;
-  /** Custom scoring. Return `0` to hide an item. */
   filter?: CommandFilter;
-  /** Wrap from the last item to the first with the arrow keys. */
   loop?: boolean;
 }
 
-/**
- * A searchable list of actions. Type to filter, move with the arrow keys,
- * and press Enter to choose. Focus stays in the search input while the
- * active item is announced through `aria-activedescendant`.
- */
 export function Command({
   label,
   shouldFilter = true,
@@ -365,13 +348,11 @@ export interface CommandInputProps extends Omit<
   ComponentProps<'input'>,
   'value' | 'defaultValue' | 'onChange' | 'type'
 > {
-  /** Controlled search text. */
   value?: string;
   onValueChange?: (search: string) => void;
   onChange?: (event: ChangeEvent<HTMLInputElement>) => void;
 }
 
-/** The search field with a leading magnifier. It drives filtering and keyboard navigation. */
 export function CommandInput({ value, onValueChange, onChange, className, id, ...props }: CommandInputProps) {
   const { store, listId, inputId, labelId, label } = useCommandContext('CommandInput');
   const search = useStore(store, () => store.search);
@@ -415,11 +396,6 @@ export function CommandInput({ value, onValueChange, onChange, className, id, ..
 
 export type CommandListProps = ComponentProps<'div'>;
 
-/**
- * The scrolling listbox. It caps at 18rem and keeps the active item in view.
- * While nothing matches it drops the listbox role so `CommandEmpty` can hold
- * ordinary content such as a Clear search button.
- */
 export function CommandList({ className, children, ...props }: CommandListProps) {
   const { store, listId, label } = useCommandContext('CommandList');
   const empty = useStore(store, () => store.ready && store.count === 0);
@@ -449,7 +425,6 @@ export function CommandList({ className, children, ...props }: CommandListProps)
 
 export type CommandEmptyProps = ComponentProps<'div'>;
 
-/** Shown only when no item matches the search. It can hold a recovery action. */
 export function CommandEmpty({ className, ...props }: CommandEmptyProps) {
   const { store } = useCommandContext('CommandEmpty');
   const empty = useStore(store, () => store.ready && store.count === 0);
@@ -460,13 +435,10 @@ export function CommandEmpty({ className, ...props }: CommandEmptyProps) {
 }
 
 export interface CommandGroupProps extends Omit<ComponentProps<'div'>, 'value'> {
-  /** Small muted label above the items. Omit for an unlabeled group. */
   heading?: ReactNode;
-  /** Keep the group visible even when none of its items match. */
   forceMount?: boolean;
 }
 
-/** Groups related items under an optional heading. It hides when none of its items match. */
 export function CommandGroup({ heading, forceMount = false, className, children, style, ...props }: CommandGroupProps) {
   const { store } = useCommandContext('CommandGroup');
   const id = useId();
@@ -507,7 +479,6 @@ export function CommandGroup({ heading, forceMount = false, className, children,
 }
 
 export interface CommandSeparatorProps extends ComponentProps<'div'> {
-  /** Keep the line while searching. By default it hides once the user types. */
   alwaysRender?: boolean;
 }
 
@@ -516,7 +487,6 @@ export function CommandSeparator({ alwaysRender = false, className, ...props }: 
   const searching = useStore(store, () => store.search !== '');
   if (searching && !alwaysRender) return null;
   return (
-    // Decorative: a listbox may only own options and groups, and group headings already divide it.
     <div
       aria-hidden="true"
       data-slot="command-separator"
@@ -534,23 +504,14 @@ function textOf(node: ReactNode): string {
 }
 
 export interface CommandItemProps extends Omit<ComponentProps<'div'>, 'value' | 'onSelect'> {
-  /** Text the filter matches and `onSelect` receives. Defaults to the item's text. */
   value?: string;
-  /** Extra words that match this item, such as a name when `value` is an id. */
   keywords?: readonly string[];
   disabled?: boolean;
-  /** Runs on click or Enter. */
   onSelect?: (value: string) => void;
-  /** Keep the item visible even when it doesn't match the search. */
   forceMount?: boolean;
-  /** `true` shows a trailing check for the current choice. Hidden when the item has a shortcut. */
   'data-checked'?: boolean;
 }
 
-/**
- * One choice. Put an icon first, then the label. A trailing check marks the
- * current choice with `data-checked`; a `CommandShortcut` replaces it.
- */
 export function CommandItem({
   value,
   keywords,
@@ -592,7 +553,6 @@ export function CommandItem({
 
   const visible = useStore(store, () => forceMount || store.isVisible(id));
   const active = useStore(store, () => store.active === id);
-  // Subscribe to the order, not the score: a score that stays 1 when filtering starts still moves the item.
   const order = useStore(store, () => store.order(store.scores.get(id)));
   if (!visible) return null;
 
@@ -611,7 +571,6 @@ export function CommandItem({
       className={cn('sprout-command-item', className)}
       onPointerDown={event => {
         onPointerDown?.(event);
-        // Keep focus in the search input so typing and arrows keep working.
         if (!event.defaultPrevented) event.preventDefault();
       }}
       onPointerMove={event => {
@@ -631,27 +590,20 @@ export function CommandItem({
 
 export type CommandShortcutProps = ComponentProps<'span'>;
 
-/** A keyboard hint at the end of an item. */
 export function CommandShortcut({ className, ...props }: CommandShortcutProps) {
   return <span data-slot="command-shortcut" {...props} className={cn('sprout-command-shortcut', className)} />;
 }
 
 export interface CommandDialogProps extends Omit<DialogProps, 'children'> {
-  /** Visually hidden dialog title. */
   title?: string;
-  /** Visually hidden dialog description. */
   description?: string;
   className?: string;
-  /** Adds the corner close button. Defaults to `false`; Escape closes the palette. */
   showCloseButton?: boolean;
   closeLabel?: string;
-  /** Where the portal renders. Defaults to `document.body`. */
   container?: DialogContentProps['container'];
-  /** Usually a `Command`. */
   children: ReactNode;
 }
 
-/** A command palette pinned near the top of the viewport. */
 export function CommandDialog({
   title = 'Command Palette',
   description = 'Search for a command to run...',

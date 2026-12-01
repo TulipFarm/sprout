@@ -28,7 +28,6 @@ const rowsSchema = dynamic(z.array(record).max(10_000));
 const gapNames = ['small', 'medium', 'large'] as const;
 const alignNames = ['start', 'center', 'end', 'stretch'] as const;
 
-/** Tones shared by Badge and Callout. */
 export const a2uiToneNames = ['neutral', 'info', 'success', 'warning', 'error'] as const;
 export type A2uiTone = (typeof a2uiToneNames)[number];
 
@@ -67,7 +66,6 @@ const asText = (value: unknown) =>
 
 const children = z.strictObject({ children: childListSchema });
 
-// Where blocks may go. Components without allowedParents may go anywhere.
 const blocks = ['Surface', 'Column', 'Section', 'Card', 'Tabs', 'Details'] as const;
 const inline = [...blocks, 'Row', 'List'] as const;
 
@@ -85,7 +83,6 @@ const tableColumn = z.strictObject({
 
 const chartSeries = z.strictObject({ key: z.string().min(1).max(64), label: z.string().max(100) });
 
-/** Every component in `sprout/basic@2`, by name. */
 export const sproutComponents = {
   Text: defineComponent({
     description: 'Markdown text: paragraphs, emphasis, links, inline code and short lists.',
@@ -383,7 +380,6 @@ Every form field has a visible label and binds value to the data model. Never as
 Add @checks to fields and to the button that sends them; the button stays disabled until they pass. Checks are advice, not security.
 A button's action.event names the action, its userMessage is shown as the person's message and its context lists the values to send.`;
 
-/** Sprout's catalog, `sprout/basic@2`: report components, form fields and A2UI's basic functions. */
 export const sproutCatalog = defineCatalog({
   id: 'sprout/basic@2',
   title: 'Sprout',

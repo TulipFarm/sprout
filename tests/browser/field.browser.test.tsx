@@ -66,7 +66,6 @@ function Form() {
   );
 }
 
-/** Nodes whose content is wider than their box. */
 function overflowing(root: Element) {
   return [...root.querySelectorAll('.sprout-choice-option, .sprout-checkbox-field')]
     .filter(node => node.scrollWidth > node.clientWidth + 1)
@@ -120,7 +119,6 @@ describe('Field in a real browser', () => {
     await expect.element(search).not.toBeChecked();
     await userEvent.keyboard(' ');
     await expect.element(search).toBeChecked();
-    // Focus from a key press keeps :focus-visible.
     expect(getComputedStyle(search.element()).outlineStyle).toBe('solid');
     await screen.getByText('Sends from support@meadow.dev.').click({ force: true });
     await expect.element(screen.getByRole('checkbox', { name: 'Send email replies' })).toBeChecked();

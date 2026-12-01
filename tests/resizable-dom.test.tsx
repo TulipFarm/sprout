@@ -146,7 +146,6 @@ describe('Resizable in the DOM', () => {
       </ResizablePanelGroup>,
     );
     const handle = screen.getByRole('separator');
-    // Only the primary button starts a drag.
     fireEvent.pointerDown(handle, { button: 2, pointerId: 1 });
     expect(document.documentElement.style.cursor).toBe('');
 
@@ -162,7 +161,6 @@ describe('Resizable in the DOM', () => {
     expect(document.documentElement.style.cursor).toBe('');
     expect(handle.hasAttribute('data-dragging')).toBe(false);
     expect(onLayoutChanged).toHaveBeenLastCalledWith({ a: 70, b: 30 }, { isUserInteraction: true });
-    // Moves after release are ignored.
     fireEvent.pointerMove(handle, { pointerId: 1, clientX: 100 });
     expect(sizes()).toEqual([70, 30]);
   });
@@ -185,7 +183,6 @@ describe('Resizable in the DOM', () => {
     expect(sizes()).toEqual([40, 60]);
     rerender(<Split defaultLayout={{ left: 45, middle: 55 }} />);
     expect(sizes()).toEqual([45, 55]);
-    // Missing ids fall back to declared sizes.
     rerender(<Split defaultLayout={{ left: 45 }} />);
     rerender(<Split third defaultLayout={{ left: 45 }} />);
     expect(sizes()).toEqual([30, 50, 20]);
@@ -249,7 +246,6 @@ describe('useResizableLayout', () => {
     act(() => result.current.onLayoutChanged({ a: 40, b: 60 }, { isUserInteraction: false }));
     expect(localStorage.getItem('sprout-resizable:garden:a,b')).toBe('{"a":40,"b":60}');
     expect(result.current.defaultLayout).toEqual({ a: 40, b: 60 });
-    // Same value is not written again.
     const setItem = vi.spyOn(Storage.prototype, 'setItem');
     act(() => result.current.onLayoutChanged({ a: 40, b: 60 }, { isUserInteraction: false }));
     expect(setItem).not.toHaveBeenCalled();

@@ -138,7 +138,6 @@ describe('State panel samples in a real browser', () => {
 
   it('geometry matches Cloud', async () => {
     await page.viewport(1440, 1000);
-    // Cloud's sizes assume Tailwind preflight's border-box reset.
     const reset = document.createElement('style');
     reset.textContent = '*, ::before, ::after { box-sizing: border-box; }';
     document.head.append(reset);

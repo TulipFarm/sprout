@@ -25,10 +25,6 @@ import DocsSelect from './DocsSelect';
 import { Example, Row, TextAreaField } from './dialog-demo-parts';
 import '../styles/sheet-demo.css';
 
-/* ------------------------------------------------------------------ */
-/* Sample adapters                                                     */
-/* ------------------------------------------------------------------ */
-
 const pendingWork = [
   {
     title: 'Approve Q3 vendor invoice',
@@ -104,7 +100,6 @@ function FollowWorkflows() {
   );
 }
 
-/** A visible label above a Base UI select, like Cloud's filter fields. */
 export function SelectField<Value extends string>({
   label,
   value,
@@ -131,10 +126,6 @@ export function SelectField<Value extends string>({
     </div>
   );
 }
-
-/* ------------------------------------------------------------------ */
-/* Playground                                                          */
-/* ------------------------------------------------------------------ */
 
 export function SheetPlayground() {
   const [side, setSide] = useState<SheetSide>('right');
@@ -192,10 +183,6 @@ export function SheetPlayground() {
   );
 }
 
-/* ------------------------------------------------------------------ */
-/* Sides                                                               */
-/* ------------------------------------------------------------------ */
-
 const fileTypes = [
   { value: 'any', label: 'Any type' },
   { value: 'documents', label: 'Documents' },
@@ -217,7 +204,6 @@ type FileType = (typeof fileTypes)[number]['value'];
 type Owner = (typeof owners)[number]['value'];
 type SortKey = (typeof sorts)[number]['value'];
 
-/** Files filter bar: a labelled trigger on phones, an icon trigger in compact toolbars. */
 export function FilesFilters({ compact = false }: { compact?: boolean }) {
   const [open, setOpen] = useState(false);
   const [type, setType] = useState<FileType>('documents');
@@ -374,10 +360,6 @@ export function SheetSides() {
   );
 }
 
-/* ------------------------------------------------------------------ */
-/* Sizes                                                               */
-/* ------------------------------------------------------------------ */
-
 const permissions = [
   { text: 'Read messages in channels you choose', asksFirst: false },
   { text: 'Post messages as you', asksFirst: true },
@@ -395,7 +377,6 @@ function Panel({ label, children }: { label: string; children: ReactNode }) {
   );
 }
 
-/** Cloud's integration detail: breadcrumb bar, large title, scrolling sections. */
 export function SlackIntegration() {
   return (
     <Sheet>
@@ -457,7 +438,6 @@ export function SlackIntegration() {
   );
 }
 
-/** Mobile canvas: full screen, no corner close, kept mounted so the draft survives. */
 export function CanvasSheet() {
   const [open, setOpen] = useState(false);
   const draft = useId();
@@ -552,10 +532,6 @@ export function SheetSizes() {
     </Example>
   );
 }
-
-/* ------------------------------------------------------------------ */
-/* Swipe to close                                                      */
-/* ------------------------------------------------------------------ */
 
 const stockFilters = ['In stock', 'Low stock', 'Out of stock', 'Discontinued'];
 

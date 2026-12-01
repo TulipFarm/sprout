@@ -88,8 +88,6 @@ function Toggle({
   );
 }
 
-/* Sample data ---------------------------------------------------------------- */
-
 function at(daysAgo: number, hour: number, minute: number) {
   const now = new Date();
   return new Date(now.getFullYear(), now.getMonth(), now.getDate() - daysAgo, hour, minute).toISOString();
@@ -124,7 +122,6 @@ function feedbackLabel(feedback: MessageFeedback | null) {
   return feedback === 'up' ? 'Rated helpful.' : feedback === 'down' ? 'Rated unhelpful.' : 'No rating yet.';
 }
 
-/** A ghost bubble with the Markdown reply, as Cloud renders assistant text. */
 function AssistantText({ text }: { text: string }) {
   return (
     <MessageBubble variant="ghost">
@@ -141,13 +138,10 @@ function HumanText({ text }: { text: string }) {
   );
 }
 
-/** Reads the rendered bubbles, so pasting into a doc keeps bold, code, and links. */
 function bubbleHtml(entry: HTMLElement | null) {
   const parts = entry?.querySelectorAll('[data-slot=message-bubble]');
   return parts?.length ? [...parts].map(part => part.innerHTML).join('') : undefined;
 }
-
-/* Playground ----------------------------------------------------------------- */
 
 export function MessageActionsPlayground() {
   const [author, setAuthor] = useState<MessageActionsAuthor>('assistant');
@@ -215,8 +209,6 @@ export function MessageActionsPlayground() {
   );
 }
 
-/* Private conversation ------------------------------------------------------- */
-
 const replyStats = {
   model: 'Claude Opus 5.5',
   firstTokenMs: 640,
@@ -269,8 +261,6 @@ export function MessageActionsConversation() {
   );
 }
 
-/* Times ---------------------------------------------------------------------- */
-
 export function MessageActionsTimes() {
   const now = new Date();
   const rows = [
@@ -315,8 +305,6 @@ export function MessageActionsTimes() {
   );
 }
 
-/* Versions ------------------------------------------------------------------- */
-
 export function MessageActionsVersions() {
   const [count, setCount] = useState(2);
   const [index, setIndex] = useState(1);
@@ -360,8 +348,6 @@ export function MessageActionsVersions() {
     </Frame>
   );
 }
-
-/* Handoff -------------------------------------------------------------------- */
 
 function HandoffBody() {
   return (
@@ -408,9 +394,6 @@ export function MessageActionsHandoff() {
   );
 }
 
-/* States --------------------------------------------------------------------- */
-
-/** Sample adapter: makes the browser clipboard refuse writes while chosen. */
 function useBlockedClipboard(blocked: boolean) {
   useEffect(() => {
     const clipboard = typeof navigator === 'undefined' ? undefined : navigator.clipboard;

@@ -4,7 +4,6 @@ import { useState, type ComponentProps } from 'react';
 import { DangerIcon, GlobeIcon } from './icons.js';
 import { cn } from '../internal/classes.js';
 
-/** Returns an image address for a page's icon, or nothing to show the site's first letter. */
 export type WebSourceIcon = (url: string) => string | null | undefined;
 
 function webUrl(url: string) {
@@ -16,7 +15,6 @@ function webUrl(url: string) {
   }
 }
 
-/** The default icon for a page: its site's favicon from icon.horse. */
 export const webSourceIcon: WebSourceIcon = url => {
   const host = webUrl(url)?.hostname;
   return host ? `https://icon.horse/icon/${encodeURIComponent(host)}` : null;
@@ -44,7 +42,6 @@ function WebSourceFavicon({ src, letter }: { src: string | null; letter: string 
           width={16}
           height={16}
           ref={img => {
-            // A server-rendered image can finish before hydration attaches onLoad.
             if (img?.complete && status === 'loading') {
               setState({ src, status: img.naturalWidth > 0 ? 'loaded' : 'failed' });
             }
@@ -60,25 +57,14 @@ function WebSourceFavicon({ src, letter }: { src: string | null; letter: string 
 }
 
 export interface WebSourceProps extends Omit<ComponentProps<'a'>, 'href' | 'title' | 'children'> {
-  /** The page's address. Only `http` and `https` pages become links. */
   url: string;
-  /** The page's title. Without one, the chip shows the address. */
   title?: string | null | undefined;
-  /** Finds the page's icon. Defaults to `webSourceIcon`; return nothing for a letter tile. */
   icon?: WebSourceIcon | undefined;
-  /** The page could not be read. Shows a warning. */
   failed?: boolean | undefined;
-  /** `block` is a chip for lists of sources; `inline` sits within a line of text and follows its size. */
   variant?: 'block' | 'inline' | undefined;
-  /** For `block` chips: `default` is 28px tall; `sm` is 24px with smaller text, for dense lists. */
   size?: 'default' | 'sm' | undefined;
 }
 
-/**
- * A chip for a web page: its favicon and title, linking to the page in a new
- * tab. Icons load without cookies or a referrer; a tile holds its place while it loads,
- * and the site's first letter shows if it fails.
- */
 export function WebSource({
   url,
   title,

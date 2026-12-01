@@ -66,19 +66,13 @@ function usePendingDefaultScroll(controller: MessageScrollerController) {
 
 export interface MessageScrollerProviderProps {
   children?: ReactNode;
-  /** Keep following the newest content while the reader is at the end. */
   autoScroll?: boolean | undefined;
-  /** Where the history opens: the newest message, the oldest, or the last `scrollAnchor` item pinned under the top edge. */
   defaultScrollPosition?: MessageScrollerDefaultScrollPosition | undefined;
-  /** Pixels from an edge that still count as “at” it. */
   scrollEdgeThreshold?: number | undefined;
-  /** Pixels of the previous message left showing above a pinned turn. */
   scrollPreviousItemPeek?: number | undefined;
-  /** Extra pixels kept above a message scrolled into view. */
   scrollMargin?: number | undefined;
 }
 
-/** Owns the scroll state. Wrap the scroller and anything that calls the hooks, such as a composer. */
 export function MessageScrollerProvider({
   children,
   autoScroll = false,
@@ -104,7 +98,6 @@ export function MessageScrollerProvider({
 
 export type MessageScrollerProps = ComponentProps<'div'>;
 
-/** The positioned frame. Holds the viewport and the jump buttons, and fills its parent. */
 export function MessageScroller({ className, ref, ...props }: MessageScrollerProps) {
   const controller = useController('MessageScroller');
   const pending = usePendingDefaultScroll(controller);
@@ -127,11 +120,9 @@ export function MessageScroller({ className, ref, ...props }: MessageScrollerPro
 }
 
 export interface MessageScrollerViewportProps extends ComponentProps<'div'> {
-  /** Keep the message you are reading still when older messages load above it. */
   preserveScrollOnPrepend?: boolean | undefined;
 }
 
-/** The scrolling region. Focusable, named “Messages” unless you pass `aria-label`. */
 export function MessageScrollerViewport({
   className,
   ref,
@@ -200,11 +191,9 @@ export function MessageScrollerViewport({
 }
 
 export interface MessageScrollerContentProps extends ComponentProps<'div'> {
-  /** Class for the hidden spacer that lets a pinned turn reach the top edge. */
   spacerClassName?: string | undefined;
 }
 
-/** The message column, a polite `log` that announces additions. Items sit 24px apart. */
 export function MessageScrollerContent({
   className,
   children,
@@ -269,13 +258,10 @@ export function MessageScrollerContent({
 }
 
 export interface MessageScrollerItemProps extends ComponentProps<'div'> {
-  /** Stable id used by `scrollToMessage` and visibility. */
   messageId?: string | undefined;
-  /** Pin this item under the top edge when it is added, such as the newest user turn. */
   scrollAnchor?: boolean | undefined;
 }
 
-/** One message or turn in the column. Off-screen items skip rendering work. */
 export function MessageScrollerItem({
   className,
   ref,
@@ -312,9 +298,7 @@ export interface MessageScrollerButtonState extends Record<string, unknown> {
 }
 
 export type MessageScrollerButtonProps = useRender.ComponentProps<'button', MessageScrollerButtonState> & {
-  /** Which edge the button scrolls to. `"start"` sits at the top with the arrow turned up. */
   direction?: MessageScrollerButtonDirection | undefined;
-  /** `"smooth"` by default; becomes `"auto"` when reduced motion is set. */
   behavior?: ScrollBehavior | undefined;
   variant?: ButtonVariant | undefined;
   size?: ButtonSize | undefined;
@@ -323,7 +307,6 @@ export type MessageScrollerButtonProps = useRender.ComponentProps<'button', Mess
 const prefersReducedMotion = () =>
   typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/** A floating jump button that shows only while there is more history in its direction. */
 export function MessageScrollerButton({
   className,
   children,
@@ -384,7 +367,6 @@ export function MessageScrollerButton({
   });
 }
 
-/** Scroll the history from outside it, such as after sending or from a “jump to” link. */
 export function useMessageScroller() {
   const controller = useController('useMessageScroller');
   return useMemo(
@@ -400,13 +382,11 @@ export function useMessageScroller() {
   );
 }
 
-/** Whether there is more history above (`start`) or below (`end`) the current view. */
 export function useMessageScrollerScrollable(): MessageScrollerScrollable {
   const store = useController('useMessageScrollerScrollable').stateStore;
   return useSyncExternalStore(store.subscribe, store.getSnapshot, store.getSnapshot);
 }
 
-/** The ids of items in view and the pinned turn under the top edge. Observes only while used. */
 export function useMessageScrollerVisibility(): MessageScrollerVisibilityState {
   const controller = useController('useMessageScrollerVisibility');
   const store = controller.visibilityStore;

@@ -1,9 +1,7 @@
 export const timelineZoomNames = ['week', 'month', 'quarter'] as const;
 
-/** How much time one timeline window shows. */
 export type TimelineZoom = (typeof timelineZoomNames)[number];
 
-/** A window's first and last day, both `YYYY-MM-DD` and inclusive. */
 export interface TimelineRange {
   start: string;
   end: string;
@@ -29,7 +27,6 @@ const parts = (date: string) => {
   return { year, month, day, time };
 };
 
-/** True for a real calendar date written `YYYY-MM-DD`. */
 export const isCalendarDate = (value: unknown): value is string => {
   if (typeof value !== 'string' || !DATE.test(value)) return false;
   try {
@@ -40,10 +37,8 @@ export const isCalendarDate = (value: unknown): value is string => {
   }
 };
 
-/** Midnight UTC of a `YYYY-MM-DD` date, in ms. Calendar dates have no time zone. */
 export const dayTime = (date: string) => parts(date).time;
 
-/** The `YYYY-MM-DD` date of a UTC time in ms. */
 export const dayString = (time: number) => {
   const date = new Date(time);
   const year = String(date.getUTCFullYear()).padStart(4, '0');
@@ -52,12 +47,6 @@ export const dayString = (time: number) => {
   return `${year}-${month}-${day}`;
 };
 
-/**
- * The window of `zoom` that contains `from`: its first and last day,
- * inclusive. Pure calendar math, so it gives the same answer in every time
- * zone. Use it for the query too, so the drawn window and the read window
- * match. Weeks start on Monday unless `weekStartsOn` is 0 (Sunday).
- */
 export function timelineRange(zoom: TimelineZoom, from: string, weekStartsOn: 0 | 1 = 1): TimelineRange {
   const { year, month, time } = parts(from);
   if (zoom === 'week') {
@@ -70,10 +59,6 @@ export function timelineRange(zoom: TimelineZoom, from: string, weekStartsOn: 0 
   return { start: dayString(utc(year, first, 1)), end: dayString(utc(year, first + months, 0)) };
 }
 
-/**
- * The first day of the window before (`-1`) or after (`1`) the one that
- * contains `from`.
- */
 export function shiftTimeline(zoom: TimelineZoom, from: string, step: -1 | 1, weekStartsOn: 0 | 1 = 1): string {
   const { start } = timelineRange(zoom, from, weekStartsOn);
   const { year, month, time } = parts(start);
@@ -81,8 +66,6 @@ export function shiftTimeline(zoom: TimelineZoom, from: string, step: -1 | 1, we
   return dayString(utc(year, month + step * (zoom === 'month' ? 1 : 3), 1));
 }
 
-/** The window's name: "October 2026", "12–18 Oct 2026", or "Q4 2026". */
-/** ICU versions differ on thin and narrow spaces, so server and browser text would not match. */
 export const plainSpaces = (text: string) => text.replaceAll(/[\u2009\u202f]/g, ' ');
 
 export function timelineTitle(zoom: TimelineZoom, from: string, weekStartsOn: 0 | 1 = 1, locale?: string) {
@@ -103,10 +86,6 @@ export function timelineTitle(zoom: TimelineZoom, from: string, weekStartsOn: 0 
 
 const clocks = new Map<string, Intl.DateTimeFormat>();
 
-/**
- * The wall-clock time of `time` in `timeZone` (default: the reader's), as ms
- * read as if it were UTC. It puts timestamps on the same axis as dates.
- */
 export function wallClock(time: number, timeZone?: string) {
   const key = timeZone ?? '';
   let clock = clocks.get(key);
@@ -130,6 +109,5 @@ export function wallClock(time: number, timeZone?: string) {
   );
 }
 
-/** Today as `YYYY-MM-DD` in `timeZone`, or in the reader's time zone. */
 export const timelineToday = (timeZone?: string, now = Date.now()) =>
   dayString(Math.floor(wallClock(now, timeZone) / DAY) * DAY);

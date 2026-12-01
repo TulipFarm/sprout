@@ -10,18 +10,11 @@ export type GradientBannerSize = (typeof gradientBannerSizeNames)[number];
 export type GradientBannerPanelTone = (typeof gradientBannerPanelToneNames)[number];
 
 export interface GradientBannerProps extends ComponentProps<'div'> {
-  /** Color story of the art. Defaults to `"aurora"`. */
   variant?: GradientBannerVariant | undefined;
-  /** `sm` 96px, `md` 160px, `lg` 240px (default) minimum height. */
   size?: GradientBannerSize | undefined;
-  /** Film grain over the art. Defaults to `true`. */
   texture?: boolean | undefined;
 }
 
-/**
- * Decorative gradient art with centered content on top. The art is hidden from
- * assistive technology; only children are announced.
- */
 export function GradientBanner({
   variant = 'aurora',
   size = 'lg',
@@ -69,11 +62,9 @@ export function GradientBanner({
 }
 
 export interface GradientBannerPanelProps extends ComponentProps<'div'> {
-  /** `"light"` paper (default) or `"dark"` night surface. */
   tone?: GradientBannerPanelTone | undefined;
 }
 
-/** A solid surface that keeps text readable on any banner variant. */
 export function GradientBannerPanel({ tone = 'light', className, ...props }: GradientBannerPanelProps) {
   return (
     <div
@@ -85,7 +76,6 @@ export function GradientBannerPanel({ tone = 'light', className, ...props }: Gra
   );
 }
 
-/** A pill label that adapts to the panel tone around it. */
 export function GradientBannerBadge({ className, ...props }: ComponentProps<'span'>) {
   return (
     <span data-slot="gradient-banner-badge" {...props} className={cn('sprout-gradient-banner-badge', className)} />
@@ -93,14 +83,9 @@ export function GradientBannerBadge({ className, ...props }: ComponentProps<'spa
 }
 
 export interface GradientBannerProgressProps extends Omit<ComponentProps<'div'>, 'children'> {
-  /** Percent complete. Values outside 0–100 are clamped. */
   value: number;
 }
 
-/**
- * A thin `progressbar` in the current text color. Name it with `aria-label`
- * or `aria-labelledby`.
- */
 export function GradientBannerProgress({ value, className, style, ...props }: GradientBannerProgressProps) {
   const percent = Number.isFinite(value) ? Math.min(Math.max(value, 0), 100) : 0;
   return (

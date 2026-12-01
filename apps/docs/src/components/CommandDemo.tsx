@@ -76,10 +76,6 @@ function Choice<Value extends string>({
   );
 }
 
-/* ------------------------------------------------------------------ */
-/* Playground: inline command list (internal playground)              */
-/* ------------------------------------------------------------------ */
-
 export function CommandPlayground() {
   const [selected, setSelected] = useState('Nothing selected');
   return (
@@ -120,10 +116,6 @@ export function CommandPlayground() {
     </Example>
   );
 }
-
-/* ------------------------------------------------------------------ */
-/* Command palette (CommandDialog)                                     */
-/* ------------------------------------------------------------------ */
 
 type Theme = 'system' | 'light' | 'dark';
 
@@ -256,10 +248,6 @@ export function CommandPalette() {
     </Example>
   );
 }
-
-/* ------------------------------------------------------------------ */
-/* Composer pickers (popover menu and picker sizes)                    */
-/* ------------------------------------------------------------------ */
 
 interface Persona {
   id: string;
@@ -502,10 +490,6 @@ export function CommandComposer() {
     </Example>
   );
 }
-
-/* ------------------------------------------------------------------ */
-/* Project scope picker                                                */
-/* ------------------------------------------------------------------ */
 
 interface Project {
   id: string;

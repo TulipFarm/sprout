@@ -66,7 +66,6 @@ async function openSample(ui = <Sample />) {
   return { screen, trigger };
 }
 
-/** The sheet stays in the viewport and nothing inside spills sideways. */
 function contained(element: HTMLElement) {
   const outer = element.getBoundingClientRect();
   const inside = [...element.querySelectorAll('*')].every(child => {
@@ -103,7 +102,6 @@ async function touchDrag(from: Point, to: Point, steps = 12) {
       },
     ]);
   }
-  // Hold still so the release is not a flick.
   await pause(120);
   await touch('touchMove', [to]);
   await touch('touchEnd', []);

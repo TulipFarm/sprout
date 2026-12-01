@@ -28,8 +28,6 @@ async function existing(cwd, files) {
   return found;
 }
 
-// A scoped check runs only one component's tests, so another worker's
-// half-built tests in the shared checkout cannot fail it.
 export async function check(cwd, { output = 'inherit', dataDir = boardDataDir, scope } = {}) {
   await mkdir(dataDir, { recursive: true });
   await withLock(path.join(dataDir, 'checks.lock'), async () => {

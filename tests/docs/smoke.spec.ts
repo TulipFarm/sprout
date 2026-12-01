@@ -25,7 +25,6 @@ test('every route loads without errors or native selects', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(`${page.url()}: ${error}`));
   page.on('console', message => {
-    // Avatar demos load a missing image on purpose; route status covers real 404s.
     if (message.type() === 'error' && !message.text().startsWith('Failed to load resource'))
       errors.push(`${page.url()}: ${message.text()}`);
   });

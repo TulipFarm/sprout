@@ -84,7 +84,6 @@ describe('Navigation Menu', () => {
     const help = tag(html, 'navigation-menu-link');
     expect(help).toMatch(/^<a /);
     expect(help).toContain('href="#help"');
-    // Closed panels are not rendered on the server.
     expect(html).not.toContain('Meadow project');
     expect(tag(html, 'navigation-menu-indicator')).not.toContain('data-popup-open');
   });

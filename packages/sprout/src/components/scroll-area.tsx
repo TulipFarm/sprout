@@ -12,17 +12,12 @@ export type ScrollAreaVariant = (typeof scrollAreaVariantNames)[number];
 export type ScrollAreaOrientation = (typeof scrollAreaOrientationNames)[number];
 
 export interface ScrollAreaProps extends BaseScrollArea.Root.Props {
-  /** `"sm"` is 10rem tall, `"md"` is 16rem tall. Leave it out to follow the content or your className. */
   size?: ScrollAreaSize;
-  /** `"table"` adds a bordered surface, caps the height at 60dvh, and makes the viewport a labeled region. */
   variant?: ScrollAreaVariant;
-  /** Which scrollbars to draw. Each one appears only while its axis overflows. */
   orientation?: ScrollAreaOrientation;
-  /** Accessible name for the scrolling viewport. */
   viewportLabel?: string | undefined;
 }
 
-/** A scrolling region with thin, theme-aware scrollbars that keeps native keyboard and wheel scrolling. */
 export function ScrollArea({
   className,
   children,
@@ -57,7 +52,6 @@ export function ScrollArea({
 
 export type ScrollBarProps = BaseScrollArea.Scrollbar.Props;
 
-/** One scrollbar track and thumb. `ScrollArea` draws these for you from `orientation`. */
 export function ScrollBar({ className, orientation = 'vertical', ...props }: ScrollBarProps) {
   return (
     <BaseScrollArea.Scrollbar

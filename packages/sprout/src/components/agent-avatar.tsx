@@ -21,7 +21,6 @@ function grain(seed: number) {
 
 let finish: string | undefined;
 
-// The circle with a faint diagonal wash and fixed-seed grain, shared by every object.
 function background() {
   const circle = '<circle cx="128" cy="128" r="120"';
   finish ??=
@@ -36,7 +35,6 @@ function background() {
 
 const cache = new Map<string, string>();
 
-/** A `data:` URL for one object in one color. Needs no network. */
 export function agentAvatarArtwork(object: AgentAvatarObject, color: AgentAvatarColor) {
   const key = `${object}/${color}`;
   let src = cache.get(key);
@@ -54,7 +52,6 @@ export function agentAvatarArtwork(object: AgentAvatarObject, color: AgentAvatar
   return src;
 }
 
-/** The stable object and color for an agent, and its artwork. */
 export function agentAvatar(agentId: string) {
   const h = hash(agentId);
   const object = objects[h % objects.length]!;
@@ -72,13 +69,9 @@ function initial(name: string) {
 
 export interface AgentAvatarProps extends Omit<AvatarProps, 'children'> {
   agentId: string;
-  /** The agent's name. Its first letter shows if a custom `src` fails. */
   name: string;
-  /** Overrides the object derived from `agentId`. */
   object?: AgentAvatarObject | undefined;
-  /** Overrides the color derived from `agentId`. */
   color?: AgentAvatarColor | undefined;
-  /** Your own artwork instead of the built-in collection. */
   src?: string | undefined;
 }
 

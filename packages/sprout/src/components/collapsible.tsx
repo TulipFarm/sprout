@@ -9,10 +9,6 @@ export type CollapsibleContentVariant = (typeof collapsibleContentVariantNames)[
 
 export type CollapsibleProps = BaseCollapsible.Root.Props;
 
-/**
- * Shows and hides one region. Pass `open` and `onOpenChange` to control it,
- * or `defaultOpen` to let it manage itself.
- */
 export function Collapsible({ className, ...props }: CollapsibleProps) {
   return (
     <BaseCollapsible.Root
@@ -25,11 +21,6 @@ export function Collapsible({ className, ...props }: CollapsibleProps) {
 
 export type CollapsibleTriggerProps = BaseCollapsible.Trigger.Props;
 
-/**
- * The button that opens and closes the content. Use `render` to make a
- * Sprout `Button` or another control the trigger. Mark a chevron with
- * `data-slot="collapsible-indicator"` and it turns while the content is open.
- */
 export function CollapsibleTrigger({ className, ...props }: CollapsibleTriggerProps) {
   return (
     <BaseCollapsible.Trigger
@@ -41,10 +32,6 @@ export function CollapsibleTrigger({ className, ...props }: CollapsibleTriggerPr
 }
 
 export interface CollapsibleContentProps extends BaseCollapsible.Panel.Props {
-  /**
-   * `default` shows and hides at once. `sidebar` grows and fades for
-   * navigation lists. `card` grows inside bordered cards.
-   */
   variant?: CollapsibleContentVariant;
 }
 

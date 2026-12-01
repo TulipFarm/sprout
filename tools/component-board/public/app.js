@@ -75,9 +75,7 @@
   function writeStore(key, value) {
     try {
       localStorage.setItem(key, value);
-    } catch {
-      /* storage unavailable */
-    }
+    } catch {}
   }
 
   const dom = {
@@ -183,8 +181,6 @@
     categorySig: '',
   };
 
-  /* ---------- Helpers ---------- */
-
   const getCard = id => (ui.board ? ui.board.cards.find(c => c.id === id) || null : null);
   const cardKey = id => `card:${id}`;
   const stageLabel = stage => STAGE_LABELS[stage] || (stage ? String(stage) : 'Idle');
@@ -239,9 +235,7 @@
       ) {
         return url.href;
       }
-    } catch {
-      /* invalid URL */
-    }
+    } catch {}
     return null;
   }
 
@@ -278,8 +272,6 @@
     }
   }
 
-  /* ---------- Toasts ---------- */
-
   function toast(message, kind = 'info') {
     const node = el('div', `toast toast-${kind}`);
     node.setAttribute('role', kind === 'error' ? 'alert' : 'status');
@@ -293,8 +285,6 @@
     while (dom.toasts.children.length > 4) dom.toasts.firstElementChild.remove();
     setTimeout(() => node.remove(), kind === 'error' ? 9000 : 4500);
   }
-
-  /* ---------- Theme & onboarding ---------- */
 
   function applyTheme(theme) {
     const value = THEMES.includes(theme) ? theme : 'system';
@@ -318,8 +308,6 @@
   dom.onboarding.addEventListener('toggle', () => {
     writeStore(ONBOARDING_KEY, dom.onboarding.open ? 'open' : 'closed');
   });
-
-  /* ---------- Connection ---------- */
 
   const CONN_LABELS = {
     connecting: 'Connecting…',
@@ -391,8 +379,6 @@
     if (!document.hidden && ui.connection === 'offline') connect();
   });
 
-  /* ---------- Data loading ---------- */
-
   async function loadBoard() {
     try {
       const res = await fetch('/api/board', {
@@ -415,8 +401,6 @@
     ui.revision = Number.isFinite(revision) ? revision : ui.revision;
     render();
   }
-
-  /* ---------- Board states ---------- */
 
   function showLoading() {
     dom.board.classList.add('is-loading');
@@ -460,8 +444,6 @@
       },
     });
   }
-
-  /* ---------- Rendering ---------- */
 
   function render() {
     if (!ui.board) return;
@@ -600,8 +582,6 @@
     dom.queueBanner.hidden = !queueError;
     dom.offline.hidden = ui.connection !== 'offline';
   }
-
-  /* ---------- Cards ---------- */
 
   function createCardEl(card) {
     const li = el('li', 'card');
@@ -742,8 +722,6 @@
     syncActions(r.actions, card, 'card', r.title);
   }
 
-  /* ---------- Actions ---------- */
-
   function actionsFor(card, where) {
     const name = String(card.name || card.id);
     const off = !canMutate() || ui.pending.has(cardKey(card.id));
@@ -792,7 +770,6 @@
           disabled: off,
           why: offWhy,
         });
-      // falls through
       case 'DONE': {
         const dialogRework = where === 'dialog';
         add(
@@ -962,8 +939,6 @@
     if (ok) toast(paused ? 'Queue paused. Running builds finish; new ones wait.' : 'Queue resumed.');
   });
 
-  /* ---------- Drag and drop ---------- */
-
   function onDragStart(event, li) {
     if (event.target !== li) return;
     const card = getCard(li.dataset.id);
@@ -1018,8 +993,6 @@
       if (allowed) moveCard(id, state);
     });
   }
-
-  /* ---------- Filters ---------- */
 
   let searchTimer = null;
   dom.search.addEventListener('input', () => {
@@ -1158,8 +1131,6 @@
     closeCategories(false);
   });
 
-  /* ---------- Screenshot viewer ---------- */
-
   function openShot(id) {
     const card = getCard(id);
     if (!card || !card.screenshot || dom.shot.open) return;
@@ -1179,8 +1150,6 @@
   dom.shot.addEventListener('close', () => {
     ui.shotId = null;
   });
-
-  /* ---------- Detail dialog ---------- */
 
   function openDetail(id, options = {}) {
     const card = getCard(id);
@@ -1316,8 +1285,6 @@
     (target || dom.board).focus({ preventScroll: true });
   });
 
-  /* ---------- Log viewer ---------- */
-
   function startLogPolling() {
     stopLogPolling();
     loadLog(true);
@@ -1390,8 +1357,6 @@
   }
 
   dom.dLogRefresh.addEventListener('click', () => loadLog(true));
-
-  /* ---------- Start ---------- */
 
   showLoading();
   loadBoard();

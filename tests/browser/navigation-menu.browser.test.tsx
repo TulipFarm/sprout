@@ -93,7 +93,6 @@ function Site({
 const popup = () => document.querySelector<HTMLElement>('[data-slot="navigation-menu-popup"]');
 const openPanel = () => document.querySelector('[data-slot="navigation-menu-content"][data-open]');
 
-/** The popup stays in the viewport and nothing inside it spills sideways. */
 function contained(node: HTMLElement) {
   const box = node.getBoundingClientRect();
   const inside = [...node.querySelectorAll('*:not([data-base-ui-focus-guard])')].every(child => {
@@ -181,8 +180,6 @@ describe('NavigationMenu in a real browser', () => {
     const more = screen.getByRole('button', { name: 'Resources' });
     await projects.hover();
     await expect.poll(panelText).toMatch(/Meadow project/);
-    // Base UI blocks pointer events outside the open panel's safe area, so
-    // the first move leaves that area and the second lands on the trigger.
     await more.hover({ force: true });
     await more.hover();
     await expect.element(more).toHaveAttribute('aria-expanded', 'true');

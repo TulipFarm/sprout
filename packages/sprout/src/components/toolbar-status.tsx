@@ -5,25 +5,13 @@ import { Button } from './button.js';
 import { Popover, PopoverContent, PopoverDescription, PopoverTitle, PopoverTrigger } from './popover.js';
 
 export interface ToolbarStatusProps {
-  /** Short outcome on the trigger and the popover title, like "Exported". */
   label: string;
-  /** Full explanation. It is announced when it changes and shown in the popover. */
   message: string;
-  /**
-   * Shows a destructive trigger and announces the message with
-   * `role="alert"`. Otherwise the trigger is outline and uses `role="status"`.
-   */
   error?: boolean;
-  /** Follow-up actions under the message, like "Retry export". */
   children?: ReactNode;
-  /** Opens the details once on mount, for an outcome people must read. */
   defaultOpen?: boolean;
 }
 
-/**
- * A compact toolbar button that reports the result of an action and opens its
- * details. It replaces the action button until the person acts again.
- */
 export function ToolbarStatus({ label, message, error = false, children, defaultOpen = false }: ToolbarStatusProps) {
   const tone = error ? 'error' : 'success';
   const hasActions = Children.toArray(children).length > 0;

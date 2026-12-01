@@ -17,7 +17,6 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-/** Three 100px slides in a 100px viewport. */
 function layout(viewport: HTMLElement, horizontal = true) {
   const state = { pos: 0 };
   const [p, v, s] = horizontal

@@ -66,7 +66,6 @@ async function close() {
   await expect.element(dialog()).not.toBeInTheDocument();
 }
 
-/** Every child stays inside the dialog sideways and nothing scrolls sideways. */
 function fits(node: Element) {
   const outer = node.getBoundingClientRect();
   const inside = [...node.querySelectorAll('*')].every(child => {

@@ -39,7 +39,6 @@ const colorOf = (token: string) => {
   return value;
 };
 
-/** Tabs from the top of the page, whatever the previous test left focused. */
 async function tabFromStart() {
   const start = document.createElement('button');
   document.body.prepend(start);
@@ -57,7 +56,6 @@ function Reaction() {
   );
 }
 
-/** A short thread: Ana on the start side, you on the end side. */
 function Thread() {
   return (
     <div style={{ width: 560, padding: 24 }}>
@@ -116,7 +114,6 @@ const variants: Record<MessageBubbleVariant, string> = {
   tinted: '',
 };
 
-/** Moves the pointer off the fixture; earlier files can leave it hovering here. */
 describe('Message in a real browser', () => {
   it.each(themes)('%s %s passes axe and paints each fill', async (theme, mode) => {
     setTheme(theme, mode);

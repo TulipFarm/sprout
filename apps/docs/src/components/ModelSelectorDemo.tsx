@@ -15,7 +15,6 @@ function Example({ title, description, children }: { title: string; description:
   );
 }
 
-/** Sample numbers: output tokens per second, a 0–100 eval score, and dollars per million output tokens. */
 export const demoModels: ModelSelectorModel[] = [
   {
     id: 'claude-opus',

@@ -1,7 +1,3 @@
-// Builds the shadcn registry: one item per component, served from the docs site at /r/<name>.json.
-// `npx shadcn add https://sprout.tulipfarm.ai/r/button.json` copies the component source into the
-// app, rewrites its imports to the app's aliases, installs its npm dependencies, pulls in the
-// Sprout components it uses, and merges its CSS into the app's Tailwind stylesheet.
 import { readdirSync } from 'node:fs';
 import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -31,9 +27,6 @@ async function walk(dir) {
   return files.flat().filter(file => /\.tsx?$/.test(file));
 }
 
-/** Where a package source file lands in a shadcn app, and the alias import that reaches it. */
-// shadcn rewrites an import to whichever installed file shares its basename, so every target
-// needs a unique basename. Icons gain an -icon suffix and internals named like a component -core.
 const componentNames = new Set(
   readdirSync(path.join(src, 'components'))
     .filter(name => /\.tsx?$/.test(name))
@@ -79,7 +72,6 @@ export function placement(file) {
   throw new Error(`No registry placement for ${rel}`);
 }
 
-// Static imports, re-exports, side-effect imports, and dynamic import() calls.
 const IMPORT_RE = /(\b(?:import|export)\s+(type\s+)?(?:([\w*{}\s,$]+?)\s+from\s+)?|\bimport\s*\(\s*)(['"])([^'"]+)\4/g;
 
 function resolveRelative(from, specifier, known) {
@@ -95,7 +87,6 @@ function packageName(specifier) {
   return specifier.startsWith('@') ? parts.slice(0, 2).join('/') : parts[0];
 }
 
-/** Maps every name the icons barrel exports to the module that defines it. */
 async function readIconBarrel() {
   const barrel = await readFile(iconsBarrel, 'utf8');
   const names = new Map();
@@ -108,7 +99,6 @@ async function readIconBarrel() {
   return names;
 }
 
-/** Splits `import { A, B } from './icons.js'` into one import per icon module. */
 function splitIconImport(clause, iconFiles) {
   const byFile = new Map();
   for (const name of clause.replace(/[{}]/g, '').split(',')) {
@@ -123,7 +113,6 @@ function splitIconImport(clause, iconFiles) {
   return byFile;
 }
 
-/** Rewrites a source file's relative imports to app aliases and lists what it imports. */
 function analyze(file, content, known, iconFiles) {
   const imports = new Set();
   const packages = new Set();
@@ -149,9 +138,7 @@ function analyze(file, content, known, iconFiles) {
   return { content: rewritten, imports, packages };
 }
 
-/** Converts a stylesheet into the nested object shadcn merges into the app's Tailwind CSS. */
 export function cssToObject(css, filename) {
-  // shadcn writes nested at-rules as siblings of their rule, so nesting is flattened first.
   const { code } = transform({ filename, code: Buffer.from(css), include: Features.Nesting });
   const toObject = container => {
     const object = {};
@@ -162,8 +149,6 @@ export function cssToObject(css, filename) {
         return;
       }
       let key = node.type === 'rule' ? node.selector : `@${node.name}${node.params ? ` ${node.params}` : ''}`;
-      // Object keys are unique, but a repeated selector must keep its place in the cascade.
-      // :is() around one selector matches the same elements with the same specificity.
       while (node.type === 'rule' && key in object) {
         if (/::|:(before|after)\b/.test(key)) throw new Error(`${filename}: cannot repeat ${key}`);
         key = postcss.list
@@ -180,13 +165,10 @@ export function cssToObject(css, filename) {
   return toObject(postcss.parse(code.toString()));
 }
 
-// shadcn treats declarations inside a top-level at-rule as nested rules, so it cannot write
-// @font-face. Theme fallback faces only tune metrics; the font stack still works without them.
 function withoutFontFaces(css) {
   return Object.fromEntries(Object.entries(css).filter(([key]) => !key.startsWith('@font-face')));
 }
 
-/** Fails on a top-level at-rule with declarations, which shadcn would write as broken CSS. */
 function assertWritableCss(name, css = {}) {
   for (const [key, value] of Object.entries(css)) {
     if (!key.startsWith('@') || /^@(layer|media|supports|container|keyframes|utility)\b/.test(key)) continue;
@@ -204,7 +186,6 @@ function mergeCss(target, source) {
   return target;
 }
 
-/** The classes a stylesheet styles directly: those in the leading compound of each selector. */
 function definedClasses(css) {
   const classes = new Set();
   postcss.parse(css).walkRules(rule => {
@@ -237,7 +218,6 @@ function baseCss(css) {
   for (const match of css.match(themeBlock)[1].matchAll(/--([\w-]+):\s*([^;]+);/g)) {
     theme[match[1]] = match[2].trim();
   }
-  // An app's own source files are already scanned, so the package's @source is dropped.
   const rest = css.replace(themeBlock, '').replace(/@source[^;]*;/g, '');
   return { css: cssToObject(rest, 'base.css'), theme };
 }
@@ -245,7 +225,6 @@ function baseCss(css) {
 export async function buildRegistry({ baseUrl = DEFAULT_BASE_URL, outDir } = {}) {
   const pkg = JSON.parse(await readFile(path.join(pkgDir, 'package.json'), 'utf8'));
   const versions = { ...pkg.peerDependencies, ...pkg.dependencies };
-  // The root barrel re-exports everything; a shadcn app imports each component directly.
   const files = (await walk(src)).filter(file => file !== path.join(src, 'index.ts'));
   const known = new Set(files);
   const basenames = new Map();
@@ -279,8 +258,6 @@ export async function buildRegistry({ baseUrl = DEFAULT_BASE_URL, outDir } = {})
     files.filter(file => placement(file).kind === 'component').map(file => [placement(file).item, file]),
   );
 
-  // A component carries its own module and every internal module it reaches. Other components
-  // it reaches become registry dependencies.
   const closure = entry => {
     const own = new Set([entry]);
     const components = new Set();
@@ -316,8 +293,6 @@ export async function buildRegistry({ baseUrl = DEFAULT_BASE_URL, outDir } = {})
     return seen;
   };
 
-  // A class belongs to the sheet named after its prefix (`sprout-board-card` to board.css).
-  // Classes without one belong to every sheet that styles them first in a selector.
   const owners = new Map();
   for (const [sheet, { classes }] of cssSources) {
     for (const className of classes) {
@@ -332,8 +307,6 @@ export async function buildRegistry({ baseUrl = DEFAULT_BASE_URL, outDir } = {})
     if (named.length) owners.set(className, new Set([named[0]]));
   }
 
-  // An item ships its own stylesheet plus any sheet whose classes its files use, unless a
-  // component it depends on already ships that sheet.
   const sheetsOf = new Map();
   for (const [name, { own }] of graph) {
     const used = new Set([...own].flatMap(file => [...referencedClasses(sources.get(file).content)]));
@@ -356,8 +329,6 @@ export async function buildRegistry({ baseUrl = DEFAULT_BASE_URL, outDir } = {})
     for (const sheet of sheetsOf.get(name)) {
       if (!inherited.has(sheet)) mergeCss(css, cssToObject(cssSources.get(sheet).css, `${sheet}.css`));
     }
-    // shadcn moves top-level keyframes into @theme, where Tailwind drops any that no
-    // --animate-* variable uses. Inside a layer they are kept as written.
     for (const key of Object.keys(css).filter(key => key.startsWith('@keyframes'))) {
       css['@layer components'] ??= {};
       css['@layer components'][key] = css[key];

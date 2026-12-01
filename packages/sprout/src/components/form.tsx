@@ -19,26 +19,17 @@ export const formSectionLevelNames = [2, 3] as const;
 export type FormFooterLayout = (typeof formFooterLayoutNames)[number];
 export type FormSectionLevel = (typeof formSectionLevelNames)[number];
 export type FormBlockerFix = ActionBlockerFix;
-/** `blocked` keeps the submit focusable and shows the reason, with an optional fix, under the buttons. */
 export type FormActionState = ActionControlState;
 
 export interface FormProps {
   id?: string | undefined;
-  /** Locks every Field, ChoiceGroup, and CheckboxField inside. */
   disabled?: boolean | undefined;
-  /** Return `"invalid"` after revealing errors; Form then focuses the first invalid control. */
   onSubmit: () => 'invalid' | void;
-  /** The form's accessible name. */
   label?: string | undefined;
   className?: string | undefined;
   children: ReactNode;
 }
 
-/**
- * A `noValidate` form that prevents the native submit, locks the fields inside
- * while `disabled`, and moves focus to the first invalid control after a
- * failed submit.
- */
 export function Form({ id, disabled = false, onSubmit, label, className, children }: FormProps) {
   const formRef = useRef<HTMLFormElement>(null);
   const [failedSubmits, setFailedSubmits] = useState(0);
@@ -69,9 +60,7 @@ export function Form({ id, disabled = false, onSubmit, label, className, childre
 export interface FormSectionProps {
   title: string;
   description?: string | undefined;
-  /** A short count or status badge beside the title, such as `3 / 20`. */
   meta?: string | undefined;
-  /** Region name override; the title names the region otherwise. */
   label?: string | undefined;
   id?: string | undefined;
   level?: FormSectionLevel | undefined;
@@ -79,7 +68,6 @@ export interface FormSectionProps {
   children: ReactNode;
 }
 
-/** A bordered, named region of a form with a title, description, and optional meta badge. */
 export function FormSection({ title, description, meta, label, id, level = 2, className, children }: FormSectionProps) {
   const Heading = level === 3 ? 'h3' : 'h2';
   return (
@@ -102,9 +90,7 @@ export function FormSection({ title, description, meta, label, id, level = 2, cl
 }
 
 export type FormCancel =
-  /** Shown only while the form is dirty and not busy. */
   | { kind: 'reset'; label: string; onReset: () => void }
-  /** A link element, such as a router `<Link>`, rendered through Button `render`. */
   | { kind: 'leave'; label: string; link: ReactElement };
 
 export interface FormFooterSubmit {
@@ -120,29 +106,19 @@ export interface FormFooterSecondarySubmit {
 }
 
 export interface FormFooterProps {
-  /** The id of the form to submit, for a footer rendered outside it. */
   form?: string | undefined;
-  /** Replaces the unsaved-changes and note status on the left of `bar` and `compact`. */
   summary?: ReactNode;
   submit: FormFooterSubmit;
-  /** An outline submit beside the main one, such as Save draft. */
   secondarySubmit?: FormFooterSecondarySubmit | undefined;
   dirty: boolean;
   cancel?: FormCancel | undefined;
   note?: string | undefined;
   error?: string | undefined;
-  /** `bar` sits under a divider, `stack` gives full-width large buttons, `compact` fits cards and chat. */
   layout?: FormFooterLayout | undefined;
   className?: string | undefined;
-  /** Extra actions beside the buttons in `compact`; feedback below the footer otherwise. */
   children?: ReactNode;
 }
 
-/**
- * The save area of a form: the submit with busy and blocked states, an
- * optional secondary submit and cancel, an unsaved-changes line, a note, and
- * an error alert.
- */
 export function FormFooter({
   form,
   summary,

@@ -19,11 +19,8 @@ function Example({ title, description, children }: { title: string; description:
 interface Plan {
   id: string;
   title: string;
-  /** How long the task runs, in ms. */
   duration: number;
-  /** Shows a running amount instead of a spinning line. */
   known?: boolean;
-  /** Fails when the run is set to fail. */
   fails?: boolean;
   children?: Plan[];
 }
@@ -119,7 +116,6 @@ const fresh = () => new Map(leaves.map(id => [id, { state: 'pending', elapsed: 0
 
 const seconds = (ms: number) => `${(ms / 1000).toFixed(1)}s`;
 
-// One step of the run: finish what is due, then start the next leaves in order, two at a time.
 function advance(runs: Map<string, Run>, fail: boolean) {
   const next = new Map(runs);
   for (const [id, run] of runs) {
@@ -176,7 +172,6 @@ function LiveRun() {
 
   const start = (fail: boolean) => {
     stopTimer();
-    // Starts the first tasks straight away, so the tree doesn't flash back to pending before they run.
     let current = advance(fresh(), fail);
     setRuns(current);
     setRunning(true);

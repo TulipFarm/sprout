@@ -3,7 +3,6 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { TimelineChart, TimelineWindowBar, timelineRange } from '../packages/sprout/src/components/timeline.js';
 
-// Recharts draws nothing until its box is measured, and jsdom measures 0.
 beforeEach(() => {
   vi.stubGlobal(
     'ResizeObserver',

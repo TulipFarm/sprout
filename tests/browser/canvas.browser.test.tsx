@@ -27,7 +27,6 @@ const allTabs: CanvasTab[] = [
 
 let layouts = 0;
 
-/** A chat with the canvas beside it, sized like a page's main column. */
 function Playground({ width = '100%' }: { width?: number | string }) {
   const [open, setOpen] = useState(true);
   const [tabs, setTabs] = useState(allTabs);
@@ -88,7 +87,6 @@ function colorOf(token: string) {
   return value;
 }
 
-/** Tabs from the top of the page, whatever the previous test left focused. */
 async function tabFromStart() {
   const start = document.createElement('button');
   document.body.prepend(start);
@@ -157,7 +155,6 @@ describe('Canvas in a real browser', () => {
     await userEvent.keyboard('{Home}');
     await expect.element(customers).toHaveFocus();
 
-    // The selected tab's close button is the only one in the tab order.
     await userEvent.tab();
     const close = page.getByRole('button', { name: 'Close Customers' });
     await expect.element(close).toHaveFocus();

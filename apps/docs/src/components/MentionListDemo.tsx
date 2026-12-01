@@ -19,10 +19,6 @@ import { MentionGroup, MentionList, MentionOption, MentionStatus } from '@tulipf
 import { Textarea } from '@tulipfarm/sprout/textarea';
 import '../styles/mention-list-demo.css';
 
-/* ------------------------------------------------------------------ */
-/* Sample adapters. They stand in for the app's file and skill APIs.   */
-/* ------------------------------------------------------------------ */
-
 type SampleFile = {
   id: string;
   name: string;
@@ -122,10 +118,6 @@ const formatSize = (bytes: number) =>
 const version = (revision: string) => `Version ${revision.slice(0, 8)}`;
 const matches = (name: string, query: string) => name.toLowerCase().includes(query.trim().toLowerCase());
 const plural = (count: number, one: string, many: string) => `${count} ${count === 1 ? one : many}`;
-
-/* ------------------------------------------------------------------ */
-/* A trigger-aware textarea. Real apps own this; Sprout draws the list. */
-/* ------------------------------------------------------------------ */
 
 function triggerAt(text: string, caret: number, char: string) {
   const before = text.slice(0, caret);
@@ -278,10 +270,6 @@ function Playground({ controls, children }: { controls: ReactNode; children: Rea
     </div>
   );
 }
-
-/* ------------------------------------------------------------------ */
-/* Files with @: Files plus Google Drive groups.                       */
-/* ------------------------------------------------------------------ */
 
 type FilesSearch = 'ready' | 'loading' | 'error';
 type DriveSearch = 'ready' | 'loading' | 'blocked' | 'error';
@@ -507,10 +495,6 @@ export function MentionListFiles() {
   );
 }
 
-/* ------------------------------------------------------------------ */
-/* Skills with /: one flat list plus a whole-message command.          */
-/* ------------------------------------------------------------------ */
-
 type SkillsSearch = 'ready' | 'loading' | 'error' | 'none';
 type SkillItem = {
   id: string;
@@ -527,7 +511,6 @@ export function MentionListSkills() {
   const field = useTriggerField('/');
   const query = field.query?.trim() ?? null;
 
-  // `/compact` is a whole-message command, offered only at the start of the draft.
   const name = field.query?.trimStart().toLowerCase() ?? '';
   const leading = field.query !== null && field.text.trimStart().startsWith(`/${field.query}`);
   const command = leading && name.startsWith('compact ');
@@ -662,10 +645,6 @@ export function MentionListSkills() {
   );
 }
 
-/* ------------------------------------------------------------------ */
-/* Editor suggestion panel: the rich editor's shared panel and states. */
-/* ------------------------------------------------------------------ */
-
 type EditorItem = {
   id: string;
   title: string;
@@ -680,7 +659,6 @@ type EditorState = {
   select: (index: number) => void;
 };
 
-/** The rich editor's panel: error first, then loading, then empty. */
 function EditorSuggestionPanel({
   state,
   loading = false,
@@ -802,10 +780,6 @@ export function MentionListEditor() {
     </Playground>
   );
 }
-
-/* ------------------------------------------------------------------ */
-/* States and people: the internal playground compositions.            */
-/* ------------------------------------------------------------------ */
 
 export function MentionListPeople() {
   const [selected, setSelected] = useState('Alex Meadow');

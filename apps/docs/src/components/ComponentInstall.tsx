@@ -23,7 +23,6 @@ function read<T extends string>(key: string, options: readonly T[], fallback: T)
   }
 }
 
-/** A preference saved across pages and shared by every block on this one. */
 function usePreference<T extends string>(key: string, options: readonly T[], fallback: T) {
   const [value, setValue] = useState(fallback);
   useEffect(() => {
@@ -54,7 +53,6 @@ function useCopy() {
     try {
       if (typeof text === 'string') await navigator.clipboard.writeText(text);
       else if (typeof ClipboardItem === 'function') {
-        // Safari drops the click's permission across an await, so hand the clipboard a pending blob.
         const blob = text().then(value => new Blob([value], { type: 'text/plain' }));
         await navigator.clipboard.write([new ClipboardItem({ 'text/plain': blob })]);
       } else await navigator.clipboard.writeText(await text());
@@ -155,13 +153,9 @@ const kb = (bytes: number) => `${(bytes / 1000).toFixed(bytes < 10_000 ? 1 : 0)}
 
 interface ComponentInstallProps {
   info: InstallInfo;
-  /** The main file, highlighted on the server. */
   source?: ReactNode;
-  /** The item's CSS, highlighted on the server. */
   css?: ReactNode;
-  /** The package's CSS imports, highlighted on the server. */
   packageCss?: ReactNode;
-  /** Install commands, highlighted on the server. */
   commands: Record<'cli' | 'deps' | 'npm', CommandSet>;
 }
 

@@ -19,6 +19,12 @@
    `chore:`, etc.); releases use `release-it` (`pnpm release`). Never edit `CHANGELOG.md` by hand.
 6. **Verify UI behavior before updating tests.** Inspect visual/interactive changes locally in the
    docs app (`pnpm dev`) or component board (`pnpm board`) before changing visual/browser snapshots.
+7. **No code comments; record decisions in `docs/adr/`.** Non-directive comments in JS/TS/JSX/TSX
+   files are banned by `sprout/no-comments` in `.oxlintrc.json` (ratchet in
+   `tools/lint/comment-ratchet.json`, initialized at `{}`). Only compiler, bundler, test-runner,
+   and linter directives (`oxlint-disable`, `eslint-disable`, `@ts-expect-error`, `@__PURE__`,
+   `@vitest-environment`, etc.) and shebangs (`#!`) are permitted. Document non-obvious
+   architectural, accessibility, focus, or CSS-layering invariants in `docs/adr/`.
 
 ## Repository Layout
 

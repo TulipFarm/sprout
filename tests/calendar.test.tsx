@@ -11,7 +11,6 @@ import * as sprout from '../packages/sprout/src/index.js';
 const today = new Date(2026, 9, 12);
 const october = new Date(2026, 9, 1);
 
-/** Every opening tag of a day button, keyed by its day of month. */
 function dayButtons(html: string) {
   const buttons = new Map<number, string>();
   for (const match of html.matchAll(/<button[^>]*data-slot="calendar-day-button"[^>]*>(\d+)/g)) {
@@ -57,7 +56,6 @@ describe('Calendar', () => {
       'sprout-button-variant-ghost',
     );
 
-    // October 2026 starts on a Thursday, so September 27–30 show as outside days.
     expect(cells(html).filter(cell => cell.includes('data-outside="true"'))).toHaveLength(4);
     expect(cells(html).find(cell => cell.includes('data-outside="true"'))).toContain('sprout-calendar-outside');
     expect(weekdays(html)[0]).toBe('Sunday');
@@ -115,7 +113,6 @@ describe('Calendar', () => {
     const days = dayButtons(html);
     expect(days.get(13)).toContain('data-selected-single="true"');
     expect(days.get(15)).toContain('data-selected-single="true"');
-    // October 17 and 18, 2026 are a Saturday and Sunday.
     expect(days.get(17)).toMatch(/ disabled=""/);
     expect(days.get(18)).toMatch(/ disabled=""/);
     expect(days.get(16)).not.toMatch(/ disabled=""/);

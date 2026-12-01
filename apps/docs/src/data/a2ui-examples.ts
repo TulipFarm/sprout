@@ -1,6 +1,5 @@
 const version = '1.0';
 
-/** Builds the A2UI 1.0 messages for one surface in `sprout/basic@2`. */
 export function surfaceMessages(
   surfaceId: string,
   components: Record<string, unknown>[],
@@ -183,7 +182,6 @@ export const reportExample = surfaceMessages(
   { apps },
 );
 
-/** A short form: the button sends the values once the checks pass. */
 export const formExample = surfaceMessages(
   'alert',
   [
@@ -281,14 +279,12 @@ export const formExample = surfaceMessages(
   { name: '', email: '', threshold: 90, channels: ['email'], start: '', pause: false },
 );
 
-/** The memory reply cut off mid-stream: the chart and its data have not arrived yet. */
 export const streamingExample = surfaceMessages('memory', [
   { id: 'root', component: 'Column', children: ['summary', 'used', 'chart'] },
   { id: 'summary', component: 'Text', text: 'You are using **11.2 GB** of 16 GB. Chrome uses the most.' },
   { id: 'used', component: 'Metric', label: 'Memory used', value: '11.2 GB' },
 ]);
 
-/** A reply with one broken part: the rest still shows. */
 export const brokenExample = surfaceMessages('broken', [
   { id: 'root', component: 'Column', children: ['ok', 'bad'] },
   { id: 'ok', component: 'Text', text: 'This part is fine. The next one names a component the catalog does not have.' },

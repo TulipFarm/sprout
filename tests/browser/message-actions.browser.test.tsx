@@ -59,7 +59,6 @@ function colorOf(token: string) {
   return value;
 }
 
-/** Captures clipboard writes so copy works without permission prompts. */
 function stubClipboard() {
   const written: string[] = [];
   Object.defineProperty(navigator, 'clipboard', {

@@ -33,7 +33,6 @@ function Title({ next, animate, width }: { next: string; animate?: boolean; widt
 const root = () => document.querySelector<HTMLElement>('[data-slot="typed-text"]')!;
 const visible = () => root().querySelector('[aria-hidden="true"]')!;
 
-/** Records every visible string until the test reads it. */
 function recordFrames() {
   const frames: string[] = [];
   new MutationObserver(() => frames.push(visible().textContent ?? '')).observe(visible(), {

@@ -73,7 +73,6 @@ describe('MessageResponse', () => {
     expect(html).toContain('data-language="text"');
     expect(html).toMatch(/aria-label="sql code"/i);
     expect(html).toContain('plain words');
-    // The fence's trailing newline is stripped, so there is one line number.
     expect(html).toMatch(/sprout-code-block-gutter"[^>]*>1<\/pre>/);
   });
 

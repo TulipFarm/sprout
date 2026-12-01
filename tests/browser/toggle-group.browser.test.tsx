@@ -139,7 +139,6 @@ describe('ToggleGroup in a real browser', () => {
         expect(item.fontSize).toBe(size === 'sm' ? '12px' : '14px');
       }
     expect(css('Bold').minWidth).toBe('32px');
-    // Cloud pads icon-only items 10px on each side of the 16px icon.
     expect(css('Bold').paddingLeft).toBe('10px');
     expect(getComputedStyle(el('Bold').querySelector('svg')!).width).toBe('16px');
     expect(el('Underline')).toBeDisabled();

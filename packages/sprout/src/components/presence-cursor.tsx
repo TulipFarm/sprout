@@ -2,23 +2,13 @@ import type { ComponentProps, CSSProperties, ReactNode } from 'react';
 import { cn } from '../internal/classes.js';
 
 export interface PresenceCursorProps extends Omit<ComponentProps<'div'>, 'children' | 'color'> {
-  /** The person's name or email. Shown in the tag, or read out with an avatar. */
   name: string;
-  /** Left offset of the arrow tip in px, from the positioned parent. */
   x: number;
-  /** Top offset of the arrow tip in px, from the positioned parent. */
   y: number;
-  /** Any CSS color. White text sits on it, so keep 4.5:1 contrast. */
   color: string;
-  /** Shows this, such as an `Avatar`, next to the arrow instead of the name tag. */
   avatar?: ReactNode;
 }
 
-/**
- * Another person's pointer on a shared surface, with a name tag or an avatar.
- * Put it in a parent with `position: relative`. It ignores pointer events and
- * glides between positions unless reduced motion is requested.
- */
 export function PresenceCursor({ name, x, y, color, avatar, className, style, ...props }: PresenceCursorProps) {
   return (
     <div

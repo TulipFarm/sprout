@@ -23,23 +23,13 @@ type Invalid = boolean | 'true' | 'false' | 'grammar' | 'spelling';
 const isInvalid = (value: Invalid | undefined) => value === true || value === 'true';
 
 export interface InputOTPProps extends Omit<OTPField.Root.Props, 'length' | 'aria-invalid' | 'children' | 'size'> {
-  /** Number of character slots. Matches the slot indexes you render. */
   maxLength: number;
-  /** Square slots: `sm` is 28px, `md` is 32px (`--sprout-control-height`), and `lg` is 36px. */
   size?: InputOTPSize | null;
-  /** Called with the new code on every edit, paste, or autofill. */
   onChange?: ((value: string) => void) | undefined;
-  /** Marks every slot invalid and draws the danger ring on its group. */
   'aria-invalid'?: Invalid | undefined;
   children?: ReactNode;
 }
 
-/**
- * A one-time code field on Base UI `OTPField`. Each slot is a real input, so
- * typing, paste, autofill (`autoComplete="one-time-code"`), arrow keys, Home,
- * End, Backspace, and Delete all work. `aria-label` names the whole code and
- * its first slot; later slots are announced as "Character 2 of 6".
- */
 export function InputOTP({
   maxLength,
   size,
@@ -86,21 +76,15 @@ export function InputOTP({
 
 export type InputOTPGroupProps = ComponentProps<'div'>;
 
-/** Joins adjacent slots into one bordered segment. */
 export function InputOTPGroup({ className, ...props }: InputOTPGroupProps) {
   return <div data-slot="input-otp-group" {...props} className={cn('sprout-input-otp-group', className)} />;
 }
 
 export interface InputOTPSlotProps extends Omit<OTPField.Input.Props, 'aria-invalid'> {
-  /** Zero-based position of this slot in the code. */
   index: number;
   'aria-invalid'?: Invalid | undefined;
 }
 
-/**
- * One character of the code. Render slots in index order; Base UI tracks
- * focus and value by their DOM order.
- */
 export function InputOTPSlot({
   index,
   className,
@@ -127,7 +111,6 @@ export function InputOTPSlot({
 
 export type InputOTPSeparatorProps = ComponentProps<typeof OTPField.Separator>;
 
-/** A dash between slot groups, such as `123–456`. */
 export function InputOTPSeparator({ className, children, ...props }: InputOTPSeparatorProps) {
   return (
     <OTPField.Separator

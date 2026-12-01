@@ -1,10 +1,8 @@
 import { useLayoutEffect, useRef, useState, type ComponentProps } from 'react';
 import { cn } from '../internal/classes.js';
 
-/** Milliseconds per character while typing. */
 export const typedTextCharacterDuration = 25;
 
-/** The longest a change takes to type, however long the text. */
 export const typedTextMaxDuration = 800;
 
 let segmenter: Intl.Segmenter | undefined;
@@ -15,17 +13,10 @@ function graphemes(text: string) {
 }
 
 export interface TypedTextProps extends Omit<ComponentProps<'span'>, 'children'> {
-  /** The full text. A change types the new text in; the first render shows it at once. */
   text: string;
-  /** Set `false` to show changes at once, such as a title someone renamed by hand. */
   animate?: boolean | undefined;
 }
 
-/**
- * Text that types itself in when it changes, such as a chat title an agent
- * renamed. Screen readers get the full text at once; reduced motion skips
- * the typing.
- */
 export function TypedText({ text, animate = true, className, ...rest }: TypedTextProps) {
   const previous = useRef(text);
   const [visible, setVisible] = useState(text);

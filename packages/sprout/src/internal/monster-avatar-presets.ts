@@ -21,7 +21,6 @@ type Row = [
   MonsterPattern?,
 ];
 
-// name, body, color, ears, eyes, mouth, hat, item, pattern (fur for fluffy bodies, else by name)
 const rows: Row[] = [
   ['Marketing', 'blob', 'blue', 'cat', 'round', 'grin', 'none', 'megaphone'],
   ['Growth', 'fluffy', 'purple', 'none', 'shades', 'smile', 'none', 'laptop'],

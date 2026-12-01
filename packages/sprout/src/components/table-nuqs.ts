@@ -22,17 +22,10 @@ const isFilters = (value: unknown): ColumnFiltersState | null =>
     : null;
 
 export interface TableUrlStateOptions {
-  /** Prefixes every query key, for pages with more than one Table. */
   prefix?: string;
-  /** Page size used when the URL has none. */
   pageSize?: number;
 }
 
-/**
- * Keeps a Table's View state (sort, filters, search, grouping, page) in the
- * URL with nuqs, so a shared link opens the same view. Spread the result into
- * `<Table {...useTableUrlState()} />`. Needs a nuqs adapter higher in the tree.
- */
 export function useTableUrlState({ prefix = '', pageSize = 10 }: TableUrlStateOptions = {}) {
   const [query, setQuery] = useQueryStates(
     {

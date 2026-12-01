@@ -48,7 +48,6 @@ function colorOf(token: string) {
   return value;
 }
 
-/** Counts painted canvas pixels and the share that are light. */
 function ink(canvas: HTMLCanvasElement) {
   const { data } = canvas.getContext('2d')!.getImageData(0, 0, canvas.width, canvas.height);
   let painted = 0;
@@ -73,7 +72,6 @@ describe('Spinner in a real browser', () => {
   });
 
   it('every size keeps its footprint in buttons and shrinks in badges', async () => {
-    // A rotating square has a larger bounding box, so measure it at rest.
     await emulate({ reducedMotion: true });
     const screen = await render(<Gallery />);
     expect(size(screen.getByTestId('sm').element())).toEqual([12, 12]);

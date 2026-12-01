@@ -87,7 +87,6 @@ const form = [
 ];
 const formData = { name: '', notify: false, plan: ['free'], when: '' };
 
-// Recharts draws nothing until its box is measured, and jsdom measures 0.
 beforeEach(() => {
   vi.stubGlobal(
     'ResizeObserver',

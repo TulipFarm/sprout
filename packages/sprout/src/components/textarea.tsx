@@ -9,20 +9,9 @@ export const textareaVariantNames = ['default', 'embedded'] as const;
 export type TextareaVariant = (typeof textareaVariantNames)[number];
 
 export interface TextareaProps extends ComponentProps<'textarea'> {
-  /**
-   * `default` draws its own border, fill, and focus ring. `embedded` drops
-   * them so a surrounding group, such as a message composer, draws them.
-   */
   variant?: TextareaVariant | null;
 }
 
-/**
- * A multi-line text field on a native `textarea`. It takes every textarea
- * prop, such as `value`, `rows`, `maxLength`, `readOnly`, and `ref`. It grows
- * with its content from a 96px floor, or from `rows` lines when that is
- * taller. Inside a Sprout `Field` it gets its id, description, and invalid,
- * required, and disabled states from `useFieldControl`.
- */
 export function Textarea({ variant, rows, className, style, ...rest }: TextareaProps) {
   const props = useFieldControl(rest);
   const kind = variant ?? 'default';

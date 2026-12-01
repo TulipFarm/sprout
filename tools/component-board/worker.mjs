@@ -236,7 +236,6 @@ export async function runJob(
       await log.close();
     }
   }
-  // Parallel workers can briefly leave main uncompilable; let them settle.
   async function validateDirect() {
     for (let attempt = 1; ; attempt++) {
       try {

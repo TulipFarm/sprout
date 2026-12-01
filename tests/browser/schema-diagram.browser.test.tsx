@@ -101,7 +101,6 @@ const flow = () => document.querySelector<HTMLElement>('[data-slot="schema-diagr
 const transform = () => document.querySelector<HTMLElement>('.react-flow__viewport')!.style.transform;
 const zoom = () => Number(/scale\(([\d.]+)\)/.exec(transform())?.[1]);
 
-/** Waits for xyflow to measure the cards and run its first fit. */
 async function ready() {
   await expect.poll(() => document.querySelectorAll('[data-slot="schema-table"]').length).toBe(tables.length);
   await expect.poll(() => getComputedStyle(document.querySelector('.react-flow__node')!).visibility).toBe('visible');

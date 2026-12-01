@@ -19,7 +19,6 @@ function Example({ title, description, children }: { title: string; description:
 
 type StateName = 'unchecked' | 'checked' | 'disabled' | 'disabled-checked' | 'invalid' | 'invalid-checked';
 
-/* One size and one look. Each state uses a label Cloud shows in that state. */
 const states: {
   name: StateName;
   title: string;

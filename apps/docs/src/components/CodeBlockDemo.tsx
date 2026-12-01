@@ -34,8 +34,6 @@ function Frame({
   );
 }
 
-/* Playground ---------------------------------------------------------------- */
-
 type Sample = {
   label: string;
   language: string;
@@ -180,7 +178,6 @@ CMD ["pnpm", "start"]`,
 type SampleKey = keyof typeof samples;
 type Clipboard = 'works' | 'blocked';
 
-/** Swaps the browser clipboard for one that rejects, so the error state can be tried. */
 function useBlockedClipboard(blocked: boolean) {
   useEffect(() => {
     if (!blocked) return;
@@ -265,8 +262,6 @@ export function CodeBlockPlayground() {
   );
 }
 
-/* Variants ------------------------------------------------------------------ */
-
 export function CodeBlockVariants() {
   return (
     <div className="code-demo-split">
@@ -287,11 +282,8 @@ export function CodeBlockVariants() {
   );
 }
 
-/* Chat response (message-response) ------------------------------------------ */
-
 type Part = { kind: 'text'; text: string } | { kind: 'code'; code: string; language: string };
 
-/** A tiny fence splitter standing in for a Markdown renderer's `pre` override. */
 function splitFences(markdown: string): Part[] {
   const parts: Part[] = [];
   const fence = /```([\w-]*)\n([\s\S]*?)\n```/g;
@@ -350,8 +342,6 @@ export function CodeBlockChatResponse() {
   );
 }
 
-/* Canvas code result (canvas-items) ----------------------------------------- */
-
 const pipeline = Array.from(
   { length: 28 },
   (_, index) =>
@@ -377,8 +367,6 @@ export function CodeBlockCanvas() {
     </Frame>
   );
 }
-
-/* Workflow code step (workflow-draft-details) ------------------------------- */
 
 const steps = [
   {
@@ -424,8 +412,6 @@ export function CodeBlockWorkflowStep() {
   );
 }
 
-/* Internal playground data --------------------------------------------------- */
-
 export function CodeBlockPlainText() {
   return (
     <Frame
@@ -437,8 +423,6 @@ export function CodeBlockPlainText() {
     </Frame>
   );
 }
-
-/* File explorer (soul-explorer) ---------------------------------------------- */
 
 const files = [
   {
@@ -490,8 +474,6 @@ export function CodeBlockFileExplorer() {
     </Frame>
   );
 }
-
-/* Webhook setup (webhook-setup) ---------------------------------------------- */
 
 const webhookUrl = 'https://hooks.tulipfarm.app/w/wf_8k2m4qz7/run';
 

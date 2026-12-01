@@ -7,26 +7,19 @@ import { BrandStack, type BrandStackItem } from './brand-icon.js';
 
 export interface PromptListItem {
   id: string;
-  /** One line. Long labels are cut with an ellipsis and shown in full on hover. */
   label: string;
-  /** A 16px icon shown before the label. */
   icon: ReactNode;
-  /** Apps the prompt uses, shown as overlapping tiles with tooltips. */
   brands?: readonly BrandStackItem[] | undefined;
 }
 
 export interface PromptListProps extends Omit<ComponentProps<'section'>, 'title' | 'children' | 'onSelect'> {
-  /** Names the list. Shown as a small heading unless `showTitle` is false. */
   title: string;
-  /** Hide the heading but keep `title` as the list's accessible name. */
   showTitle?: boolean | undefined;
   items: readonly PromptListItem[];
   onSelect: (id: string) => void;
-  /** Locks every row, for example while a message is sending. */
   disabled?: boolean | undefined;
 }
 
-/** A titled list of one-line prompts. Choosing a row calls `onSelect` with its id. */
 export function PromptList({
   title,
   showTitle = true,

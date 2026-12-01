@@ -52,7 +52,6 @@ function Example({ title, description, children }: { title: string; description:
   );
 }
 
-/** Moves each sample cursor to a new spot every 1.6s. Percent of the board. */
 function useWander(paused: boolean) {
   const [spots, setSpots] = useState(people.map(({ x, y }) => ({ x, y })));
   useEffect(() => {

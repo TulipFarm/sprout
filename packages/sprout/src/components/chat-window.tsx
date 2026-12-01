@@ -23,7 +23,6 @@ import { Tooltip, TooltipContent, TooltipTrigger } from './tooltip.js';
 export const chatWindowLayoutNames = ['drawer', 'page', 'window'] as const;
 export const chatWindowCornerNames = ['bottom-right', 'bottom-left', 'top-right', 'top-left'] as const;
 
-/** `window` floats in a corner, `drawer` fills one side, `page` covers the viewport. */
 export type ChatWindowLayout = (typeof chatWindowLayoutNames)[number];
 export type ChatWindowCorner = (typeof chatWindowCornerNames)[number];
 
@@ -43,24 +42,12 @@ function useChatWindow(part: string) {
 }
 
 export interface ChatWindowProps extends Omit<DialogPrimitive.Root.Props, 'modal' | 'disablePointerDismissal'> {
-  /** The controlled layout. */
   layout?: ChatWindowLayout;
-  /** The layout of an uncontrolled window. Defaults to `"window"`. */
   defaultLayout?: ChatWindowLayout;
-  /**
-   * Called when someone picks a layout. To open a full chat route instead of
-   * covering the page, navigate here for `"page"` and leave `layout` as it is.
-   */
   onLayoutChange?: (layout: ChatWindowLayout) => void;
-  /** The corner the launcher and window sit in. A drawer fills that side. Defaults to `"bottom-right"`. */
   corner?: ChatWindowCorner;
 }
 
-/**
- * A chat that floats over the page without blocking it. The page stays usable
- * while the window is open, and clicking the page does not close it. Escape,
- * Minimize, and the close button tuck it back into its launcher.
- */
 export function ChatWindow({
   layout: controlledLayout,
   defaultLayout = 'window',
@@ -109,17 +96,12 @@ export function ChatWindow({
 
 export type ChatWindowTriggerProps = DialogPrimitive.Trigger.Props;
 
-/** Opens the window from any control. It is hidden while the window is open. */
 export function ChatWindowTrigger(props: ChatWindowTriggerProps) {
   return <DialogPrimitive.Trigger data-slot="chat-window-trigger" {...props} />;
 }
 
 export type ChatWindowLauncherProps = DialogPrimitive.Trigger.Props;
 
-/**
- * A pill pinned to the window's corner. It opens the window and comes back
- * when the window is minimized or closed. Put an avatar and a short label in it.
- */
 export function ChatWindowLauncher({ className, render, ...props }: ChatWindowLauncherProps) {
   const { corner } = useChatWindow('ChatWindowLauncher');
   return (
@@ -134,18 +116,10 @@ export function ChatWindowLauncher({ className, render, ...props }: ChatWindowLa
 }
 
 export interface ChatWindowContentProps extends DialogPrimitive.Popup.Props {
-  /** Keeps the chat in the DOM while minimized, so drafts and scroll survive. Defaults to `true`. */
   keepMounted?: boolean;
-  /** Where the portal renders. Defaults to `document.body`. */
   container?: DialogPrimitive.Portal.Props['container'];
 }
 
-/**
- * The window itself. It renders its own portal, so place it directly inside
- * `ChatWindow`. When it opens, focus goes to the window itself, so the
- * composer shows no focus ring until someone clicks or tabs into it. Pass
- * `initialFocus` to focus something else.
- */
 export function ChatWindowContent({
   keepMounted = true,
   container,
@@ -203,27 +177,16 @@ function part(slot: PartSlot, base: string) {
   };
 }
 
-/** The top bar: title on the start side, `ChatWindowActions` on the end. */
 export const ChatWindowHeader = part('chat-window-header', 'sprout-chat-window-header');
 
-/** A row of header buttons pushed to the end of the header. */
 export const ChatWindowActions = part('chat-window-actions', 'sprout-chat-window-actions');
 
-/**
- * The middle that fills the space between header and footer. Put a
- * `MessageScroller` in it, or any content that scrolls on its own.
- */
 export const ChatWindowBody = part('chat-window-body', 'sprout-chat-window-body');
 
-/** The bottom edge, usually a `ChatInput`. In `page` layout it keeps a readable width. */
 export const ChatWindowFooter = part('chat-window-footer', 'sprout-chat-window-footer');
 
 export type ChatWindowTitleProps = DialogPrimitive.Title.Props;
 
-/**
- * Names the window. It renders an `h2`. Inside a breadcrumb, pass
- * `render={<span />}` and wrap only the current page.
- */
 export function ChatWindowTitle({ className, ...props }: ChatWindowTitleProps) {
   return (
     <DialogPrimitive.Title
@@ -235,11 +198,9 @@ export function ChatWindowTitle({ className, ...props }: ChatWindowTitleProps) {
 }
 
 export interface ChatWindowCloseProps extends Omit<DialogPrimitive.Close.Props, 'children'> {
-  /** Accessible name and tooltip. Defaults to `"Close"`. */
   label?: string;
 }
 
-/** A ghost icon button that tucks the window back into its launcher. */
 export function ChatWindowClose({ label = 'Close', render, ...props }: ChatWindowCloseProps) {
   return (
     <Tooltip>
@@ -285,20 +246,12 @@ const defaultLabels: ChatWindowLayoutMenuLabels = {
 };
 
 export interface ChatWindowLayoutMenuProps {
-  /** The layouts to offer, in this order. Defaults to drawer, page, then window. */
   layouts?: readonly ChatWindowLayout[];
-  /** Adds Minimize under the layouts. Defaults to `true`. */
   showMinimize?: boolean;
-  /** Override any label, for example to translate them. */
   labels?: Partial<ChatWindowLayoutMenuLabels>;
   className?: string;
 }
 
-/**
- * An icon button showing the current layout. Its menu switches between the
- * layouts and minimizes the window. Window and Side drawer are hidden below
- * 640px, where every layout fills the screen.
- */
 export function ChatWindowLayoutMenu({
   layouts = chatWindowLayoutNames,
   showMinimize = true,
@@ -307,8 +260,6 @@ export function ChatWindowLayoutMenu({
 }: ChatWindowLayoutMenuProps) {
   const { layout, setLayout, close } = useChatWindow('ChatWindowLayoutMenu');
   const labels = { ...defaultLabels, ...labelOverrides };
-  // Minimize waits for the menu to finish closing, so focus is back inside the
-  // window and the window can hand it to the launcher.
   const minimizing = useRef(false);
   return (
     <DropdownMenu

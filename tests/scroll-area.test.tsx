@@ -65,7 +65,6 @@ describe('ScrollArea', () => {
     );
     expect(html).toContain('role="region"');
     expect(html).toContain('aria-label="Bulb plantings"');
-    // Cloud's Table overrides the root slot to table-container.
     expect(html).toMatch(/<div role="presentation"[^>]*data-slot="table-container"/);
     expect(html).toContain('data-slot="scroll-area-viewport"');
   });

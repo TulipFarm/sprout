@@ -4,11 +4,8 @@ import { useLayoutEffect, useRef, type ComponentProps, type ReactNode } from 're
 import { cn } from '../internal/classes.js';
 
 export interface SelectionSlotProps extends Omit<ComponentProps<'div'>, 'children'> {
-  /** Shows `selection` in place of `children`. */
   active: boolean;
-  /** The toolbar for the current selection, such as a count and bulk actions. */
   selection: ReactNode;
-  /** The tools shown while nothing is selected, such as search and filters. */
   children: ReactNode;
 }
 
@@ -26,14 +23,6 @@ function lost() {
   return !current || current === document.body;
 }
 
-/**
- * Swaps a toolbar for a selection toolbar in the same place. Both share one
- * grid cell, so the row keeps the height of the taller one and nothing below
- * it moves. The hidden tools stay mounted, so their state survives, but are
- * inert. Focus moves into the selection when it came from the hidden tools,
- * and returns to where it was when the selection closes. If that element is
- * gone, focus that was in the selection goes to the first tool.
- */
 export function SelectionSlot({ active, selection, children, className, ...props }: SelectionSlotProps) {
   const tools = useRef<HTMLDivElement>(null);
   const selected = useRef<HTMLDivElement>(null);
@@ -75,7 +64,6 @@ export function SelectionSlot({ active, selection, children, className, ...props
           ref={selected}
           onFocus={() => (inside.current = true)}
           onBlur={event => {
-            // A null target means focus was dropped, as when the focused button is disabled.
             const next = event.relatedTarget;
             if (next && !event.currentTarget.contains(next)) inside.current = false;
           }}

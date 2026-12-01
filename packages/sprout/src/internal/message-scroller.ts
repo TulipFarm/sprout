@@ -1,7 +1,3 @@
-// The scroll engine behind MessageScroller: follows new output, pins a new
-// turn under the top edge, keeps the reader's place when older messages are
-// prepended, and reports which edges can still be scrolled to.
-
 export type MessageScrollerDefaultScrollPosition = 'start' | 'end' | 'last-anchor';
 export type MessageScrollerScrollAlign = 'start' | 'center' | 'end' | 'nearest';
 
@@ -174,8 +170,6 @@ export class MessageScrollerController {
     this.options = next;
   }
 
-  // Elements
-
   setRoot = (element: HTMLElement | null) => {
     this.root = element;
     if (element) this.applyAttributes(this.stateStore.getSnapshot());
@@ -212,8 +206,6 @@ export class MessageScrollerController {
       this.scheduleVisibility();
     }
   };
-
-  // Public scrolling
 
   scrollToStart = ({ behavior = 'auto' }: MessageScrollerScrollOptions = {}) => {
     if (!this.viewport) return false;
@@ -253,8 +245,6 @@ export class MessageScrollerController {
     }
     return false;
   };
-
-  // Events from the parts
 
   userScrollIntent = () => {
     if (this.mode !== 'free-scrolling') {
@@ -296,8 +286,6 @@ export class MessageScrollerController {
     this.applyContentChange(items, added, previousCount, previousFirst);
     this.captureFirstVisible();
   };
-
-  // Mount and option changes
 
   applyDefaultOrSettle = () => {
     if (!this.applyDefault() && this.itemCount === 0) this.pendingDefaultStore.setSnapshot(false);
@@ -359,8 +347,6 @@ export class MessageScrollerController {
     this.observer = null;
   };
 
-  // Internals
-
   private markDefaultApplied() {
     this.defaultApplied = true;
     this.pendingDefaultStore.setSnapshot(false);
@@ -384,7 +370,6 @@ export class MessageScrollerController {
       this.restorePrepend();
       return;
     }
-    // Diff by identity, not count: trailing non-message content can leave as messages arrive.
     const addedAnchors = added.filter(item => isAnchor(item));
     const [anchor] = addedAnchors;
     if (anchor) {
@@ -453,7 +438,6 @@ export class MessageScrollerController {
     return true;
   }
 
-  /** Off-screen items report a 10rem estimate under `content-visibility: auto`; lay out `from` and every later item at real size while measuring. */
   private measuringFrom<T>(from: HTMLElement, measure: () => T): T {
     const items = this.content ? itemsOf(this.content, this.spacer) : [];
     const later = items.slice(Math.max(0, items.indexOf(from)));

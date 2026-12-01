@@ -5,21 +5,12 @@ import { stateClassName } from '../internal/classes.js';
 
 export type HoverCardProps = PreviewCardPrimitive.Root.Props;
 
-/**
- * A card that previews what a link points to. It opens when the link is
- * hovered or keyboard-focused and closes on Escape, blur, or pointer leave.
- */
 export function HoverCard(props: HoverCardProps) {
   return <PreviewCardPrimitive.Root data-slot="hover-card" {...props} />;
 }
 
 export type HoverCardTriggerProps = PreviewCardPrimitive.Trigger.Props;
 
-/**
- * The link that opens the card. It renders an `a` by default; pass your own
- * link or router link through `render`. Takes `delay` (600ms) and
- * `closeDelay` (300ms).
- */
 export function HoverCardTrigger({ className, ...props }: HoverCardTriggerProps) {
   return (
     <PreviewCardPrimitive.Trigger
@@ -44,16 +35,10 @@ type PositionerProps = Pick<
 >;
 
 export interface HoverCardContentProps extends PreviewCardPrimitive.Popup.Props, PositionerProps {
-  /** Keep the card in the DOM while closed. */
   keepMounted?: PreviewCardPrimitive.Portal.Props['keepMounted'];
-  /** Where the portal renders. Defaults to `document.body`. */
   container?: PreviewCardPrimitive.Portal.Props['container'];
 }
 
-/**
- * The 16rem floating card. It renders its own portal and positioner, so place
- * it directly inside `HoverCard`.
- */
 export function HoverCardContent({
   side = 'bottom',
   sideOffset = 4,

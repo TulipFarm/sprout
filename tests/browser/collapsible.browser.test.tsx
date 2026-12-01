@@ -15,7 +15,6 @@ const Chevron = (props: { 'data-direction'?: string }) => (
   </svg>
 );
 
-/** The rotation of `node` in whole degrees. */
 function rotation(node: Element) {
   const value = getComputedStyle(node).transform;
   if (value === 'none') return 0;
@@ -54,7 +53,6 @@ function Gallery() {
   );
 }
 
-/** Tabs from the top of the page, whatever the previous test left focused. */
 async function tabFromStart() {
   const start = document.createElement('button');
   document.body.prepend(start);

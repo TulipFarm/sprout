@@ -132,7 +132,6 @@ describe('Questionnaire in the DOM', () => {
     fireEvent.click(button('Submit'));
     expect(onSubmit).toHaveBeenCalledOnce();
 
-    // Skip on the last item submits on the next microtask.
     fireEvent.click(button('Skip'));
     await act(async () => {});
     expect(onSubmit).toHaveBeenCalledTimes(2);
@@ -145,7 +144,6 @@ describe('Questionnaire in the DOM', () => {
     fireEvent.submit(form());
     expect(onSubmit).not.toHaveBeenCalled();
     expect(activeName()).toBe('crop');
-    // Submitting again on the invalid item focuses it in place.
     fireEvent.submit(form());
     expect(document.activeElement).toBe(choice('tulip'));
   });
@@ -183,22 +181,17 @@ describe('Questionnaire in the DOM', () => {
     const onSubmit = vi.fn((event: React.FormEvent) => event.preventDefault());
     render(<Survey onSubmit={onSubmit} shortcuts="letters" />);
     const crop = item('crop');
-    // ArrowRight on an unanswered item does nothing.
     fireEvent.keyDown(crop, { key: 'ArrowRight' });
     expect(activeName()).toBe('crop');
-    // Arrow down from the fieldset focuses and picks the first choice.
     fireEvent.keyDown(crop, { key: 'ArrowDown' });
     expect(document.activeElement).toBe(choice('tulip'));
     expect(choice('tulip').checked).toBe(true);
-    // Letter shortcut picks the second enabled choice.
     fireEvent.keyDown(crop, { key: 'b' });
     expect(choice('lily').checked).toBe(true);
     fireEvent.keyDown(crop, { key: 'b', repeat: true });
     fireEvent.keyDown(crop, { key: 'z' });
-    // Enter on a checked choice advances.
     fireEvent.keyDown(choice('lily'), { key: 'Enter' });
     expect(activeName()).toBe('beds');
-    // Enter on a non-answer does nothing.
     fireEvent.keyDown(item('beds'), { key: 'Enter' });
     fireEvent.keyDown(item('beds'), { key: 'ArrowLeft' });
     expect(activeName()).toBe('crop');
@@ -212,13 +205,10 @@ describe('Questionnaire in the DOM', () => {
       ctrlKey: true,
       repeat: true,
     });
-    // Modified keys and composition are ignored.
     fireEvent.keyDown(item('note'), { key: 'a', altKey: true });
     fireEvent.keyDown(item('note'), { key: 'a', keyCode: 229 });
-    // Text entry swallows letter shortcuts.
     const note = screen.getByLabelText('Note');
     fireEvent.keyDown(note, { key: 'a' });
-    // Arrow keys on an empty text input move focus between answers.
     fireEvent.keyDown(note, { key: 'ArrowUp' });
     fireEvent.change(note, { target: { value: 'done' } });
     fireEvent.keyDown(note, { key: 'ArrowUp' });
@@ -231,7 +221,6 @@ describe('Questionnaire in the DOM', () => {
     const tulip = choice('tulip');
     fireEvent.keyDown(item('crop'), { key: 'ArrowUp' });
     expect(document.activeElement).toBe(choice('lily'));
-    // Radio to radio is left to the browser.
     fireEvent.keyDown(tulip, { key: 'ArrowDown' });
     fireEvent.keyDown(tulip, { key: 'ArrowLeft' });
     fireEvent.keyDown(item('crop'), { key: '1' });

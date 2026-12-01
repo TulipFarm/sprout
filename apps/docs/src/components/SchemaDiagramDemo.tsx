@@ -41,8 +41,6 @@ function Frame({
   );
 }
 
-/* Sample proposals shaped like the ones a TulipFarm chat assistant drafts. */
-
 const salesTables: SchemaTable[] = [
   {
     id: 'deals',
@@ -229,7 +227,6 @@ type Read = keyof typeof proposals | 'loading' | 'redacted' | 'error';
 
 const plural = (count: number, word: string) => `${count} ${count === 1 ? word : `${word}s`}`;
 
-/** The chat canvas composition: status badge, diagram, legend, and approval hint. */
 function ProposalCanvas({
   read,
   status,
@@ -435,7 +432,6 @@ const stateLinks: SchemaLink[] = [
   },
 ];
 
-/** The internal playground composition: a legend above a fixed-height frame. */
 export function SchemaDiagramStates() {
   return (
     <Frame

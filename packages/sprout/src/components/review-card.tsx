@@ -24,30 +24,16 @@ export type ReviewCardBadge = {
 };
 
 export interface ReviewCardProps extends Omit<ComponentProps<'section'>, 'title' | 'children'> {
-  /** A 14–16px icon shown in a tile before the title. */
   icon: ReactNode;
   title: string;
   badge: ReviewCardBadge;
-  /**
-   * A decided review. It folds to its header and footer, and folds again
-   * whenever `settled` turns true. People can still open it to read it.
-   */
   settled?: boolean | undefined;
-  /** Footer content that stays visible when folded, such as the outcome. */
   status?: ReactNode;
-  /** Decision buttons in the footer. Hidden while the card is folded. */
   actions?: ReactNode;
-  /** The review itself: text, `ReviewRows`, `ReviewSteps`, and controls. */
   children?: ReactNode;
-  /** Names the card, such as “Review row change”. Defaults to the title. */
   label?: string | undefined;
 }
 
-/**
- * A card that asks someone to review a proposed change before it happens:
- * an approval, a draft, or a table edit. The header opens and closes the
- * details; the footer holds the outcome and the decision buttons.
- */
 export function ReviewCard({
   icon,
   title,
@@ -113,18 +99,15 @@ export function ReviewCard({
 
 export type ReviewRowsProps = ComponentProps<'dl'>;
 
-/** A bordered list of labeled facts, such as Change, Table, and Trigger. */
 export function ReviewRows({ className, ...props }: ReviewRowsProps) {
   return <dl data-slot="review-rows" {...props} className={cn('sprout-review-rows', className)} />;
 }
 
 export interface ReviewRowProps extends Omit<ComponentProps<'div'>, 'children'> {
   label: string;
-  /** The value: text, badges, or a stacked new and current value. */
   children: ReactNode;
 }
 
-/** One fact: the label on the left and its value on the right. */
 export function ReviewRow({ label, children, className, ...props }: ReviewRowProps) {
   return (
     <div data-slot="review-row" {...props} className={cn('sprout-review-row', className)}>
@@ -137,12 +120,10 @@ export function ReviewRow({ label, children, className, ...props }: ReviewRowPro
 export type ReviewStep = { summary: ReactNode; detail?: ReactNode };
 
 export interface ReviewStepsProps extends Omit<ComponentProps<'div'>, 'title' | 'children'> {
-  /** Short heading, such as “3 steps”. */
   title: string;
   steps: readonly ReviewStep[];
 }
 
-/** A numbered list of what will happen, each with optional detail below. */
 export function ReviewSteps({ title, steps, className, ...props }: ReviewStepsProps) {
   return (
     <div data-slot="review-steps" {...props} className={cn('sprout-review-steps', className)}>
@@ -170,7 +151,6 @@ export interface ReviewValuesProps extends Omit<ComponentProps<'dl'>, 'children'
   values: readonly ReviewValue[];
 }
 
-/** Exact names and values in monospace, such as headers or written fields. */
 export function ReviewValues({ values, className, ...props }: ReviewValuesProps) {
   return (
     <dl data-slot="review-values" {...props} className={cn('sprout-review-values', className)}>

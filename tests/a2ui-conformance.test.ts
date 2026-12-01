@@ -25,7 +25,6 @@ const cases = (name: string): Case[] =>
 const basicId = 'https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json';
 const testingId = 'https://a2ui.org/specification/v1_0/testing_catalog.json';
 
-// The upstream testing catalog: a component that takes any dynamic value, and two functions.
 const testingParts = {
   components: {
     Text: defineComponent({ description: 'Text.', props: z.strictObject({ text: dynamicStringSchema }) }),
@@ -42,7 +41,6 @@ const testingParts = {
 };
 const testing = [defineCatalog({ id: testingId, ...testingParts }), defineCatalog({ id: basicId, ...testingParts })];
 
-// The parts of A2UI's basic catalog that the cases use.
 const label = dynamicStringSchema;
 const basic = defineCatalog({
   id: basicId,
@@ -113,8 +111,6 @@ const basic = defineCatalog({
   functions: basicFunctions,
 });
 
-// The cases check message shapes only. Sprout also resolves every component to
-// a catalog, with no fallback, so give surfaces without one the case's catalog.
 function withCatalog(data: unknown, catalogId: string) {
   const message = data as { createSurface?: Record<string, unknown> };
   if (!message?.createSurface || 'catalogId' in message.createSurface) return data;

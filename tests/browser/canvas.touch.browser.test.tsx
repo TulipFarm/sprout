@@ -27,7 +27,6 @@ const allTabs: CanvasTab[] = [
 
 let layouts = 0;
 
-/** A chat with the canvas beside it, sized like a page's main column. */
 function Playground({ width = '100%' }: { width?: number | string }) {
   const [open, setOpen] = useState(true);
   const [tabs, setTabs] = useState(allTabs);

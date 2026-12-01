@@ -42,23 +42,11 @@ type PositionerProps = Pick<
 >;
 
 export interface PopoverContentProps extends PopoverPrimitive.Popup.Props, PositionerProps {
-  /**
-   * `default` is an 18rem padded panel for text. `menu`, `picker`, and `panel`
-   * are unpadded hosts for search lists and forms. `work-list` caps the height
-   * for a header, a scrolling list, and a footer. `app-actions` is a padded
-   * 20rem panel that scrolls. `bud` is a fixed-height quick chat window.
-   */
   size?: PopoverContentSize;
-  /** Keep the content in the DOM while closed, for example to preserve chat state. */
   keepMounted?: PopoverPrimitive.Portal.Props['keepMounted'];
-  /** Where the portal renders. Defaults to `document.body`. */
   container?: PopoverPrimitive.Portal.Props['container'];
 }
 
-/**
- * The floating panel. It renders its own portal and positioner, so place it
- * directly inside `Popover`.
- */
 export function PopoverContent({
   align = 'center',
   alignOffset = 0,

@@ -7,7 +7,6 @@ import DocsSelect from './DocsSelect';
 import { Example, Row } from './dialog-demo-parts';
 import '../styles/calendar-demo.css';
 
-/* Sample data uses a fixed "today" so every reader sees the same month. */
 const today = new Date(2026, 9, 12);
 const october = new Date(2026, 9, 1);
 
@@ -43,10 +42,6 @@ function datesText(dates: Date[] | undefined) {
     .map(short)
     .join(', ');
 }
-
-/* ------------------------------------------------------------------ */
-/* Playground                                                          */
-/* ------------------------------------------------------------------ */
 
 type Mode = 'single' | 'range' | 'multiple';
 type Caption = 'label' | 'dropdown';
@@ -155,10 +150,6 @@ export function CalendarPlayground() {
   );
 }
 
-/* ------------------------------------------------------------------ */
-/* Selection modes (internal playground parity)                        */
-/* ------------------------------------------------------------------ */
-
 export function CalendarSelection() {
   const [date, setDate] = useState<Date | undefined>(today);
   const [range, setRange] = useState<DateRange | undefined>({
@@ -200,10 +191,6 @@ export function CalendarSelection() {
   );
 }
 
-/* ------------------------------------------------------------------ */
-/* Captions and navigation buttons                                     */
-/* ------------------------------------------------------------------ */
-
 export function CalendarCaptions() {
   const [ghost, setGhost] = useState<Date | undefined>(today);
   const [outline, setOutline] = useState<Date | undefined>(today);
@@ -229,10 +216,6 @@ export function CalendarCaptions() {
     </Example>
   );
 }
-
-/* ------------------------------------------------------------------ */
-/* Date picker in a popover (Cloud calendar page)                      */
-/* ------------------------------------------------------------------ */
 
 const monthTitle = (date: Date) => date.toLocaleDateString('en', { month: 'long', year: 'numeric' });
 const monthShort = (date: Date) => date.toLocaleDateString('en', { month: 'short', year: 'numeric' });
@@ -290,10 +273,6 @@ export function CalendarDatePicker() {
     </Example>
   );
 }
-
-/* ------------------------------------------------------------------ */
-/* Layout and custom days                                              */
-/* ------------------------------------------------------------------ */
 
 const eventCounts: Record<string, number> = {
   '2026-10-05': 2,

@@ -3,7 +3,6 @@ import type { InstallInfo } from './registry';
 export const managers = ['pnpm', 'npm', 'yarn', 'bun'] as const;
 export type Manager = (typeof managers)[number];
 
-/** One shell command per package manager, with its highlighted HTML. */
 export type CommandSet = Record<Manager, { text: string; html: string }>;
 
 const runner: Record<Manager, string> = {
