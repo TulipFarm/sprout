@@ -75,7 +75,7 @@ Send button: filled dark circle (light theme), filled white (dark theme), become
 - `packages/sprout/src/internal/brand-glyphs.ts` + `brand-icon.tsx` — add `gemini`, `mistral`, `meta`, `qwen`
   from `@lobehub/icons-static-svg` (same generator source as existing glyphs).
 - `apps/docs/src/data/nav.ts`, `HomePreview.tsx` tile, `tests/components.test.tsx` export lists,
-  `tools/component-board/inventory.mjs`, `skills/sprout/SKILL.md` + `references/components.md`.
+  `tools/component-board/inventory.ts`, `skills/sprout/SKILL.md` + `references/components.md`.
 - `RichTextEditorDemo.tsx` + `InputGroupDemo.tsx` composer demos → use `ChatInput` (delete duplicate code).
 - `docs/plans/chat-input.md` — copy of this plan (per AGENTS.md).
 

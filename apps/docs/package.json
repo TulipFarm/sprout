@@ -7,7 +7,7 @@
     "build": "pnpm registry && astro build",
     "typecheck": "astro check",
     "preview": "astro preview --host 127.0.0.1",
-    "registry": "node ../../tools/registry/build.mjs"
+    "registry": "node ../../tools/registry/build.ts"
   },
   "dependencies": {
     "@astrojs/react": "7.1.9",

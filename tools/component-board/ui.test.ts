@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { chromium, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { createBoardServer } from './server.mjs';
+import { createBoardServer } from './server.ts';
 
 test('live HTML board supports picking, review, filters, drag, feedback and mobile access', async t => {
   const dataDir = await mkdtemp(path.join(os.tmpdir(), 'sprout-board-ui-'));

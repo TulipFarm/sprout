@@ -1,6 +1,6 @@
 # shadcn registry CSS flattening and basename uniqueness
 
-Sprout publishes a shadcn-compatible component registry (`tools/registry/build.mjs`) served at `/r/<name>.json`. The shadcn CLI rewrites imports and merges CSS into a consumer's Tailwind stylesheet using heuristics that impose strict constraints on registry output.
+Sprout publishes a shadcn-compatible component registry (`tools/registry/build.ts`) served at `/r/<name>.json`. The shadcn CLI rewrites imports and merges CSS into a consumer's Tailwind stylesheet using heuristics that impose strict constraints on registry output.
 
 ## Invariants
 
@@ -12,4 +12,4 @@ Sprout publishes a shadcn-compatible component registry (`tools/registry/build.m
 ## Consequences
 
 - Component stylesheets authored for Sprout must avoid top-level at-rules with direct declarations and keep custom `@keyframes` inside `@layer`.
-- `tools/registry/build.test.mjs` verifies these invariants on every registry test run.
+- `tools/registry/build.test.ts` verifies these invariants on every registry test run.

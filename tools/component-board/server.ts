@@ -3,12 +3,12 @@ import { readFile, mkdir } from 'node:fs/promises';
 import { readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { Board, BoardError, maxPicked } from './board.mjs';
-import { buildInventory } from './inventory.mjs';
-import { createDispatcher } from './dispatcher.mjs';
-import { repositoryRoot, boardDataDir } from './check.mjs';
-import { writeJson } from './storage.mjs';
-import { withLock } from './lock.mjs';
+import { Board, BoardError, maxPicked } from './board.ts';
+import { buildInventory } from './inventory.ts';
+import { createDispatcher } from './dispatcher.ts';
+import { repositoryRoot, boardDataDir } from './check.ts';
+import { writeJson } from './storage.ts';
+import { withLock } from './lock.ts';
 
 const publicDirectory = path.join(path.dirname(fileURLToPath(import.meta.url)), 'public');
 const assets = new Map([

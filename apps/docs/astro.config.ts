@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
-import { docsOptimizedDeps } from './optimized-deps.mjs';
+import { docsOptimizedDeps } from './optimized-deps.ts';
 
 const cacheDir = process.argv.includes('dev') ? 'node_modules/.vite-dev' : undefined;
 

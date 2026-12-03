@@ -9,7 +9,7 @@ import { build } from 'esbuild';
 import { transform } from 'lightningcss';
 import postcss from 'postcss';
 import { registryItemSchema } from 'shadcn/schema';
-import { buildRegistry } from '../tools/registry/build.mjs';
+import { buildRegistry } from '../tools/registry/build.ts';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const artifacts = path.join(root, '.artifacts');
@@ -156,7 +156,7 @@ export const html = renderToString(
 );
 `,
   );
-  const bundle = path.join(full, 'smoke.mjs');
+  const bundle = path.join(full, 'smoke.ts');
   await build({
     entryPoints: [smoke],
     bundle: true,

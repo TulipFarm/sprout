@@ -3,9 +3,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { randomUUID, createHash } from 'node:crypto';
 import { setTimeout as sleep } from 'node:timers/promises';
-import { command, check } from './check.mjs';
-import { readJson, writeJson } from './storage.mjs';
-import { withLock } from './lock.mjs';
+import { command, check } from './check.ts';
+import { readJson, writeJson } from './storage.ts';
+import { withLock } from './lock.ts';
 
 const ignored = new Set([
   '.git',
@@ -60,7 +60,7 @@ Read existing Sprout code, package manifests, and user instructions before editi
 User permits expanding the previous Sidebar-only catalog for THIS picked component. Preserve all existing Sidebar functionality and demos.
 Do not implement unrelated component families. If extraction needs an unpicked public family or a user design decision, record a clear blocker rather than silently expanding scope.
 NEVER run test commands directly or start unattended dev servers. All typecheck/build/tests must use this shared one-at-a-time gate:
-node ${JSON.stringify(path.join(job.root, 'tools/component-board/check.mjs'))} <absolute-checkout-path> ${job.card.slug}
+node ${JSON.stringify(path.join(job.root, 'tools/component-board/check.ts'))} <absolute-checkout-path> ${job.card.slug}
 The gate runs typecheck, build, then only tests/${job.card.slug}.test.tsx and tests/browser/${job.card.slug}.browser.test.tsx, globally serialized across workers. Name your tests with exactly those paths so the gate and the board runner run them.
 Use Vitest browser-mode tests for light/dark/mobile, keyboard, and empty/loading/error states. Put coarse-pointer checks in tests/browser/${job.card.slug}.touch.browser.test.tsx and screenshot baselines in tests/browser/${job.card.slug}.visual.browser.test.tsx; CI checks them on Linux. Close every owned browser/server.
 Do not change tools/component-board, board state, locks, other jobs, or test tooling to bypass checks. Do not leak private source or data to third-party websites.

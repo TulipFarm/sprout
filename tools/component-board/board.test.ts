@@ -6,12 +6,12 @@ import { mkdtemp, mkdir, writeFile, readFile, rm, access, utimes, rename } from 
 import os from 'node:os';
 import path from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
-import { Board } from './board.mjs';
-import { createBoardServer } from './server.mjs';
-import { buildInventory } from './inventory.mjs';
-import { runJob, snapshot, buildPrompt, verifyCoverage } from './worker.mjs';
-import { readJson, writeJson } from './storage.mjs';
-import { withLock } from './lock.mjs';
+import { Board } from './board.ts';
+import { createBoardServer } from './server.ts';
+import { buildInventory } from './inventory.ts';
+import { runJob, snapshot, buildPrompt, verifyCoverage } from './worker.ts';
+import { readJson, writeJson } from './storage.ts';
+import { withLock } from './lock.ts';
 
 function inventory() {
   return {

@@ -15,7 +15,7 @@ test('sprout/no-comments bans comments, preserves directives and shebangs, and e
     await writeFile(ratchetFile, JSON.stringify({ 'src/ratcheted.ts': 1 }));
 
     const config = {
-      jsPlugins: [path.join(root, 'tools/lint/no-comments.mjs')],
+      jsPlugins: [path.join(root, 'tools/lint/no-comments.ts')],
       rules: {
         'sprout/no-comments': ['error', { ratchetFile, rootDir: directory }],
       },

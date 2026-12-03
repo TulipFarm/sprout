@@ -28,13 +28,13 @@
 
 ## Repository Layout
 
-| Path               | Purpose                                                               |
-| ------------------ | --------------------------------------------------------------------- |
-| `packages/sprout/` | `@tulipfarm/sprout` library source, styles, and unit/browser tests    |
-| `apps/`            | Docs site (`@sprout/docs`)                                            |
-| `tools/`           | Component board, bundle-size measurement, registry builder, stats     |
-| `tests/`           | Package install (`tests/install.mjs`) and registry verification tests |
-| `docs/`            | Component reference (`docs/components.md`) and guides                 |
+| Path               | Purpose                                                              |
+| ------------------ | -------------------------------------------------------------------- |
+| `packages/sprout/` | `@tulipfarm/sprout` library source, styles, and unit/browser tests   |
+| `apps/`            | Docs site (`@sprout/docs`)                                           |
+| `tools/`           | Component board, bundle-size measurement, registry builder, stats    |
+| `tests/`           | Package install (`tests/install.ts`) and registry verification tests |
+| `docs/`            | Component reference (`docs/components.md`) and guides                |
 
 ## Commands & Verification
 
