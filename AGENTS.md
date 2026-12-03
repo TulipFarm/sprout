@@ -10,7 +10,7 @@ Open-source (MIT) React 19 component library (`@tulipfarm/sprout`) built on Base
 2. **Design & terminology consistency:** read [DESIGN.md](DESIGN.md) and [GLOSSARY.md](GLOSSARY.md) before changing component APIs, tokens, or states.
 3. **Tree-shakable exports & CSS cascade:** every component ships its own subpath export (`@tulipfarm/sprout/<name>`) and optional per-component stylesheet. Never leak global body styles or break `styles.css` import ordering.
 4. **Accessibility & state completeness:** build on Base UI primitives; cover keyboard navigation, ARIA labels, focus management, and busy/blocked/invalid/empty/loading states.
-5. **Conventional Commits & automated releases:** `commitlint` enforces `feat:`, `fix:`, `docs:`, `chore:`; releases run via `pnpm release` (`release-it`). Never hand-edit `CHANGELOG.md`.
+5. **Conventional Commits & automated releases:** `commitlint` enforces `feat:`, `fix:`, `docs:`, `chore:`; releases run via `pnpm release` (`pnpm release:dry` for a dry run, `release-it`). Never hand-edit `CHANGELOG.md`.
 6. **Verify UI visually before updating tests:** inspect visual/interactive changes in `pnpm dev` or `pnpm board` before updating visual/browser snapshots.
 7. **No code comments:** `sprout/no-comments` in `.oxlintrc.json` (`tools/lint/comment-ratchet.json`) bans non-directive comments in JS/TS/JSX/TSX. Keep only compiler, bundler, test-runner, and linter directives (`oxlint-disable`, `@ts-expect-error`, `@__PURE__`, `@vitest-environment`) and shebangs. Record non-obvious architectural, focus, or CSS-layering invariants in `docs/adr/`.
 
