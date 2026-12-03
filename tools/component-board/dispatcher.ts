@@ -2,7 +2,7 @@ import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { mkdir, open } from 'node:fs/promises';
 import path from 'node:path';
-import { readJson, writeJson, isRunning } from './storage.mjs';
+import { readJson, writeJson, isRunning } from './storage.ts';
 
 const exec = promisify(execFile);
 const quote = value => "'" + value.replaceAll("'", "'\\''") + "'";
@@ -53,7 +53,7 @@ export function createDispatcher({ root, cloudRoot, dataDir }) {
         workspaceId,
         paneId,
       });
-      const runner = path.join(root, 'tools/component-board/worker.mjs');
+      const runner = path.join(root, 'tools/component-board/worker.ts');
       await exec('herdr', [
         'pane',
         'run',

@@ -1,8 +1,8 @@
 import { EventEmitter } from 'node:events';
 import path from 'node:path';
 import { randomUUID } from 'node:crypto';
-import { keepsCard } from './inventory.mjs';
-import { readJson, writeJson } from './storage.mjs';
+import { keepsCard } from './inventory.ts';
+import { readJson, writeJson } from './storage.ts';
 
 export const maxPicked = 5;
 

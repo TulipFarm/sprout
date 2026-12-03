@@ -10,7 +10,7 @@ import {
   agentAvatarSrc,
 } from '../packages/sprout/src/components/agent-avatar.js';
 // @ts-expect-error untyped build script
-import { generate, output } from '../packages/sprout/scripts/agent-avatars.mjs';
+import { generate, output } from '../packages/sprout/scripts/agent-avatars.ts';
 
 // prettier-ignore
 const frozenObjects = [

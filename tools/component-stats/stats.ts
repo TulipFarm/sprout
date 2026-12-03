@@ -6,7 +6,7 @@ import path from 'node:path';
 import { promisify } from 'node:util';
 import { gzipSync } from 'node:zlib';
 import { build } from 'esbuild';
-import { buildRegistry } from '../registry/build.mjs';
+import { buildRegistry } from '../registry/build.ts';
 
 const run = promisify(execFile);
 const root = path.resolve(import.meta.dirname, '../..');

@@ -3,10 +3,10 @@ import { mkdir, readdir, readFile, rm, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { chromium } from '@playwright/test';
-import { boardDataDir, repositoryRoot } from './check.mjs';
-import { withLock } from './lock.mjs';
-import { readJson, writeJson } from './storage.mjs';
-import { writeContactSheet } from './contact-sheet.mjs';
+import { boardDataDir, repositoryRoot } from './check.ts';
+import { withLock } from './lock.ts';
+import { readJson, writeJson } from './storage.ts';
+import { writeContactSheet } from './contact-sheet.ts';
 
 const cloudWeb = path.resolve(repositoryRoot, '../tulipfarm-cloud/apps/web');
 const captureDir = path.resolve(

@@ -5,7 +5,7 @@ import { mkdir, mkdtemp, cp, readdir, readFile, rm, writeFile } from 'node:fs/pr
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { registryItemSchema } from 'shadcn/schema';
-import { buildRegistry } from '../tools/registry/build.mjs';
+import { buildRegistry } from '../tools/registry/build.ts';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const artifacts = path.join(root, '.artifacts');
@@ -52,7 +52,7 @@ try {
   const url = `http://127.0.0.1:${address.port}/sprout.json`;
   await run(shadcn, ['add', url, '--yes', '--cwd', fixture]);
   await run(path.join(root, 'node_modules/.bin/tsc'), ['-p', fixture]);
-  await run('node', ['smoke.mjs'], fixture);
+  await run('node', ['smoke.ts'], fixture);
   assert.deepEqual(
     (await readdir(path.join(fixture, 'node_modules/@tulipfarm/sprout/dist/components'))).sort(),
     (await readdir(path.join(root, 'packages/sprout/src/components'), { withFileTypes: true }))
@@ -112,7 +112,7 @@ try {
   assert.match(output, /\.sprout-button-variant-outline/);
   assert.match(output, /\.bg-primary\s*\{/, 'existing shadcn utilities must remain');
   await run(path.join(root, 'node_modules/.bin/tsc'), ['-p', fixture]);
-  await run('node', ['smoke.mjs'], fixture);
+  await run('node', ['smoke.ts'], fixture);
 
   const fixturePackage = JSON.parse(await readFile(path.join(fixture, 'package.json'), 'utf8'));
   assert.ok(fixturePackage.dependencies['@tulipfarm/sprout']);

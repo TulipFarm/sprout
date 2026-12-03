@@ -174,7 +174,7 @@ if (import.meta.main) {
     const table = readmeTable(await measure());
     await writeFile(file, readme.slice(0, start) + table + readme.slice(end + END.length));
   } else {
-    console.error('Usage: size.mjs measure [packageDir] [out.json] | compare base.json head.json | readme');
+    console.error('Usage: size.ts measure [packageDir] [out.json] | compare base.json head.json | readme');
     process.exitCode = 1;
   }
 }

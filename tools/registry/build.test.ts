@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import test from 'node:test';
-import { BASE_ITEM, buildRegistry, cssToObject, referencedClasses } from './build.mjs';
+import { BASE_ITEM, buildRegistry, cssToObject, referencedClasses } from './build.ts';
 
 const { items } = await buildRegistry({ baseUrl: 'https://registry.test/r' });
 const byName = new Map(items.map(item => [item.name, item]));

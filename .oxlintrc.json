@@ -1,7 +1,7 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "plugins": ["typescript", "unicorn", "oxc", "react", "jsx-a11y"],
-  "jsPlugins": ["./tools/lint/no-comments.mjs"],
+  "jsPlugins": ["./tools/lint/no-comments.ts"],
   "categories": {
     "correctness": "error"
   },

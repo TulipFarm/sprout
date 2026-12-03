@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { compare, status } from './size.mjs';
+import { compare, status } from './size.ts';
 
 const size = gzip => ({ raw: gzip * 3, gzip, brotli: gzip - 1 });
 
