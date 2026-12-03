@@ -1,63 +1,55 @@
-# AGENTS.md — Sprõut
+# Sprõut — Agent Guide
 
-> Open-source (MIT) React 19 component library (`@tulipfarm/sprout`) built on Base UI primitives
-> and Tailwind CSS 4. Neutral default theme, tree-shakable per-component entry points, and full
-> state coverage (busy, blocked, invalid, empty, loading, keyboard, screen reader).
+`CLAUDE.md` symlinks `AGENTS.md` — always edit `AGENTS.md`.
 
-## Hard Rules
+Open-source (MIT) React 19 component library (`@tulipfarm/sprout`) built on Base UI primitives and Tailwind CSS 4. Neutral default theme, tree-shakable per-component entry points, and complete state coverage (busy, blocked, invalid, empty, loading, keyboard, screen reader).
 
-1. **Stay strictly OSS-clean.** This is a public MIT repository. Never include private product
-   code, internal tickets, customer details, or internal links.
-2. **Design & terminology consistency.** Read [DESIGN.md](DESIGN.md) and [GLOSSARY.md](GLOSSARY.md)
-   before designing or changing component APIs, tokens, or states.
-3. **Tree-shakable exports & CSS cascade.** Every component ships its own subpath export
-   (`@tulipfarm/sprout/<name>`) and optional per-component stylesheet. Do not leak global body
-   styles or break `styles.css` import ordering.
-4. **Accessibility & state completeness.** Build on Base UI primitives. Cover keyboard navigation,
-   ARIA labels, focus management, and busy/blocked/invalid/empty/loading states.
-5. **Conventional Commits enforced.** `commitlint` runs on `commit-msg` (`feat:`, `fix:`, `docs:`,
-   `chore:`, etc.); releases use `release-it` (`pnpm release`). Never edit `CHANGELOG.md` by hand.
-6. **Verify UI behavior before updating tests.** Inspect visual/interactive changes locally in the
-   docs app (`pnpm dev`) or component board (`pnpm board`) before changing visual/browser snapshots.
-7. **No code comments; record decisions in `docs/adr/`.** Non-directive comments in JS/TS/JSX/TSX
-   files are banned by `sprout/no-comments` in `.oxlintrc.json` (ratchet in
-   `tools/lint/comment-ratchet.json`, initialized at `{}`). Only compiler, bundler, test-runner,
-   and linter directives (`oxlint-disable`, `eslint-disable`, `@ts-expect-error`, `@__PURE__`,
-   `@vitest-environment`, etc.) and shebangs (`#!`) are permitted. Document non-obvious
-   architectural, accessibility, focus, or CSS-layering invariants in `docs/adr/`.
+## Architectural Invariants
+
+1. **Strictly OSS-clean:** public MIT repository — never include private product code, internal tickets, customer details, or internal links.
+2. **Design & terminology consistency:** read [DESIGN.md](DESIGN.md) and [GLOSSARY.md](GLOSSARY.md) before changing component APIs, tokens, or states.
+3. **Tree-shakable exports & CSS cascade:** every component ships its own subpath export (`@tulipfarm/sprout/<name>`) and optional per-component stylesheet. Never leak global body styles or break `styles.css` import ordering.
+4. **Accessibility & state completeness:** build on Base UI primitives; cover keyboard navigation, ARIA labels, focus management, and busy/blocked/invalid/empty/loading states.
+5. **Conventional Commits & automated releases:** `commitlint` enforces `feat:`, `fix:`, `docs:`, `chore:`; releases run via `pnpm release` (`release-it`). Never hand-edit `CHANGELOG.md`.
+6. **Verify UI visually before updating tests:** inspect visual/interactive changes in `pnpm dev` or `pnpm board` before updating visual/browser snapshots.
+7. **No code comments:** `sprout/no-comments` in `.oxlintrc.json` (`tools/lint/comment-ratchet.json`) bans non-directive comments in JS/TS/JSX/TSX. Keep only compiler, bundler, test-runner, and linter directives (`oxlint-disable`, `@ts-expect-error`, `@__PURE__`, `@vitest-environment`) and shebangs. Record non-obvious architectural, focus, or CSS-layering invariants in `docs/adr/`.
 
 ## Repository Layout
 
-| Path               | Purpose                                                              |
-| ------------------ | -------------------------------------------------------------------- |
-| `packages/sprout/` | `@tulipfarm/sprout` library source, styles, and unit/browser tests   |
-| `apps/`            | Docs site (`@sprout/docs`)                                           |
-| `tools/`           | Component board, bundle-size measurement, registry builder, stats    |
-| `tests/`           | Package install (`tests/install.ts`) and registry verification tests |
-| `docs/`            | Component reference (`docs/components.md`) and guides                |
+```
+packages/sprout/src/
+  components/         Per-component modules & stylesheets (`@tulipfarm/sprout/<name>`)
+  styles/             Design tokens & base CSS layers (`styles.css` import order is load-bearing)
+  a2ui/               A2UI schema/rendering primitives
+  internal/           Internal shared hooks & utilities (not public API)
+  index.ts            Package barrel
+apps/                 Docs site (`@sprout/docs`)
+tools/                Component board, bundle-size measurement, registry builder, lint plugins
+tests/                Tarball install smoke test (`tests/install.ts`) & registry verification
+docs/                 Component reference (`docs/components.md`), guides, `docs/adr/`
+```
 
-## Commands & Verification
+## Commands
 
-Prerequisites: Node >= 22.22.0, pnpm `11.5.3`.
+Prerequisites: Node >= 22.22.0, pnpm `11.5.3`. Commit `pnpm-lock.yaml` with dependency changes.
 
 ```sh
 pnpm install --frozen-lockfile
 pnpm dev                # build @tulipfarm/sprout and start docs dev server
-pnpm board              # run local component board
+pnpm board              # local component board
 pnpm build              # build library and docs
-pnpm format             # format with Oxfmt (not Prettier)
-pnpm lint               # Oxfmt check + Oxlint (--deny-warnings)
+pnpm format             # Oxfmt (not Prettier)
+pnpm lint               # oxfmt --check + oxlint --deny-warnings
 pnpm typecheck          # typecheck library, build, and typecheck docs
 pnpm test               # Vitest unit tests
 pnpm test:browser       # Vitest browser + touch projects
 pnpm test:visual        # Vitest visual regression tests
 pnpm test:docs          # Playwright docs tests
-pnpm test:registry      # registry build and verification tests
+pnpm test:registry      # registry build & verification tests
 pnpm test:size          # bundle-size tests (`pnpm size` to measure)
 pnpm test:install       # tarball install smoke test
 ```
 
 ## Git Workflow
 
-Work in a feature branch and open a pull request against `main`. Keep PRs focused, commit
-`pnpm-lock.yaml` with dependency changes, and squash-merge PRs once CI passes.
+Work in a feature branch and open a PR against `main`; squash-merge once CI passes.
