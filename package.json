@@ -30,6 +30,7 @@
     "format": "oxfmt",
     "format:check": "oxfmt --check",
     "release": "GITHUB_TOKEN=${GITHUB_TOKEN:-$(gh auth token)} pnpm -C packages/sprout exec release-it",
+    "release:dry": "GITHUB_TOKEN=${GITHUB_TOKEN:-$(gh auth token)} pnpm -C packages/sprout exec release-it --dry-run",
     "prepare": "simple-git-hooks"
   },
   "devDependencies": {
