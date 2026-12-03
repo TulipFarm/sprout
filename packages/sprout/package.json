@@ -22,7 +22,8 @@
   ],
   "files": [
     "dist",
-    "LICENSE"
+    "LICENSE",
+    "README.md"
   ],
   "sideEffects": [
     "**/*.css"
@@ -488,7 +489,7 @@
   "scripts": {
     "build": "node scripts/build.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "prepack": "cp ../../README.md README.md && pnpm build"
+    "prepack": "pnpm build"
   },
   "publishConfig": {
     "access": "public"

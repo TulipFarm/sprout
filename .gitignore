@@ -11,6 +11,5 @@ test-results/
 .vitest/
 *.tmp.*
 .release/
-packages/sprout/README.md
 .pristine/
 apps/docs/public/r/
