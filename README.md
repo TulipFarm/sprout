@@ -102,14 +102,14 @@ for notes on each one.
 
 <!-- bundle-size:start -->
 
-Full library: **924.6 kB** gzip. Each component path is smaller. Sizes are minified, with React and other peer dependencies left out.
+Full library: **928.2 kB** gzip. Each component path is smaller. Sizes are minified, with React and other peer dependencies left out.
 
 <details>
 <summary>Size of each component</summary>
 
 | Component           |       Raw |     Gzip |   Brotli |
 | ------------------- | --------: | -------: | -------: |
-| `a2ui`              | 1518.3 kB | 458.3 kB | 380.2 kB |
+| `a2ui`              | 1518.3 kB | 458.3 kB | 380.0 kB |
 | `a2ui/catalog`      |   52.3 kB |  18.3 kB |  16.4 kB |
 | `accordion`         |  182.0 kB |  53.6 kB |  44.7 kB |
 | `agent-fanout`      |  361.1 kB | 117.0 kB |  99.0 kB |
@@ -118,7 +118,7 @@ Full library: **924.6 kB** gzip. Each component path is smaller. Sizes are minif
 | `alert`             |   36.5 kB |  11.8 kB |  10.4 kB |
 | `alert-dialog`      |  284.2 kB |  87.8 kB |  75.0 kB |
 | `aspect-ratio`      |   31.6 kB |  10.0 kB |   8.7 kB |
-| `attachment`        |  435.9 kB | 138.5 kB | 115.9 kB |
+| `attachment`        |  435.9 kB | 138.5 kB | 115.7 kB |
 | `avatar`            |   45.4 kB |  15.0 kB |  13.2 kB |
 | `badge`             |   36.3 kB |  11.8 kB |  10.3 kB |
 | `board`             |  562.1 kB | 179.3 kB | 150.0 kB |
@@ -135,7 +135,7 @@ Full library: **924.6 kB** gzip. Each component path is smaller. Sizes are minif
 | `chat-confirmation` |  186.8 kB |  53.7 kB |  45.6 kB |
 | `chat-plan`         |  153.4 kB |  42.9 kB |  35.6 kB |
 | `chat-sources`      |  315.8 kB |  98.4 kB |  83.9 kB |
-| `chat-input`        | 1048.9 kB | 339.3 kB | 281.9 kB |
+| `chat-input`        | 1048.9 kB | 339.3 kB | 281.7 kB |
 | `chat-window`       |  389.1 kB | 122.7 kB | 102.4 kB |
 | `checkbox`          |  177.2 kB |  52.5 kB |  43.6 kB |
 | `choice-list`       |  158.4 kB |  45.0 kB |  37.1 kB |
@@ -148,8 +148,8 @@ Full library: **924.6 kB** gzip. Each component path is smaller. Sizes are minif
 | `direction`         |    1.5 kB |   0.8 kB |   0.7 kB |
 | `dropdown-menu`     |  356.6 kB | 110.6 kB |  94.4 kB |
 | `field`             |  215.6 kB |  65.2 kB |  54.9 kB |
-| `file-explorer`     |  264.8 kB |  82.6 kB |  69.0 kB |
-| `file-viewer`       |  413.1 kB | 131.6 kB | 110.4 kB |
+| `file-explorer`     |  264.8 kB |  82.6 kB |  69.1 kB |
+| `file-viewer`       |  413.1 kB | 131.6 kB | 110.2 kB |
 | `form`              |  224.1 kB |  68.5 kB |  57.0 kB |
 | `glass-banner`      |   34.3 kB |  11.0 kB |   9.6 kB |
 | `gradient-banner`   |   33.5 kB |  10.7 kB |   9.4 kB |
@@ -198,12 +198,13 @@ Full library: **924.6 kB** gzip. Each component path is smaller. Sizes are minif
 | `selection-slot`    |   32.9 kB |  10.5 kB |   9.2 kB |
 | `separator`         |   38.3 kB |  12.2 kB |  10.8 kB |
 | `settings-list`     |   32.5 kB |  10.2 kB |   8.9 kB |
+| `share`             |  426.1 kB | 135.2 kB | 113.4 kB |
 | `sheet`             |  327.3 kB | 102.9 kB |  88.2 kB |
 | `sidebar`           |  368.2 kB | 117.6 kB |  98.3 kB |
 | `skeleton`          |   36.5 kB |  11.9 kB |  10.4 kB |
 | `slider`            |   84.9 kB |  29.8 kB |  26.3 kB |
 | `spinner`           |  151.8 kB |  42.3 kB |  35.1 kB |
-| `state-panel`       |  592.2 kB | 186.8 kB | 155.6 kB |
+| `state-panel`       |  592.2 kB | 186.8 kB | 155.7 kB |
 | `state-sample`      |   34.8 kB |  10.8 kB |   9.5 kB |
 | `status`            |   35.6 kB |  11.5 kB |  10.1 kB |
 | `switch`            |   51.6 kB |  17.7 kB |  15.6 kB |

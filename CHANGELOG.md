@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.20.1](https://github.com/TulipFarm/sprout/compare/v0.20.0...v0.20.1) (2026-12-11)
+
+### Features
+
+* **share:** add sharing primitives (@tulipfarm/sprout/share) ([#116](https://github.com/TulipFarm/sprout/issues/116)) ([535c0db](https://github.com/TulipFarm/sprout/commit/535c0db9d082b5a1ddb589fc4a88eac05a12ec18))
+
+### Bug Fixes
+
+* **choice-list:** keep wrapped compact rows at full height ([#105](https://github.com/TulipFarm/sprout/issues/105)) ([cef290f](https://github.com/TulipFarm/sprout/commit/cef290f7195fa7e57d04d50941e3b6a4ee35e4f9))
+
 ## [0.20.0](https://github.com/TulipFarm/sprout/compare/v0.19.2...v0.20.0) (2026-11-25)
 
 ### Features
