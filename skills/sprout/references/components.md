@@ -958,7 +958,13 @@ import { Separator } from "@tulipfarm/sprout/separator";
 <Separator>or</Separator>
 ```
 
-### Settings List
+### Share
+
+`import { AccessList, AccessListRow, AudienceAvatar, AudiencePicker, GeneralAccess } from '@tulipfarm/sprout/share';`
+
+Sharing controls for workspaces with many people and teams: searchable `AudiencePicker` with `Recommended` / `Teams` / `People` groups, `AudienceAvatar` for people and teams, filterable `AccessList` / `AccessListRow`, and Google Docs-style `GeneralAccess`.
+
+## Settings List
 
 ```tsx
 import { SettingsGroup, SettingsRow } from '@tulipfarm/sprout/settings-list';

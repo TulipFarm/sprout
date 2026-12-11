@@ -72,6 +72,16 @@ const pageContentExports = ['PageContent'];
 
 const settingsListExports = ['SettingsGroup', 'SettingsRow', 'settingsGroupHeadingNames'];
 
+const shareExports = [
+  'AccessList',
+  'AccessListRow',
+  'AudienceAvatar',
+  'AudiencePicker',
+  'GeneralAccess',
+  'readRecentAudiences',
+  'recordRecentAudience',
+];
+
 const breadcrumbExports = [
   'Breadcrumb',
   'BreadcrumbEllipsis',
@@ -777,6 +787,7 @@ describe('Sidebar public surface', () => {
           pageHeaderExports.includes(name) ||
           pageContentExports.includes(name) ||
           settingsListExports.includes(name) ||
+          shareExports.includes(name) ||
           dialogExports.includes(name) ||
           searchDialogExports.includes(name) ||
           searchFieldExports.includes(name) ||
@@ -901,6 +912,7 @@ describe('Sidebar public surface', () => {
         ...gradientBannerExports,
         ...pageContentExports,
         ...settingsListExports,
+        ...shareExports,
         ...pageHeaderExports,
         ...popoverExports,
         ...sheetExports,

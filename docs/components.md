@@ -99,6 +99,13 @@ button groups. With children it centers short text such as "or" on a line.
 `SeparatorIcon` and `SeparatorContent`. `SidebarSeparator` insets a line
 between sidebar groups.
 
+Share (`@tulipfarm/sprout/share`) provides sharing controls for large
+workspaces: `AudienceAvatar` renders a person avatar (`EntityAvatar`) or a team
+icon badge, `AudiencePicker` searches people and teams with recent
+recommendations and result caps, `AccessList` and `AccessListRow` render
+filterable grant rows, and `GeneralAccess` renders a Restricted / Everyone
+access row with an optional default role selector.
+
 Settings List (`@tulipfarm/sprout/settings-list`) groups settings under a
 title. `SettingsGroup` takes `title`, an optional `titleId` that names the
 section, and an `h2`–`h4` `heading`. `SettingsRow` takes a `label`, an optional

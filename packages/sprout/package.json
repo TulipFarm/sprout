@@ -389,6 +389,10 @@
       "types": "./dist/components/settings-list.d.ts",
       "import": "./dist/components/settings-list.js"
     },
+    "./share": {
+      "types": "./dist/components/share.d.ts",
+      "import": "./dist/components/share.js"
+    },
     "./sheet": {
       "types": "./dist/components/sheet.d.ts",
       "import": "./dist/components/sheet.js"

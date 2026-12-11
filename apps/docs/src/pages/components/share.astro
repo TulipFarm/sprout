@@ -1,0 +1,58 @@
+---
+import Docs from '../../layouts/Docs.astro';
+import ComponentMeta from '../../components/ComponentMeta.astro';
+import InstallSection from '../../components/InstallSection.astro';
+import CodeBlock from '../../components/CodeBlock.astro';
+import { SharePlayground } from '../../components/ShareDemo';
+---
+
+<Docs title="Share">
+  <h1 class="docs-title">Share</h1>
+  <p class="docs-lead">
+    Sharing primitives for large workspaces: searchable audience picker with recent recommendations, person and team
+    avatars, filterable access list, and Google Docs-style general access.
+  </p>
+  <ComponentMeta name="share" />
+  <InstallSection name="share" />
+  <div class="mt-8">
+    <SharePlayground client:load />
+  </div>
+  <section class="prose-section">
+    <h2 class="section-title">Usage</h2>
+    <CodeBlock
+      lang="tsx"
+      title="Share usage"
+      code={`import {
+  AccessList,
+  AccessListRow,
+  AudiencePicker,
+  GeneralAccess,
+} from "@tulipfarm/sprout/share";
+
+<AudiencePicker options={candidates} onSelect={addGrant} />
+
+<AccessList count={grants.length} filterQuery={query} onFilterQueryChange={setQuery}>
+  {grants.map(grant => (
+    <AccessListRow
+      key={grant.key}
+      kind={grant.kind}
+      entityId={grant.id}
+      name={grant.name}
+      subtitle={grant.subtitle}
+      action={roleSelect}
+    />
+  ))}
+</AccessList>
+
+<GeneralAccess
+  mode={mode}
+  onModeChange={setMode}
+  restrictedDescription="Only people and teams with access can open."
+  everyoneDescription="Anyone in this workspace can open."
+  role={defaultRole}
+  roles={[{ value: "viewer", label: "Viewer" }, { value: "editor", label: "Editor" }]}
+  onRoleChange={setDefaultRole}
+/>`}
+    />
+  </section>
+</Docs>
