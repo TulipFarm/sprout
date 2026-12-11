@@ -172,6 +172,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { SelectionSlot } from '@tulipfarm/sprout/selection-slot';
 import { Separator } from '@tulipfarm/sprout/separator';
 import { SettingsGroup, SettingsRow } from '@tulipfarm/sprout/settings-list';
+import { AccessList, AccessListRow, GeneralAccess, type GeneralAccessMode } from '@tulipfarm/sprout/share';
 import {
   Sheet,
   SheetBody,
@@ -1111,6 +1112,25 @@ function SettingsListPreview() {
   );
 }
 
+function SharePreview() {
+  const [mode, setMode] = useState<GeneralAccessMode>('restricted');
+  return (
+    <div className="home-p-zoom home-p-wide">
+      <Stack>
+        <GeneralAccess
+          mode={mode}
+          onModeChange={setMode}
+          restrictedDescription="Only listed people and teams."
+          everyoneDescription="Everyone in the workspace."
+        />
+        <AccessList title={false} count={1}>
+          <AccessListRow kind="team" entityId="eng" name="Engineering" subtitle="Team" action={<Badge>Editor</Badge>} />
+        </AccessList>
+      </Stack>
+    </div>
+  );
+}
+
 function AlertPreview() {
   const [archived, setArchived] = useState(true);
   return (
@@ -1825,6 +1845,7 @@ const previews: Record<string, () => ReactNode> = {
   'selection-slot': SelectionSlotPreview,
   separator: SeparatorPreview,
   'settings-list': SettingsListPreview,
+  share: SharePreview,
   alert: AlertPreview,
   'notice-banner': NoticeBannerPreview,
   progress: ProgressPreview,

@@ -1375,6 +1375,22 @@
       "warnings": 0
     }
   },
+  "share": {
+    "size": {
+      "own": 3098,
+      "total": 83194
+    },
+    "accessibility": 0,
+    "behavior": 7,
+    "compiler": {
+      "compiled": 6,
+      "bailouts": 0
+    },
+    "doctor": {
+      "errors": 0,
+      "warnings": 1
+    }
+  },
   "sheet": {
     "size": {
       "own": 2577,

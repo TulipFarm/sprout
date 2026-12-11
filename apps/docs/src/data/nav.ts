@@ -119,6 +119,7 @@ export const componentGroups: NavGroup[] = [
       component('Selection Slot', 'Swaps a toolbar for a selection toolbar in place.'),
       component('Separator', 'Lines that divide content, sections, and timelines.'),
       component('Settings List', 'Titled groups of settings with controls beside them.'),
+      component('Share', 'Searchable audience picker, access list, and general access control.'),
     ],
   },
   {

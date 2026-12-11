@@ -103,3 +103,17 @@ _Avoid_: Todo tree, checklist, step tree
 **Web source**:
 A web page an agent searched or read, shown as a chip with the site's favicon and the page title, linking to the page. The favicon loads without cookies or a referrer; a quiet tile stands in while it loads, and the site's first letter when it can't.
 _Avoid_: Link chip, source pill, favicon link
+
+## Sharing
+
+**Audience**:
+A person or team that can be granted access to a resource. Shown with an `AudienceAvatar` (circle for a person, rounded square with a team icon for a team) and picked via `AudiencePicker`.
+_Avoid_: Principal, target, grantee
+
+**General access**:
+The baseline workspace-wide rule for a resource: either Restricted (only listed people and teams) or Everyone (anyone in the workspace, optionally with a default role).
+_Avoid_: Link sharing, public toggle, default permissions
+
+**Access list**:
+The list of people and teams with explicit access to a resource, showing an inline filter once the list grows past its threshold.
+_Avoid_: ACL, grant table, permissions list

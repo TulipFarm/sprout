@@ -85,6 +85,7 @@ export * from './components/select.js';
 export * from './components/selection-slot.js';
 export * from './components/separator.js';
 export * from './components/settings-list.js';
+export * from './components/share.js';
 export * from './components/sheet.js';
 export * from './components/sidebar.js';
 export * from './components/skeleton.js';

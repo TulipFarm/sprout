@@ -973,6 +973,37 @@ import { SettingsGroup, SettingsRow } from '@tulipfarm/sprout/settings-list';
 </SettingsGroup>;
 ```
 
+### Share
+
+```tsx
+import {
+  AccessList,
+  AccessListRow,
+  AudienceAvatar,
+  AudiencePicker,
+  GeneralAccess,
+} from '@tulipfarm/sprout/share';
+
+<AudiencePicker
+  options={options}
+  storageKey="recent-audiences"
+  totalCount={totalMatches}
+  onSelect={addGrant}
+/>
+<GeneralAccess
+  mode={mode}
+  onModeChange={setMode}
+  restrictedDescription="Only people and teams listed below have access."
+  everyoneDescription="Everyone in the workspace can view."
+  role={defaultRole}
+  roles={[{ value: 'viewer', label: 'Viewer' }, { value: 'editor', label: 'Editor' }]}
+  onRoleChange={setDefaultRole}
+/>
+<AccessList count={grants.length} filterQuery={filter} onFilterQueryChange={setFilter}>
+  <AccessListRow kind="team" entityId="eng" name="Engineering" subtitle="Team" action={<RoleSelect />} />
+</AccessList>
+```
+
 ## Feedback
 
 ### Alert
