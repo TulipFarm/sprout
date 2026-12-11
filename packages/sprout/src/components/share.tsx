@@ -56,7 +56,18 @@ export function AudienceAvatar({ kind, id, seed, name, image, size = 'md', class
       </span>
     );
   }
-  return <EntityAvatar seed={seed ?? id ?? name} name={name} image={image} size={size} className={className} />;
+  return (
+    <EntityAvatar
+      data-kind="person"
+      aria-hidden="true"
+      seed={seed ?? id ?? name}
+      name={name}
+      image={image}
+      size={size}
+      className={className}
+      {...props}
+    />
+  );
 }
 
 const maxStoredRecent = 20;
@@ -85,7 +96,10 @@ export function recordRecentAudience(storageKey: string, key: string): string[] 
   return next;
 }
 
+type AudienceGroupKind = 'recommended' | 'teams' | 'people';
+
 interface AudienceGroup {
+  kind: AudienceGroupKind;
   value: string;
   items: AudienceOption[];
 }
@@ -101,6 +115,7 @@ export interface AudiencePickerProps {
   onSelect?: (option: AudienceOption) => void;
   onChange?: (option: AudienceOption | null) => void;
   onQueryChange?: (query: string) => void;
+  totalCount?: number;
   recentKeys?: readonly string[];
   storageKey?: string;
   maxRecommended?: number;
@@ -116,6 +131,10 @@ function matchesAudience(option: AudienceOption, query: string) {
   return hay.includes(query);
 }
 
+function isRenderable(value: ReactNode) {
+  return value != null && value !== false && value !== '';
+}
+
 export function AudiencePicker({
   id,
   label = 'Add people and teams',
@@ -127,6 +146,7 @@ export function AudiencePicker({
   onSelect,
   onChange,
   onQueryChange,
+  totalCount,
   recentKeys,
   storageKey,
   maxRecommended = 3,
@@ -163,27 +183,33 @@ export function AudiencePicker({
         }
       }
       if (recommended.length) {
-        result.push({ value: 'Recommended', items: recommended });
+        result.push({ kind: 'recommended', value: 'Recommended', items: recommended });
         shown += recommended.length;
       }
     }
 
     const remaining = Math.max(0, maxVisible - shown);
-    const teams = matched.filter(option => option.kind === 'team' && !seen.has(option.key)).slice(0, remaining);
+    const allTeams = matched.filter(option => option.kind === 'team' && !seen.has(option.key));
+    const allPeople = matched.filter(option => option.kind === 'person' && !seen.has(option.key));
+    const teamTarget =
+      allPeople.length === 0
+        ? remaining
+        : Math.min(allTeams.length, Math.max(Math.floor(remaining / 2), remaining - allPeople.length));
+    const teams = allTeams.slice(0, teamTarget);
     if (teams.length) {
-      result.push({ value: 'Teams', items: teams });
+      result.push({ kind: 'teams', value: 'Teams', items: teams });
       shown += teams.length;
     }
 
-    const peopleLimit = Math.max(0, maxVisible - shown);
-    const people = matched.filter(option => option.kind === 'person' && !seen.has(option.key)).slice(0, peopleLimit);
+    const people = allPeople.slice(0, Math.max(0, remaining - teams.length));
     if (people.length) {
-      result.push({ value: 'People', items: people });
+      result.push({ kind: 'people', value: 'People', items: people });
       shown += people.length;
     }
 
-    return { groups: result, totalMatches: matched.length, shownCount: shown };
-  }, [effectiveRecent, maxRecommended, maxVisible, onQueryChange, options, query]);
+    const total = onQueryChange && totalCount !== undefined ? Math.max(totalCount, matched.length) : matched.length;
+    return { groups: result, totalMatches: total, shownCount: shown };
+  }, [effectiveRecent, maxRecommended, maxVisible, onQueryChange, options, query, totalCount]);
 
   const updateQuery = (next: string | null) => {
     setDraftQuery(next);
@@ -253,7 +279,7 @@ export function AudiencePicker({
                   {(option: AudienceOption) => {
                     const meta = option.kind === 'team' ? 'Team' : (option.subtitle ?? 'Person');
                     const hint =
-                      group.value === 'Recommended' && recentSet.has(option.key) ? `Recently shared · ${meta}` : meta;
+                      group.kind === 'recommended' && recentSet.has(option.key) ? `Recently shared · ${meta}` : meta;
                     return (
                       <ComboboxItem key={option.key} value={option}>
                         <span className="sprout-audience-picker-option">
@@ -419,7 +445,7 @@ export function AccessList({
 
   return (
     <div data-slot="access-list" className={cn('sprout-access-list', className)} {...props}>
-      {title != null && title !== false && <p className="sprout-access-list-title">{title}</p>}
+      {isRenderable(title) && <p className="sprout-access-list-title">{title}</p>}
       {showFilter && onFilterQueryChange && (
         <SearchField
           label={filterLabel}
@@ -433,8 +459,7 @@ export function AccessList({
           {children}
         </ul>
       ) : (
-        empty != null &&
-        empty !== false && (
+        isRenderable(empty) && (
           <div data-slot="access-list-empty" className="sprout-access-list-empty">
             {empty}
           </div>
@@ -469,12 +494,10 @@ export function AccessListRow({
         <AudienceAvatar kind={kind} id={entityId} name={name} image={image} size="md" />
         <div className="sprout-access-list-row-text">
           <span className="sprout-access-list-row-name">{name}</span>
-          {subtitle != null && subtitle !== false && subtitle !== '' && (
-            <span className="sprout-access-list-row-subtitle">{subtitle}</span>
-          )}
+          {isRenderable(subtitle) && <span className="sprout-access-list-row-subtitle">{subtitle}</span>}
         </div>
       </div>
-      {action != null && action !== false && (
+      {isRenderable(action) && (
         <div data-slot="access-list-row-action" className="sprout-access-list-row-action">
           {action}
         </div>

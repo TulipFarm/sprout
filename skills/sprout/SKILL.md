@@ -193,6 +193,7 @@ Import path is `@tulipfarm/sprout/<slug>`.
 | Selection Slot | `selection-slot` | Swap a toolbar for a selection toolbar in place without layout shift.             |
 | Separator      | `separator`      | Divide content; centered "or" label; timeline marker.                             |
 | Settings List  | `settings-list`  | Settings page: titled groups, label + description + control per row.              |
+| Share          | `share`          | Sharing people and teams: searchable picker, general access, and access list.     |
 
 ### Feedback
 

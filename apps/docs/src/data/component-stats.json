@@ -1377,11 +1377,11 @@
   },
   "share": {
     "size": {
-      "own": 2992,
-      "total": 83132
+      "own": 3098,
+      "total": 83194
     },
     "accessibility": 0,
-    "behavior": 7,
+    "behavior": 9,
     "compiler": {
       "compiled": 6,
       "bailouts": 0

@@ -15,14 +15,23 @@ import * as sprout from '../packages/sprout/src/index.js';
 const root = new URL('../packages/sprout/', import.meta.url);
 
 describe('AudienceAvatar', () => {
-  it('renders EntityAvatar for people and an icon badge for teams', () => {
-    const personHtml = renderToString(<AudienceAvatar kind="person" id="u1" name="Ada Lovelace" size="sm" />);
+  it('renders EntityAvatar for people and an icon badge for teams with forwarded props', () => {
+    const personHtml = renderToString(
+      <AudienceAvatar kind="person" id="u1" name="Ada Lovelace" size="sm" data-testid="person-avatar" />,
+    );
     expect(personHtml).toContain('data-slot="entity-avatar"');
+    expect(personHtml).toContain('data-kind="person"');
     expect(personHtml).toContain('data-size="sm"');
+    expect(personHtml).toContain('aria-hidden="true"');
+    expect(personHtml).toContain('data-testid="person-avatar"');
 
-    const teamHtml = renderToString(<AudienceAvatar kind="team" id="t1" name="Engineering" size="md" />);
+    const teamHtml = renderToString(
+      <AudienceAvatar kind="team" id="t1" name="Engineering" size="md" data-testid="team-avatar" />,
+    );
     expect(teamHtml).toContain('data-slot="audience-avatar"');
     expect(teamHtml).toContain('data-kind="team"');
+    expect(teamHtml).toContain('aria-hidden="true"');
+    expect(teamHtml).toContain('data-testid="team-avatar"');
     expect(teamHtml).toContain('sprout-audience-avatar-team');
   });
 });
