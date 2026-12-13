@@ -121,12 +121,12 @@ Full library: **928.2 kB** gzip. Each component path is smaller. Sizes are minif
 | `attachment`        |  435.9 kB | 138.5 kB | 115.7 kB |
 | `avatar`            |   45.4 kB |  15.0 kB |  13.2 kB |
 | `badge`             |   36.3 kB |  11.8 kB |  10.3 kB |
-| `board`             |  562.1 kB | 179.3 kB | 150.0 kB |
+| `board`             |  562.1 kB | 179.3 kB | 149.9 kB |
 | `brand-icon`        |  196.5 kB |  70.5 kB |  61.6 kB |
 | `breadcrumb`        |  156.6 kB |  44.0 kB |  36.6 kB |
 | `button`            |  165.7 kB |  48.4 kB |  39.6 kB |
 | `button-group`      |   39.3 kB |  12.5 kB |  11.0 kB |
-| `calendar`          |  423.9 kB | 132.8 kB | 113.0 kB |
+| `calendar`          |  423.9 kB | 132.8 kB | 113.1 kB |
 | `canvas`            |  343.4 kB | 108.6 kB |  93.0 kB |
 | `card`              |   36.8 kB |  11.9 kB |  10.4 kB |
 | `carousel`          |  174.3 kB |  51.4 kB |  42.3 kB |

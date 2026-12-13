@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.20.2](https://github.com/TulipFarm/sprout/compare/v0.20.1...v0.20.2) (2026-12-13)
+
+### Bug Fixes
+
+* **select:** improve dropdown sizing, item separation, and default alignment ([#118](https://github.com/TulipFarm/sprout/issues/118)) ([d8d848f](https://github.com/TulipFarm/sprout/commit/d8d848f8b9c4ca9bfd456a8aebfde09abcb62475))
+
 ## [0.20.1](https://github.com/TulipFarm/sprout/compare/v0.20.0...v0.20.1) (2026-12-11)
 
 ### Features
