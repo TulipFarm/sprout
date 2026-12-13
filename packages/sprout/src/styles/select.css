@@ -117,9 +117,9 @@
   .sprout-select-content {
     position: relative;
     box-sizing: border-box;
-    width: var(--anchor-width);
-    min-width: 9rem;
-    max-width: var(--available-width);
+    width: max-content;
+    min-width: max(var(--anchor-width), 10rem);
+    max-width: min(var(--available-width), max(var(--anchor-width), 22rem));
     max-height: var(--available-height);
     overflow-x: hidden;
     overflow-y: auto;
@@ -137,15 +137,21 @@
     transform-origin: var(--transform-origin);
   }
   .sprout-select-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
     padding: 4px;
     outline: none;
   }
 
   .sprout-select-group {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
     scroll-margin-block: 4px;
   }
   .sprout-select-label {
-    padding: 4px 6px;
+    padding: 6px 8px 4px;
     color: var(--sprout-muted);
     font-size: var(--sprout-text-xs);
     font-weight: 500;
@@ -158,12 +164,13 @@
     box-sizing: border-box;
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
     min-width: 0;
-    min-height: calc(var(--sprout-control-height) - 4px);
-    padding: 4px 32px 4px 6px;
+    min-height: var(--sprout-control-height);
+    padding: 6px 32px 6px 8px;
     border-radius: var(--sprout-radius-control);
     color: var(--sprout-text);
+    line-height: 1.125rem;
     text-align: start;
     outline: none;
     cursor: pointer;
@@ -175,7 +182,11 @@
     background: var(--sprout-hover);
   }
   .sprout-select-item[data-selected] {
+    background: var(--sprout-hover);
     font-weight: 500;
+  }
+  .sprout-select-item[data-selected][data-highlighted] {
+    background: var(--sprout-active);
   }
   .sprout-select-item[data-disabled] {
     opacity: 0.5;
@@ -224,16 +235,18 @@
     justify-content: center;
     width: 100%;
     height: 24px;
-    background: var(--sprout-surface);
+    background: var(--sprout-popover);
     color: var(--sprout-muted);
     cursor: default;
   }
   .sprout-select-scroll-up {
     top: 0;
+    border-bottom: 1px solid var(--sprout-line);
     border-radius: var(--sprout-radius-panel) var(--sprout-radius-panel) 0 0;
   }
   .sprout-select-scroll-down {
     bottom: 0;
+    border-top: 1px solid var(--sprout-line);
     border-radius: 0 0 var(--sprout-radius-panel) var(--sprout-radius-panel);
   }
   .sprout-select-scroll-button svg {

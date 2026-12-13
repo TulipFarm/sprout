@@ -242,7 +242,7 @@
   "calendar": {
     "size": {
       "own": 2934,
-      "total": 79289
+      "total": 79291
     },
     "accessibility": 1,
     "behavior": 21,
@@ -1314,10 +1314,10 @@
   "select": {
     "size": {
       "own": 2431,
-      "total": 56399
+      "total": 56400
     },
     "accessibility": 1,
-    "behavior": 17,
+    "behavior": 18,
     "compiler": {
       "compiled": 10,
       "bailouts": 0
@@ -1378,7 +1378,7 @@
   "share": {
     "size": {
       "own": 3098,
-      "total": 83194
+      "total": 83190
     },
     "accessibility": 0,
     "behavior": 7,
