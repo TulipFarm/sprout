@@ -88,9 +88,9 @@ export interface SelectContentProps extends SelectPrimitive.Popup.Props, Positio
 export function SelectContent({
   side = 'bottom',
   sideOffset = 4,
-  align = 'center',
+  align = 'start',
   alignOffset = 0,
-  alignItemWithTrigger = true,
+  alignItemWithTrigger = false,
   collisionPadding = 8,
   collisionAvoidance,
   sticky,

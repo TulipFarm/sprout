@@ -198,6 +198,24 @@ describe('Select in a real browser', () => {
     expect(getComputedStyle(content()).transitionDuration).toBe('0s');
   });
 
+  it('sizes popup to fit longer option labels below a narrow trigger', async () => {
+    const screen = await render(
+      <div style={{ padding: 24 }}>
+        <Choice label="Status" size="sm" value="Failed" items={['Failed', 'Running workflow', 'Waiting to continue']} />
+      </div>,
+    );
+    const trigger = screen.getByRole('combobox', { name: 'Status' });
+    await trigger.click();
+    await settle();
+    const triggerBox = trigger.element().getBoundingClientRect();
+    const popupBox = content().getBoundingClientRect();
+    const waiting = page.getByRole('option', { name: 'Waiting to continue' }).element().getBoundingClientRect();
+    expect(popupBox.top).toBeGreaterThanOrEqual(triggerBox.bottom);
+    expect(Math.abs(popupBox.left - triggerBox.left)).toBeLessThanOrEqual(2);
+    expect(popupBox.width).toBeGreaterThan(triggerBox.width);
+    expect(waiting.height).toBeLessThanOrEqual(36);
+  });
+
   it('keyboard focus shows a 2px solid ring', async () => {
     const screen = await render(<Choice label="Calendar" items={['Work']} />);
     await userEvent.tab();

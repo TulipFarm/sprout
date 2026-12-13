@@ -18,8 +18,8 @@ import {
   <h1 class="docs-title">Select</h1>
   <p class="docs-lead">
     A button that opens a list of choices and shows the one you picked. Use it for forms, filters, pagination, and
-    compact toolbars. The chosen item lines up over the trigger, arrow keys move through the list, and typing jumps to a
-    match.
+    compact toolbars. The list opens below the trigger and sizes to its options, arrow keys move through the list, and
+    typing jumps to a match.
   </p>
   <ComponentMeta name="select" />
   <InstallSection name="select" />
@@ -153,9 +153,8 @@ const durations = [
     </p>
     <p>
       <code>SelectContent</code> renders its own portal, positioner, list, and scroll arrows. It takes <code>side</code>{' '}
-      (bottom), <code>align</code>
-      (center), <code>sideOffset</code> (4), <code>alignOffset</code> (0), <code>alignItemWithTrigger</code> (true),{' '}
-      <code>collisionPadding</code> (8), and <code>container</code>.
+      (bottom), <code>align</code> (start), <code>sideOffset</code> (4), <code>alignOffset</code> (0),{' '}
+      <code>alignItemWithTrigger</code> (false), <code>collisionPadding</code> (8), and <code>container</code>.
     </p>
     <p>
       <code>SelectValue</code>, <code>SelectItem</code>, <code>SelectGroup</code>, <code>SelectLabel</code>,{' '}
