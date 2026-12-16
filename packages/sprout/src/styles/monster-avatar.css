@@ -40,7 +40,7 @@
     }
   }
   .sprout-monster-figure,
-  .sprout-monster-layer {
+  .sprout-monster[data-slot='monster-avatar'] .sprout-monster-figure > svg.sprout-monster-layer {
     position: absolute;
     inset: 0;
     width: 100%;
