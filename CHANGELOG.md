@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.20.3](https://github.com/TulipFarm/sprout/compare/v0.20.2...v0.20.3) (2026-12-16)
+
+### ⚠ BREAKING CHANGES
+
+* remove AgentAvatar component ([#119](https://github.com/TulipFarm/sprout/issues/119))
+
+### Code Refactoring
+
+* remove AgentAvatar component ([#119](https://github.com/TulipFarm/sprout/issues/119)) ([249da37](https://github.com/TulipFarm/sprout/commit/249da3723512064a2456b1a868805e15a73eb616))
+
 ## [0.20.2](https://github.com/TulipFarm/sprout/compare/v0.20.1...v0.20.2) (2026-12-13)
 
 ### Bug Fixes
