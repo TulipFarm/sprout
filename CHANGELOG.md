@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.20.4](https://github.com/TulipFarm/sprout/compare/v0.20.3...v0.20.4) (2026-12-16)
+
+### Features
+
+* **monster-avatar:** add portrait variant for small sizes ([#122](https://github.com/TulipFarm/sprout/issues/122)) ([016c11a](https://github.com/TulipFarm/sprout/commit/016c11ab44f44fc45fdbcd6279a101ce38181d81))
+
 ## [0.20.3](https://github.com/TulipFarm/sprout/compare/v0.20.2...v0.20.3) (2026-12-16)
 
 ### ⚠ BREAKING CHANGES

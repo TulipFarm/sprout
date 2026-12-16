@@ -102,7 +102,7 @@ for notes on each one.
 
 <!-- bundle-size:start -->
 
-Full library: **898.9 kB** gzip. Each component path is smaller. Sizes are minified, with React and other peer dependencies left out.
+Full library: **899.3 kB** gzip. Each component path is smaller. Sizes are minified, with React and other peer dependencies left out.
 
 <details>
 <summary>Size of each component</summary>
@@ -113,7 +113,7 @@ Full library: **898.9 kB** gzip. Each component path is smaller. Sizes are minif
 | `a2ui/catalog`      |   52.3 kB |  18.3 kB |  16.4 kB |
 | `accordion`         |  182.0 kB |  53.6 kB |  44.7 kB |
 | `agent-fanout`      |  361.1 kB | 116.9 kB |  99.0 kB |
-| `monster-avatar`    |   69.8 kB |  22.9 kB |  19.9 kB |
+| `monster-avatar`    |   71.0 kB |  23.3 kB |  20.3 kB |
 | `alert`             |   36.5 kB |  11.8 kB |  10.4 kB |
 | `alert-dialog`      |  284.2 kB |  87.8 kB |  75.0 kB |
 | `aspect-ratio`      |   31.6 kB |  10.0 kB |   8.7 kB |
@@ -203,7 +203,7 @@ Full library: **898.9 kB** gzip. Each component path is smaller. Sizes are minif
 | `skeleton`          |   36.5 kB |  11.9 kB |  10.4 kB |
 | `slider`            |   84.9 kB |  29.8 kB |  26.2 kB |
 | `spinner`           |  151.8 kB |  42.3 kB |  35.1 kB |
-| `state-panel`       |  531.9 kB | 173.0 kB | 144.4 kB |
+| `state-panel`       |  533.2 kB | 173.4 kB | 144.6 kB |
 | `state-sample`      |   34.8 kB |  10.8 kB |   9.5 kB |
 | `status`            |   35.6 kB |  11.5 kB |  10.0 kB |
 | `switch`            |   51.6 kB |  17.6 kB |  15.6 kB |
