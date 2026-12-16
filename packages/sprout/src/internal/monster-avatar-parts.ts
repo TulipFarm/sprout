@@ -5,18 +5,19 @@ export interface Palette {
   shade: string;
   light: string;
   accent: string;
+  bgDark: string;
 }
 
 export const palettes = {
-  yellow: { body: '#ffd23f', shade: '#e9a91d', light: '#fff1b0', accent: '#ff6b8b' },
-  blue: { body: '#4aa3ff', shade: '#2c74d9', light: '#c4e2ff', accent: '#ffd23f' },
-  pink: { body: '#ff8fb8', shade: '#e0628f', light: '#ffd6e5', accent: '#4aa3ff' },
-  green: { body: '#6fd36a', shade: '#3fa64a', light: '#cff5c6', accent: '#ffd23f' },
-  purple: { body: '#a979ff', shade: '#7b4fe0', light: '#e3d5ff', accent: '#3fd6c2' },
-  teal: { body: '#3fd6c2', shade: '#1fa595', light: '#c6f7ef', accent: '#ff8fb8' },
-  red: { body: '#ff6464', shade: '#d63c45', light: '#ffcaca', accent: '#ffd23f' },
-  orange: { body: '#ff9f43', shade: '#e2761f', light: '#ffe1c0', accent: '#4aa3ff' },
-  lime: { body: '#b8e04a', shade: '#8db52a', light: '#edf9c6', accent: '#a979ff' },
+  yellow: { body: '#ffd23f', shade: '#d49412', light: '#fff2be', accent: '#ff6b8b', bgDark: '#362d14' },
+  blue: { body: '#4aa3ff', shade: '#2468c8', light: '#d6ebff', accent: '#ffd23f', bgDark: '#162940' },
+  pink: { body: '#ff8fb8', shade: '#cc4e7d', light: '#ffe0ec', accent: '#4aa3ff', bgDark: '#381c29' },
+  green: { body: '#6fd36a', shade: '#368f3f', light: '#daf6d6', accent: '#ffd23f', bgDark: '#17301d' },
+  purple: { body: '#a979ff', shade: '#6f42cc', light: '#eadfff', accent: '#3fd6c2', bgDark: '#271c40' },
+  teal: { body: '#3fd6c2', shade: '#188f80', light: '#d2f7f1', accent: '#ff8fb8', bgDark: '#13302d' },
+  red: { body: '#ff6b6b', shade: '#c8343c', light: '#ffe0e0', accent: '#ffd23f', bgDark: '#3a1b1e' },
+  orange: { body: '#ff9f43', shade: '#cc6416', light: '#ffe7cc', accent: '#4aa3ff', bgDark: '#382312' },
+  lime: { body: '#b8e04a', shade: '#7da11f', light: '#eff9cc', accent: '#a979ff', bgDark: '#263014' },
 } satisfies Record<string, Palette>;
 
 export type MonsterColor = keyof typeof palettes;

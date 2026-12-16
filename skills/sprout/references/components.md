@@ -1215,9 +1215,12 @@ import { Avatar, AvatarFallback, AvatarImage } from '@tulipfarm/sprout/avatar';
 import { MonsterAvatar, monsterAvatar, monsterAvatarPresets } from '@tulipfarm/sprout/monster-avatar';
 
 <MonsterAvatar agentId={agent.id} size={48} label={agent.name} />;
+<MonsterAvatar agentId={agent.id} size={32} shape="circle" />;
 <MonsterAvatar config={monsterAvatarPresets[0].config} item="headphones" />;
 monsterAvatar(agent.id); // { body, color, pattern, ears, eyes, mouth, hat, item }
 ```
+
+Avatars at `size <= 36` default to `variant="portrait"` (head-and-hat crop in a tinted `circle` or `square` `shape`); pass `variant="full"` or `variant="portrait"` to override.
 
 - Mix a character from parts: body, color, pattern, ears, eyes, mouth, hat and held item. Part props override `agentId` or `config`.
 - The same `agentId` always gets the same character. 74 presets cover common kinds of agent.

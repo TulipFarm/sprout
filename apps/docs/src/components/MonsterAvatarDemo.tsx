@@ -122,30 +122,49 @@ export function MonsterAvatarMotions() {
 }
 
 export function MonsterAvatarGallery() {
-  const [size, setSize] = useState(72);
+  const [size, setSize] = useState(32);
+  const [variant, setVariant] = useState<'auto' | 'portrait' | 'full'>('auto');
   return (
     <Frame
       title={`${monsterAvatarPresets.length} presets`}
       foot={
-        <div className="avatar-pills" role="group" aria-label="Size">
-          {[40, 72, 112].map(option => (
-            <button
-              key={option}
-              type="button"
-              className="avatar-pill-button"
-              aria-pressed={size === option}
-              onClick={() => setSize(option)}
-            >
-              {option}px
-            </button>
-          ))}
+        <div className="monster-foot">
+          <div className="avatar-pills" role="group" aria-label="Size">
+            {[24, 32, 40, 72, 112].map(option => (
+              <button
+                key={option}
+                type="button"
+                className="avatar-pill-button"
+                aria-pressed={size === option}
+                onClick={() => setSize(option)}
+              >
+                {option}px
+              </button>
+            ))}
+          </div>
+          <div className="avatar-pills" role="group" aria-label="Variant">
+            {(['auto', 'portrait', 'full'] as const).map(option => (
+              <button
+                key={option}
+                type="button"
+                className="avatar-pill-button"
+                aria-pressed={variant === option}
+                onClick={() => setVariant(option)}
+              >
+                {label(option)}
+              </button>
+            ))}
+          </div>
         </div>
       }
     >
-      <ul className="monster-gallery" style={{ '--monster-cell': `${size + 24}px` } as React.CSSProperties}>
+      <ul
+        className="monster-gallery"
+        style={{ '--monster-cell': `${Math.max(size, 48) + 24}px` } as React.CSSProperties}
+      >
         {monsterAvatarPresets.map(preset => (
           <li key={preset.name} className="avatar-cell">
-            <MonsterAvatar config={preset.config} size={size} />
+            <MonsterAvatar config={preset.config} size={size} variant={variant === 'auto' ? undefined : variant} />
             <span>{preset.name}</span>
           </li>
         ))}

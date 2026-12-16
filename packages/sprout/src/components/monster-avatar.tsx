@@ -85,12 +85,28 @@ export function monsterAvatar(agentId: string): MonsterAvatarConfig {
   };
 }
 
-const box = { x: -4, y: -8, size: 136 };
-const percent = (value: number, start: number) => `${Math.round(((value - start) / box.size) * 1000) / 10}%`;
-const origin = (x: number, y: number) => `${percent(x, box.x)} ${percent(y, box.y)}`;
-const strokes = `stroke="${ink}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"`;
+export type MonsterAvatarVariant = 'full' | 'portrait';
+export type MonsterAvatarShape = 'circle' | 'square';
+
+interface ViewBox {
+  x: number;
+  y: number;
+  size: number;
+}
+
+const fullBox: ViewBox = { x: -4, y: -8, size: 136 };
+const percent = (value: number, start: number, size: number) => `${Math.round(((value - start) / size) * 1000) / 10}%`;
+const origin = (x: number, y: number, viewBox: ViewBox = fullBox) =>
+  `${percent(x, viewBox.x, viewBox.size)} ${percent(y, viewBox.y, viewBox.size)}`;
+const strokeAttrs = (color: string, width: number) =>
+  `stroke="${color}" stroke-width="${width}" stroke-linejoin="round" stroke-linecap="round"`;
+const fullStrokes = strokeAttrs(ink, 2.6);
 
 interface Layers {
+  viewBox: ViewBox;
+  strokes: string;
+  bg: string;
+  bgDark: string;
   back: string;
   body: string;
   eyes: string;
@@ -107,8 +123,8 @@ interface Layers {
 
 const cache = new Map<string, Layers>();
 
-function layers(config: MonsterAvatarConfig): Layers {
-  const key = Object.values(config).join('/');
+function layers(config: MonsterAvatarConfig, variant: MonsterAvatarVariant = 'full'): Layers {
+  const key = `${variant}:${Object.values(config).join('/')}`;
   let result = cache.get(key);
   if (result) return result;
   const palette = palettes[config.color];
@@ -123,6 +139,41 @@ function layers(config: MonsterAvatarConfig): Layers {
   const [fx, fy] = body.face;
   const head = `transform="translate(${body.cx} ${dy}) scale(${body.sx} 1) translate(-64 0)"`;
   const face = `transform="translate(${fx} ${fy})"`;
+
+  if (variant === 'portrait') {
+    const hasHat = config.hat !== 'none';
+    const size = hasHat ? 94 : 86;
+    const viewBox: ViewBox = {
+      x: 64 + fx - size / 2,
+      y: body.top - (hasHat ? 25 : 18),
+      size,
+    };
+    const bodyStroke = strokeAttrs(palette.shade, 1.8);
+    const faceStroke = strokeAttrs(ink, 2);
+    result = {
+      viewBox,
+      strokes: faceStroke,
+      bg: palette.light,
+      bgDark: palette.bgDark,
+      back: `<g ${bodyStroke}><g ${head}>${earParts[config.ears](palette)}</g></g>`,
+      wave: '',
+      waveOrigin: '',
+      body:
+        `<g ${bodyStroke}><path d="${body.path}" fill="${palette.body}" stroke-width="2"/></g>` +
+        `<g transform="translate(${fx} ${fy + 2})">${mouthParts[config.mouth](palette)}</g>`,
+      eyes: `<g ${face}>${eyeParts[config.eyes](palette)}</g>`,
+      hat: hasHat ? `<g ${strokeAttrs(ink, 1.8)}><g ${head}>${hat.art(palette)}</g></g>` : '',
+      item: '',
+      eyeOrigin: origin(64 + fx, 60 + fy, viewBox),
+      hatOrigin: origin(body.cx, body.top, viewBox),
+      itemOrigin: '',
+      hatSway: hat.sway === true,
+      itemMotion: 'bob',
+    };
+    cache.set(key, result);
+    return result;
+  }
+
   const holding = config.item !== 'none';
   const [ix, iy] = body.item;
   const paw = (x: number, y: number) =>
@@ -132,6 +183,10 @@ function layers(config: MonsterAvatarConfig): Layers {
   const motion = item.motion ?? 'bob';
 
   result = {
+    viewBox: fullBox,
+    strokes: fullStrokes,
+    bg: palette.light,
+    bgDark: palette.bgDark,
     back:
       `<g ${head}>${earParts[config.ears](palette)}</g>` + (body.wave && !holding ? body.armRight(palette.body) : ''),
     wave: body.wave ? body.wave.art(palette.body) : '',
@@ -158,16 +213,25 @@ function layers(config: MonsterAvatarConfig): Layers {
   return result;
 }
 
-const svg = (content: string, attributes = '') =>
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${box.x} ${box.y} ${box.size} ${box.size}"${attributes}><g ${strokes}>${content}</g></svg>`;
+const svg = (content: string, viewBox: ViewBox, strokesAttr: string, background?: string) =>
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox.x} ${viewBox.y} ${viewBox.size} ${viewBox.size}">` +
+  (background
+    ? `<rect x="${viewBox.x}" y="${viewBox.y}" width="${viewBox.size}" height="${viewBox.size}" fill="${background}"/>`
+    : '') +
+  `<g ${strokesAttr}>${content}</g></svg>`;
 
-export function monsterAvatarSvg(config: MonsterAvatarConfig) {
-  const l = layers(config);
-  return svg(l.back + l.wave + l.body + l.eyes + l.hat + l.item);
+export function monsterAvatarSvg(config: MonsterAvatarConfig, variant: MonsterAvatarVariant = 'full') {
+  const l = layers(config, variant);
+  return svg(
+    l.back + l.wave + l.body + l.eyes + l.hat + l.item,
+    l.viewBox,
+    l.strokes,
+    variant === 'portrait' ? l.bg : undefined,
+  );
 }
 
-export function monsterAvatarSrc(config: MonsterAvatarConfig) {
-  return `data:image/svg+xml,${encodeURIComponent(monsterAvatarSvg(config))}`;
+export function monsterAvatarSrc(config: MonsterAvatarConfig, variant: MonsterAvatarVariant = 'full') {
+  return `data:image/svg+xml,${encodeURIComponent(monsterAvatarSvg(config, variant))}`;
 }
 
 let observer: IntersectionObserver | undefined;
@@ -186,6 +250,8 @@ export interface MonsterAvatarProps
   agentId?: string | undefined;
   config?: MonsterAvatarConfig | undefined;
   size?: number | undefined;
+  variant?: MonsterAvatarVariant | undefined;
+  shape?: MonsterAvatarShape | undefined;
   animated?: boolean | undefined;
   label?: string | undefined;
 }
@@ -204,6 +270,8 @@ export function MonsterAvatar({
   hat,
   item,
   size = 64,
+  variant,
+  shape = 'circle',
   animated = true,
   label,
   className,
@@ -213,6 +281,7 @@ export function MonsterAvatar({
   const ref = useRef<HTMLSpanElement>(null);
   useEffect(() => (animated && ref.current ? watch(ref.current) : undefined), [animated]);
 
+  const resolvedVariant: MonsterAvatarVariant = variant ?? (size <= 36 ? 'portrait' : 'full');
   const base = config ?? monsterAvatar(agentId ?? 'monster');
   const resolved: MonsterAvatarConfig = {
     body: body ?? base.body,
@@ -224,17 +293,18 @@ export function MonsterAvatar({
     hat: hat ?? base.hat,
     item: item ?? base.item,
   };
-  const l = layers(resolved);
+  const l = layers(resolved, resolvedVariant);
   const seed = hash(agentId ?? Object.values(resolved).join('/'));
+  const viewBoxAttr = `${l.viewBox.x} ${l.viewBox.y} ${l.viewBox.size} ${l.viewBox.size}`;
   const layer = (content: string, extra?: { className?: string; style?: CSSProperties; motion?: string }) =>
     content && (
       <svg
         className={cn(layerClass, extra?.className)}
-        viewBox={`${box.x} ${box.y} ${box.size} ${box.size}`}
+        viewBox={viewBoxAttr}
         style={extra?.style}
         data-motion={extra?.motion}
         aria-hidden="true"
-        dangerouslySetInnerHTML={{ __html: `<g ${strokes}>${content}</g>` }}
+        dangerouslySetInnerHTML={{ __html: `<g ${l.strokes}>${content}</g>` }}
       />
     );
 
@@ -242,6 +312,8 @@ export function MonsterAvatar({
     <span
       ref={ref}
       data-slot="monster-avatar"
+      data-variant={resolvedVariant}
+      data-shape={resolvedVariant === 'portrait' ? shape : undefined}
       data-animated={animated ? '' : undefined}
       role={label ? 'img' : undefined}
       aria-label={label}
@@ -250,6 +322,7 @@ export function MonsterAvatar({
       style={
         {
           '--sprout-monster-size': `${size}px`,
+          ...(resolvedVariant === 'portrait' ? { '--sm-bg': l.bg, '--sm-bg-dark': l.bgDark } : {}),
           '--sm-delay': `-${(seed % 5000) / 1000}s`,
           '--sm-blink': `${4 + ((seed >>> 13) % 30) / 10}s`,
           ...style,

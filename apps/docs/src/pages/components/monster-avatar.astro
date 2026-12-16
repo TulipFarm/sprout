@@ -34,9 +34,11 @@ import {
 <MonsterAvatar config={monsterAvatarPresets[0].config} label="Marketing agent" />`}
     />
     <p>
-      Part props override the character from <code>agentId</code> or <code>config</code>. Pass
-      <code>animated={'{false}'}</code> for a still avatar. Use <code>monsterAvatarSrc(config)</code> for a still
-      <code>data:</code> URL.
+      Part props override the character from <code>agentId</code> or <code>config</code>. Avatars at <code>36px</code>{' '}
+      or smaller default to <code>variant="portrait"</code> (a head-and-hat crop inside a tinted <code>circle</code> or{' '}
+      <code>square</code> <code>shape</code>); pass <code>variant="full"</code> or <code>variant="portrait"</code> to
+      override. Pass <code>animated={'{false}'}</code> for a still avatar. Use{' '}
+      <code>monsterAvatarSrc(config, variant)</code> for a still <code>data:</code> URL.
     </p>
   </section>
   <section class="prose-section">
