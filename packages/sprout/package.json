@@ -49,10 +49,6 @@
       "types": "./dist/components/agent-fanout.d.ts",
       "import": "./dist/components/agent-fanout.js"
     },
-    "./agent-avatar": {
-      "types": "./dist/components/agent-avatar.d.ts",
-      "import": "./dist/components/agent-avatar.js"
-    },
     "./monster-avatar": {
       "types": "./dist/components/monster-avatar.d.ts",
       "import": "./dist/components/monster-avatar.js"

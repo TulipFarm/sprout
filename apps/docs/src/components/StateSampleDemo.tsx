@@ -15,7 +15,7 @@ import {
   UserIcon,
   UsersIcon,
 } from '@tulipfarm/sprout/icons';
-import { AgentAvatar } from '@tulipfarm/sprout/agent-avatar';
+import { MonsterAvatar } from '@tulipfarm/sprout/monster-avatar';
 import { Badge } from '@tulipfarm/sprout/badge';
 import { BrandIcon } from '@tulipfarm/sprout/brand-icon';
 import { Button } from '@tulipfarm/sprout/button';
@@ -150,7 +150,7 @@ function FilesSample() {
   );
 }
 
-const agent = (id: string, name: string) => <AgentAvatar agentId={id} name={name} size="sm" />;
+const agent = (id: string) => <MonsterAvatar agentId={id} size={24} animated={false} />;
 
 function AgentsSample() {
   return (
@@ -158,31 +158,31 @@ function AgentsSample() {
       <SampleList
         items={[
           {
-            leading: agent('sample-collections', 'Collections assistant'),
+            leading: agent('sample-collections'),
             title: 'Collections assistant',
             detail: 'Follows up on overdue invoices',
             trailing: <Badge variant="success">Active</Badge>,
           },
           {
-            leading: agent('sample-onboarding', 'Onboarding guide'),
+            leading: agent('sample-onboarding'),
             title: 'Onboarding guide',
             detail: 'Welcomes new customers and books kickoffs',
             trailing: <Badge variant="success">Active</Badge>,
           },
           {
-            leading: agent('sample-inventory', 'Inventory watcher'),
+            leading: agent('sample-inventory'),
             title: 'Inventory watcher',
             detail: 'Flags products below reorder level',
             trailing: <Badge variant="secondary">Draft</Badge>,
           },
           {
-            leading: agent('sample-support', 'Support triage'),
+            leading: agent('sample-support'),
             title: 'Support triage',
             detail: 'Routes new tickets to the right team',
             trailing: <Badge variant="success">Active</Badge>,
           },
           {
-            leading: agent('sample-reports', 'Weekly reporter'),
+            leading: agent('sample-reports'),
             title: 'Weekly reporter',
             detail: 'Posts pipeline numbers every Monday',
             trailing: <Badge variant="secondary">Draft</Badge>,
@@ -233,25 +233,25 @@ function AgentTasksSample() {
       <SampleList
         items={[
           {
-            leading: agent('sample-collections', 'Collections assistant'),
+            leading: agent('sample-collections'),
             title: 'Send reminders for invoices past 30 days',
             detail: 'Collections assistant · Started 4m ago',
             trailing: <Badge variant="warning">Needs review</Badge>,
           },
           {
-            leading: agent('sample-onboarding', 'Onboarding guide'),
+            leading: agent('sample-onboarding'),
             title: 'Book a kickoff with Contoso',
             detail: 'Onboarding guide · Started 1h ago',
             trailing: <Badge variant="success">Completed</Badge>,
           },
           {
-            leading: agent('sample-inventory', 'Inventory watcher'),
+            leading: agent('sample-inventory'),
             title: 'List products below reorder level',
             detail: 'Inventory watcher · Started today',
             trailing: <Badge variant="success">Completed</Badge>,
           },
           {
-            leading: agent('sample-support', 'Support triage'),
+            leading: agent('sample-support'),
             title: 'Tag this week’s billing tickets',
             detail: 'Support triage · Started yesterday',
             trailing: <Badge variant="secondary">Pending</Badge>,
@@ -989,8 +989,8 @@ export function StateSampleParts() {
             <BrandIcon brand="slack" size="sm" />
           </div>
           <div className="state-sample-demo-row">
-            <code>AgentAvatar sm</code>
-            {agent('sample-collections', 'Collections assistant')}
+            <code>MonsterAvatar 24px</code>
+            {agent('sample-collections')}
           </div>
           <div className="state-sample-demo-row">
             <code>File glyph</code>

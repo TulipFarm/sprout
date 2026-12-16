@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { CheckCircleIcon, PauseIcon, PlayIcon } from '@tulipfarm/sprout/icons';
-import { AgentAvatar } from '@tulipfarm/sprout/agent-avatar';
+import { MonsterAvatar } from '@tulipfarm/sprout/monster-avatar';
 import { BrandIcon, type Brand } from '@tulipfarm/sprout/brand-icon';
 import { Button } from '@tulipfarm/sprout/button';
 import {
@@ -419,7 +419,7 @@ export function GradientBannerAgentActivity() {
               <GradientBannerPanel>
                 <div className="gradient-demo-agent-body">
                   <div className="gradient-demo-agent-head">
-                    <AgentAvatar agentId={agent.id} name={agent.name} size="lg" />
+                    <MonsterAvatar agentId={agent.id} size={40} />
                     <div className="gradient-demo-agent-copy">
                       <p>{agent.name}</p>
                       <p>{agent.task}</p>
@@ -458,7 +458,7 @@ export function GradientBannerAgentActivity() {
             <div className="gradient-demo-center gradient-demo-roster">
               {agents.map((item, index) => (
                 <span key={item.id} data-active={index === active || undefined}>
-                  <AgentAvatar agentId={item.id} name={item.name} size="sm" />
+                  <MonsterAvatar agentId={item.id} size={24} />
                 </span>
               ))}
             </div>

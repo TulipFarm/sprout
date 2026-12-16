@@ -31,22 +31,6 @@
       "warnings": 0
     }
   },
-  "agent-avatar": {
-    "size": {
-      "own": 25220,
-      "total": 39021
-    },
-    "accessibility": 0,
-    "behavior": 6,
-    "compiler": {
-      "compiled": 1,
-      "bailouts": 0
-    },
-    "doctor": {
-      "errors": 0,
-      "warnings": 0
-    }
-  },
   "agent-fanout": {
     "size": {
       "own": 6723,
@@ -1490,7 +1474,7 @@
   "state-panel": {
     "size": {
       "own": 2143,
-      "total": 66188
+      "total": 48799
     },
     "accessibility": 1,
     "behavior": 15,
@@ -1505,8 +1489,8 @@
   },
   "state-panel-samples": {
     "size": {
-      "own": 5252,
-      "total": 64623
+      "own": 5246,
+      "total": 47441
     },
     "accessibility": 1,
     "behavior": 19,

@@ -17,7 +17,7 @@ placeholders at a fixed `ratio` (width divided by height, such as `16 / 9`) as
 their width changes. It is a relative `div` that takes all `div` props.
 
 Avatar (`@tulipfarm/sprout/avatar`) provides image avatars with initials
-fallbacks, four sizes, badges, overlapping groups, seeded agent artwork, and
+fallbacks, four sizes, badges, overlapping groups, and
 gradient entity avatars for people and workspaces in circle or square shapes.
 
 Badge (`@tulipfarm/sprout/badge`) labels status, counts, and metadata in nine

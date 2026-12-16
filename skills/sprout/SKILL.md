@@ -215,7 +215,6 @@ Import path is `@tulipfarm/sprout/<slug>`.
 
 | Component       | Slug              | Use when                                                                         |
 | --------------- | ----------------- | -------------------------------------------------------------------------------- |
-| Agent Avatar    | `agent-avatar`    | An agent's picture, built in and picked from its id. No hosting needed.          |
 | Attachment      | `attachment`      | File rows, cards, chips, upload states, drop zone.                               |
 | Avatar          | `avatar`          | People and workspaces, with initials fallback and groups.                        |
 | Badge           | `badge`           | Status, count, or metadata label. Nine tones.                                    |

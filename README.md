@@ -102,7 +102,7 @@ for notes on each one.
 
 <!-- bundle-size:start -->
 
-Full library: **928.2 kB** gzip. Each component path is smaller. Sizes are minified, with React and other peer dependencies left out.
+Full library: **898.9 kB** gzip. Each component path is smaller. Sizes are minified, with React and other peer dependencies left out.
 
 <details>
 <summary>Size of each component</summary>
@@ -112,113 +112,112 @@ Full library: **928.2 kB** gzip. Each component path is smaller. Sizes are minif
 | `a2ui`              | 1518.3 kB | 458.3 kB | 380.0 kB |
 | `a2ui/catalog`      |   52.3 kB |  18.3 kB |  16.4 kB |
 | `accordion`         |  182.0 kB |  53.6 kB |  44.7 kB |
-| `agent-fanout`      |  361.1 kB | 117.0 kB |  99.0 kB |
-| `agent-avatar`      |  139.2 kB |  40.3 kB |  34.4 kB |
+| `agent-fanout`      |  361.1 kB | 116.9 kB |  99.0 kB |
 | `monster-avatar`    |   69.8 kB |  22.9 kB |  19.9 kB |
 | `alert`             |   36.5 kB |  11.8 kB |  10.4 kB |
 | `alert-dialog`      |  284.2 kB |  87.8 kB |  75.0 kB |
 | `aspect-ratio`      |   31.6 kB |  10.0 kB |   8.7 kB |
-| `attachment`        |  435.9 kB | 138.5 kB | 115.7 kB |
+| `attachment`        |  435.9 kB | 138.5 kB | 115.9 kB |
 | `avatar`            |   45.4 kB |  15.0 kB |  13.2 kB |
 | `badge`             |   36.3 kB |  11.8 kB |  10.3 kB |
-| `board`             |  562.1 kB | 179.3 kB | 149.9 kB |
-| `brand-icon`        |  196.5 kB |  70.5 kB |  61.6 kB |
+| `board`             |  562.1 kB | 179.1 kB | 149.9 kB |
+| `brand-icon`        |  196.5 kB |  70.6 kB |  61.6 kB |
 | `breadcrumb`        |  156.6 kB |  44.0 kB |  36.6 kB |
 | `button`            |  165.7 kB |  48.4 kB |  39.6 kB |
 | `button-group`      |   39.3 kB |  12.5 kB |  11.0 kB |
 | `calendar`          |  423.9 kB | 132.8 kB | 113.1 kB |
-| `canvas`            |  343.4 kB | 108.6 kB |  93.0 kB |
+| `canvas`            |  343.4 kB | 108.7 kB |  93.0 kB |
 | `card`              |   36.8 kB |  11.9 kB |  10.4 kB |
 | `carousel`          |  174.3 kB |  51.4 kB |  42.3 kB |
 | `chart`             |  602.7 kB | 170.8 kB | 140.2 kB |
-| `timeline`          |  766.3 kB | 219.6 kB | 180.1 kB |
+| `timeline`          |  766.3 kB | 219.6 kB | 180.2 kB |
 | `chat-confirmation` |  186.8 kB |  53.7 kB |  45.6 kB |
 | `chat-plan`         |  153.4 kB |  42.9 kB |  35.6 kB |
-| `chat-sources`      |  315.8 kB |  98.4 kB |  83.9 kB |
-| `chat-input`        | 1048.9 kB | 339.3 kB | 281.7 kB |
-| `chat-window`       |  389.1 kB | 122.7 kB | 102.4 kB |
-| `checkbox`          |  177.2 kB |  52.5 kB |  43.6 kB |
+| `chat-sources`      |  315.8 kB |  98.3 kB |  83.9 kB |
+| `chat-input`        | 1048.9 kB | 339.3 kB | 281.6 kB |
+| `chat-window`       |  389.1 kB | 122.7 kB | 102.3 kB |
+| `checkbox`          |  177.2 kB |  52.5 kB |  43.7 kB |
 | `choice-list`       |  158.4 kB |  45.0 kB |  37.1 kB |
-| `code-block`        |  185.5 kB |  55.3 kB |  45.8 kB |
+| `code-block`        |  185.5 kB |  55.3 kB |  45.9 kB |
 | `collapsible`       |   56.8 kB |  19.1 kB |  16.9 kB |
-| `combobox`          |  381.1 kB | 121.4 kB | 102.0 kB |
-| `command`           |  293.9 kB |  91.7 kB |  77.8 kB |
-| `context-menu`      |  359.8 kB | 111.9 kB |  95.1 kB |
+| `combobox`          |  381.1 kB | 121.3 kB | 102.1 kB |
+| `command`           |  293.9 kB |  91.7 kB |  77.9 kB |
+| `context-menu`      |  359.8 kB | 111.8 kB |  95.0 kB |
 | `dialog`            |  284.7 kB |  88.0 kB |  75.2 kB |
 | `direction`         |    1.5 kB |   0.8 kB |   0.7 kB |
 | `dropdown-menu`     |  356.6 kB | 110.6 kB |  94.4 kB |
-| `field`             |  215.6 kB |  65.2 kB |  54.9 kB |
-| `file-explorer`     |  264.8 kB |  82.6 kB |  69.1 kB |
+| `field`             |  215.6 kB |  65.2 kB |  54.8 kB |
+| `file-explorer`     |  264.8 kB |  82.6 kB |  69.0 kB |
 | `file-viewer`       |  413.1 kB | 131.6 kB | 110.2 kB |
-| `form`              |  224.1 kB |  68.5 kB |  57.0 kB |
+| `form`              |  224.1 kB |  68.5 kB |  57.1 kB |
 | `glass-banner`      |   34.3 kB |  11.0 kB |   9.6 kB |
 | `gradient-banner`   |   33.5 kB |  10.7 kB |   9.4 kB |
 | `hover-card`        |  164.5 kB |  56.6 kB |  49.4 kB |
-| `input`             |  225.9 kB |  68.3 kB |  57.7 kB |
+| `input`             |  225.9 kB |  68.3 kB |  57.8 kB |
 | `input-group`       |  233.5 kB |  72.1 kB |  59.7 kB |
 | `icons`             |  123.1 kB |  33.5 kB |  27.3 kB |
-| `input-otp`         |  183.4 kB |  54.6 kB |  45.7 kB |
+| `input-otp`         |  183.4 kB |  54.6 kB |  45.8 kB |
 | `kbd`               |   31.7 kB |  10.0 kB |   8.7 kB |
-| `knowledge-base`    |  424.4 kB | 137.7 kB | 115.6 kB |
+| `knowledge-base`    |  424.4 kB | 137.6 kB | 115.6 kB |
 | `label`             |   31.5 kB |  10.0 kB |   8.7 kB |
 | `mention-list`      |  168.0 kB |  49.0 kB |  40.2 kB |
-| `menubar`           |  361.9 kB | 113.3 kB |  96.1 kB |
+| `menubar`           |  361.9 kB | 113.3 kB |  95.9 kB |
 | `message`           |   37.5 kB |  12.1 kB |  10.6 kB |
-| `message-actions`   |  308.9 kB |  97.6 kB |  82.3 kB |
+| `message-actions`   |  308.9 kB |  96.6 kB |  82.3 kB |
 | `message-response`  |  352.8 kB | 105.2 kB |  90.5 kB |
 | `message-rich-text` |  443.9 kB | 141.0 kB | 117.6 kB |
 | `message-scroller`  |  183.1 kB |  53.3 kB |  44.3 kB |
 | `metric`            |   32.5 kB |  10.3 kB |   9.0 kB |
 | `model-selector`    |  387.8 kB | 127.0 kB | 107.0 kB |
-| `navigation-menu`   |  300.2 kB |  94.9 kB |  80.3 kB |
+| `navigation-menu`   |  300.2 kB |  94.9 kB |  80.5 kB |
 | `notice-banner`     |   31.9 kB |  10.1 kB |   8.8 kB |
 | `page-content`      |   31.5 kB |  10.0 kB |   8.7 kB |
 | `page-header`       |  168.5 kB |  49.1 kB |  40.2 kB |
-| `pagination`        |  167.4 kB |  48.8 kB |  40.0 kB |
-| `plan-outline`      |  182.6 kB |  53.7 kB |  44.6 kB |
-| `popover`           |  179.3 kB |  61.1 kB |  52.8 kB |
+| `pagination`        |  167.4 kB |  48.8 kB |  40.1 kB |
+| `plan-outline`      |  182.6 kB |  52.0 kB |  44.6 kB |
+| `popover`           |  179.3 kB |  61.1 kB |  52.9 kB |
 | `presence-cursor`   |   32.1 kB |  10.2 kB |   8.9 kB |
 | `progress`          |   41.1 kB |  13.5 kB |  11.8 kB |
-| `prompt-list`       |  316.6 kB | 102.5 kB |  87.6 kB |
-| `questionnaire`     |  183.9 kB |  53.0 kB |  45.1 kB |
+| `prompt-list`       |  316.6 kB | 102.5 kB |  87.7 kB |
+| `questionnaire`     |  183.9 kB |  53.0 kB |  45.0 kB |
 | `radio-group`       |   82.2 kB |  28.2 kB |  25.0 kB |
 | `reasoning-effort`  |   36.9 kB |  12.4 kB |  10.8 kB |
 | `record-list`       |  173.7 kB |  51.0 kB |  41.9 kB |
 | `resizable`         |   40.8 kB |  13.7 kB |  12.1 kB |
-| `result-card`       |  351.2 kB | 114.2 kB |  95.9 kB |
+| `result-card`       |  351.2 kB | 114.2 kB |  96.1 kB |
 | `result-notice`     |  151.5 kB |  42.2 kB |  35.0 kB |
 | `review-card`       |  179.5 kB |  51.1 kB |  43.6 kB |
-| `rich-text-editor`  |  581.0 kB | 179.7 kB | 152.4 kB |
-| `schema-diagram`    |  423.6 kB | 137.8 kB | 112.9 kB |
-| `sql-viewer`        |  429.1 kB | 140.0 kB | 114.8 kB |
+| `rich-text-editor`  |  581.0 kB | 179.6 kB | 152.2 kB |
+| `schema-diagram`    |  423.6 kB | 137.8 kB | 112.8 kB |
+| `sql-viewer`        |  429.1 kB | 140.0 kB | 114.7 kB |
 | `scroll-area`       |   58.7 kB |  20.0 kB |  17.7 kB |
 | `search-dialog`     |  302.3 kB |  93.6 kB |  79.9 kB |
 | `search-field`      |  234.2 kB |  72.3 kB |  59.9 kB |
-| `select`            |  346.9 kB | 109.8 kB |  93.0 kB |
+| `select`            |  346.9 kB | 109.8 kB |  93.1 kB |
 | `selection-slot`    |   32.9 kB |  10.5 kB |   9.2 kB |
 | `separator`         |   38.3 kB |  12.2 kB |  10.8 kB |
 | `settings-list`     |   32.5 kB |  10.2 kB |   8.9 kB |
-| `share`             |  426.1 kB | 135.2 kB | 113.4 kB |
-| `sheet`             |  327.3 kB | 102.9 kB |  88.2 kB |
+| `share`             |  426.1 kB | 135.2 kB | 113.3 kB |
+| `sheet`             |  327.3 kB | 102.9 kB |  88.1 kB |
 | `sidebar`           |  368.2 kB | 117.6 kB |  98.3 kB |
 | `skeleton`          |   36.5 kB |  11.9 kB |  10.4 kB |
-| `slider`            |   84.9 kB |  29.8 kB |  26.3 kB |
+| `slider`            |   84.9 kB |  29.8 kB |  26.2 kB |
 | `spinner`           |  151.8 kB |  42.3 kB |  35.1 kB |
-| `state-panel`       |  592.2 kB | 186.8 kB | 155.7 kB |
+| `state-panel`       |  531.9 kB | 173.0 kB | 144.4 kB |
 | `state-sample`      |   34.8 kB |  10.8 kB |   9.5 kB |
-| `status`            |   35.6 kB |  11.5 kB |  10.1 kB |
-| `switch`            |   51.6 kB |  17.7 kB |  15.6 kB |
-| `table`             |  645.3 kB | 200.4 kB | 168.7 kB |
+| `status`            |   35.6 kB |  11.5 kB |  10.0 kB |
+| `switch`            |   51.6 kB |  17.6 kB |  15.6 kB |
+| `table`             |  645.3 kB | 200.4 kB | 168.9 kB |
 | `table-nuqs`        |    2.1 kB |   1.1 kB |   1.0 kB |
 | `tabs`              |   81.6 kB |  27.9 kB |  24.7 kB |
-| `task-tree`         |  428.4 kB | 138.4 kB | 114.3 kB |
+| `task-tree`         |  428.4 kB | 138.4 kB | 114.2 kB |
 | `textarea`          |  215.9 kB |  65.2 kB |  54.9 kB |
-| `toast`             |  297.3 kB |  93.5 kB |  80.3 kB |
-| `toggle`            |   47.5 kB |  16.0 kB |  14.1 kB |
+| `toast`             |  297.3 kB |  94.5 kB |  80.1 kB |
+| `toggle`            |   47.5 kB |  16.0 kB |  14.2 kB |
 | `toggle-group`      |   68.5 kB |  23.4 kB |  20.7 kB |
 | `tool-activity`     |  194.9 kB |  58.1 kB |  48.2 kB |
-| `toolbar-status`    |  304.4 kB |  94.4 kB |  80.9 kB |
-| `tooltip`           |  166.0 kB |  57.0 kB |  49.7 kB |
+| `toolbar-status`    |  304.4 kB |  94.4 kB |  80.8 kB |
+| `tooltip`           |  166.0 kB |  57.1 kB |  49.8 kB |
 | `typed-text`        |   32.5 kB |  10.5 kB |   9.1 kB |
 | `view-switcher`     |  381.9 kB | 119.7 kB | 101.0 kB |
 | `web-source`        |  152.3 kB |  42.7 kB |  35.4 kB |
@@ -235,7 +234,7 @@ CI compares sizes on each pull request. Run `pnpm size` to see them locally.
 | **Overlays**            | Dialog · Alert Dialog · Sheet · Popover · Hover Card · Tooltip · Dropdown Menu · Context Menu · Menubar · Command · Search Dialog · Toast                                                                                                                                 |
 | **Layout & navigation** | Sidebar · Navigation Menu · Breadcrumb · Pagination · Tabs · View Switcher · Accordion · Collapsible · Page Header · Page Content · Settings List · Card · Carousel · Resizable · Scroll Area · Separator · Aspect Ratio · Direction · Canvas                             |
 | **Feedback**            | Alert · Notice Banner · Badge · Progress · Spinner · Skeleton · State Panel · State Sample · Status · Task Tree                                                                                                                                                           |
-| **Data display**        | Table · Chart · Metric · Code Block · File Viewer · Schema Diagram · Avatar · Agent Avatar · Monster Avatar · Brand Icon · Attachment · Typed Text · Gradient Banner · Glass Banner                                                                                       |
+| **Data display**        | Table · Chart · Metric · Code Block · File Viewer · Schema Diagram · Avatar · Monster Avatar · Brand Icon · Attachment · Typed Text · Gradient Banner · Glass Banner                                                                                                      |
 | **Agents & chat**       | A2UI Surface · Message · Message Actions · Message Response · Message Rich Text · Message Scroller · Chat Confirmation · Chat Plan · Chat Sources · Knowledge Base · Model Selector · Plan Outline · Prompt List · Result Card · Review Card · Tool Activity · Web Source |
 
 ## Theming
@@ -286,7 +285,6 @@ pnpm dev        # docs and live examples at http://localhost:4321
 ```
 
 After you change package code, run `pnpm --filter @tulipfarm/sprout build`.
-After you change agent avatar artwork in `packages/sprout/artwork/agent-avatars`, run `pnpm avatars`.
 
 ```sh
 pnpm build

@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { Menu } from '@base-ui/react/menu';
 import { CheckCircleIcon, CheckIcon, ChevronDownIcon, CursorIcon, UserAddIcon } from '@tulipfarm/sprout/icons';
-import { AgentAvatar } from '@tulipfarm/sprout/agent-avatar';
+import { MonsterAvatar } from '@tulipfarm/sprout/monster-avatar';
 import {
   Avatar,
   AvatarBadge,
@@ -298,7 +298,7 @@ export function AgentCompositions() {
         <ul className="avatar-list">
           {sampleAgents.map(agent => (
             <li key={agent.id}>
-              <AgentAvatar agentId={agent.id} name={agent.name} size="sm" />
+              <MonsterAvatar agentId={agent.id} size={24} />
               <span className="avatar-list-copy">
                 <span className="avatar-list-title">{agent.name}</span>
                 <span className="avatar-list-detail">{agent.detail}</span>
@@ -323,7 +323,7 @@ export function AgentCompositions() {
               <tr key={agent.id}>
                 <td>
                   <span className="avatar-inline">
-                    <AgentAvatar agentId={agent.id} name={agent.name} />
+                    <MonsterAvatar agentId={agent.id} size={32} />
                     <a href="#agents-table">{agent.name}</a>
                   </span>
                 </td>
@@ -344,7 +344,7 @@ export function AgentCompositions() {
           onChange={event => setDraftName(event.target.value)}
         />
         <div className="avatar-header">
-          <AgentAvatar agentId="draft-agent-example" name={draftName.trim() || 'New agent'} size="lg" />
+          <MonsterAvatar agentId="draft-agent-example" size={40} />
           <span className="avatar-list-copy">
             <span className="avatar-list-title" data-testid="draft-title">
               {draftName.trim() || 'Your new agent'}
@@ -356,7 +356,7 @@ export function AgentCompositions() {
       </Frame>
       <Frame title="Agent showcase" label="Sample agent showcase">
         <div className="avatar-header">
-          <AgentAvatar agentId={current.id} name={current.name} size="lg" />
+          <MonsterAvatar agentId={current.id} size={40} />
           <span className="avatar-list-copy">
             <span className="avatar-list-title">{current.name}</span>
             <span className="avatar-list-detail">{current.detail}</span>
@@ -391,7 +391,7 @@ export function AgentCompositions() {
               data-active={index === active || undefined}
               onClick={() => setActive(index)}
             >
-              <AgentAvatar agentId={agent.id} name={agent.name} size="sm" />
+              <MonsterAvatar agentId={agent.id} size={24} />
             </button>
           ))}
         </div>
@@ -400,7 +400,7 @@ export function AgentCompositions() {
         <ol className="avatar-workflow">
           <li>
             <span className="avatar-workflow-identity" aria-hidden="true">
-              <AgentAvatar agentId="sample-collections" name="Collections assistant" />
+              <MonsterAvatar agentId="sample-collections" size={32} />
             </span>
             <span className="avatar-list-copy">
               <span className="avatar-list-title">Collections assistant</span>

@@ -87,8 +87,8 @@ describe('State panel samples in a real browser', () => {
     await render(<Gallery />);
     expect(texts(scene('chats'), '.sprout-state-sample-tab')).toEqual(['Active', 'Archived']);
     expect(scene('files').querySelectorAll('[data-slot="file-type-icon"]')).toHaveLength(3);
-    expect(scene('agents').querySelectorAll('[data-agent-avatar]')).toHaveLength(5);
-    expect(scene('tasks').querySelectorAll('[data-agent-avatar]')).toHaveLength(4);
+    expect(scene('agents').querySelectorAll('[data-slot="monster-avatar"]')).toHaveLength(5);
+    expect(scene('tasks').querySelectorAll('[data-slot="monster-avatar"]')).toHaveLength(4);
     expect(texts(scene('projects'), '.sprout-state-panel-samples-group')).toEqual([
       'Active projects',
       'Archived projects',
@@ -147,7 +147,7 @@ describe('State panel samples in a real browser', () => {
     expect(box('[data-scene="tables"] .sprout-state-sample-row').height).toBe(40);
     expect(box('[data-scene="chats"] .sprout-state-sample-item').height).toBeGreaterThanOrEqual(56);
     expect(box('[data-scene="teams"] [data-slot="state-sample-mark"]').width).toBe(28);
-    const avatar = box('[data-scene="agents"] [data-agent-avatar]');
+    const avatar = box('[data-scene="agents"] [data-slot="monster-avatar"]');
     expect(avatar.width).toBe(avatar.height);
     const chat = box('[data-scene="create"] .sprout-state-panel-samples-chat');
     const bubble = box('[data-scene="create"] .sprout-state-panel-samples-bubble');

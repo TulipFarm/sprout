@@ -19,7 +19,7 @@ import {
   tabsListVariantNames,
   type TabsListVariant,
 } from '@tulipfarm/sprout/tabs';
-import { AgentAvatar } from '@tulipfarm/sprout/agent-avatar';
+import { MonsterAvatar } from '@tulipfarm/sprout/monster-avatar';
 import { Badge, type BadgeVariant } from '@tulipfarm/sprout/badge';
 import { Button } from '@tulipfarm/sprout/button';
 import { Popover, PopoverContent, PopoverTrigger } from '@tulipfarm/sprout/popover';
@@ -480,7 +480,7 @@ export function TabsBuilder() {
         </div>
         <section aria-label="Draft agent" className="tabs-demo-preview">
           <div className="tabs-demo-preview-head">
-            <AgentAvatar agentId="weekly-report" name={name.trim() || 'New agent'} size="lg" />
+            <MonsterAvatar agentId="weekly-report" size={40} />
             <span className="tabs-demo-list-main">
               <h4>{name.trim() || 'Your new agent'}</h4>
               <span className="tabs-demo-muted">Personal agent</span>
