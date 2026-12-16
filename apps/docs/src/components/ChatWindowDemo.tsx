@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { CalendarSearchIcon, DatabaseIcon, DocumentTextIcon, LaptopIcon, MoreIcon } from '@tulipfarm/sprout/icons';
-import { AgentAvatar } from '@tulipfarm/sprout/agent-avatar';
+import { MonsterAvatar } from '@tulipfarm/sprout/monster-avatar';
 import { BrandIcon } from '@tulipfarm/sprout/brand-icon';
 import {
   Breadcrumb,
@@ -323,7 +323,7 @@ export function ChatWindowPlayground() {
           {stage && (
             <ChatWindow open={open} onOpenChange={setOpen} layout={layout} onLayoutChange={setLayout} corner={corner}>
               <ChatWindowLauncher>
-                <AgentAvatar agentId="bud" name="Bud" size="sm" />
+                <MonsterAvatar agentId="bud" size={24} />
                 Bud
               </ChatWindowLauncher>
               <ChatWindowContent container={stage}>

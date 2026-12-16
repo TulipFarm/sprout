@@ -1,9 +1,9 @@
-import { AgentAvatar } from '../../components/agent-avatar.js';
+import { MonsterAvatar } from '../../components/monster-avatar.js';
 import { TasksIcon } from '../../components/icons.js';
 import { SampleList, SampleWindow } from '../../components/state-sample.js';
 import { badge, type StatePanelSampleProps } from './shared.js';
 
-const agent = (id: string, name: string) => <AgentAvatar agentId={id} name={name} size="sm" />;
+const agent = (id: string) => <MonsterAvatar agentId={id} size={24} animated={false} />;
 
 export function AgentTasksSample(props: StatePanelSampleProps) {
   return (
@@ -11,25 +11,25 @@ export function AgentTasksSample(props: StatePanelSampleProps) {
       <SampleList
         items={[
           {
-            leading: agent('sample-collections', 'Collections assistant'),
+            leading: agent('sample-collections'),
             title: 'Send reminders for invoices past 30 days',
             detail: 'Collections assistant · Started 4m ago',
             trailing: badge('warning', 'Needs review'),
           },
           {
-            leading: agent('sample-onboarding', 'Onboarding guide'),
+            leading: agent('sample-onboarding'),
             title: 'Book a kickoff with Contoso',
             detail: 'Onboarding guide · Started 1h ago',
             trailing: badge('success', 'Completed'),
           },
           {
-            leading: agent('sample-inventory', 'Inventory watcher'),
+            leading: agent('sample-inventory'),
             title: 'List products below reorder level',
             detail: 'Inventory watcher · Started today',
             trailing: badge('success', 'Completed'),
           },
           {
-            leading: agent('sample-support', 'Support triage'),
+            leading: agent('sample-support'),
             title: 'Tag this week’s billing tickets',
             detail: 'Support triage · Started yesterday',
             trailing: badge('secondary', 'Pending'),

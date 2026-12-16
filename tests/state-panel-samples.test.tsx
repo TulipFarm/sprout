@@ -83,11 +83,10 @@ describe('State panel samples', () => {
     expect(html).toContain('data-kind="document"');
   });
 
-  it('draws Agents and Agent tasks with small agent avatars and status badges', () => {
+  it('draws Agents and Agent tasks with small monster avatars and status badges', () => {
     const agents = renderToString(<AgentsSample />);
     expect(crumbs(agents)).toEqual(['Agents']);
-    expect(count(agents, /data-agent-avatar=""/)).toBe(5);
-    expect(count(agents, /data-size="sm"/)).toBeGreaterThanOrEqual(5);
+    expect(count(agents, /data-slot="monster-avatar"/)).toBe(5);
     expect(badges(agents)).toEqual([
       'success:Active',
       'success:Active',
@@ -97,7 +96,7 @@ describe('State panel samples', () => {
     ]);
     const tasks = renderToString(<AgentTasksSample />);
     expect(crumbs(tasks)).toEqual(['My agent tasks']);
-    expect(count(tasks, /data-agent-avatar=""/)).toBe(4);
+    expect(count(tasks, /data-slot="monster-avatar"/)).toBe(4);
     expect(badges(tasks)).toEqual([
       'warning:Needs review',
       'success:Completed',

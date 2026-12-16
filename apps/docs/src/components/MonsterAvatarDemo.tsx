@@ -52,7 +52,7 @@ export function MonsterAvatarSizes() {
       foot={
         <div className="monster-foot">
           <span>A new monster on every visit.</span>
-          <button type="button" className="agent-avatar-color" onClick={() => setConfig(randomMonster())}>
+          <button type="button" className="avatar-pill-button" onClick={() => setConfig(randomMonster())}>
             Shuffle
           </button>
         </div>
@@ -127,12 +127,12 @@ export function MonsterAvatarGallery() {
     <Frame
       title={`${monsterAvatarPresets.length} presets`}
       foot={
-        <div className="agent-avatar-colors" role="group" aria-label="Size">
+        <div className="avatar-pills" role="group" aria-label="Size">
           {[40, 72, 112].map(option => (
             <button
               key={option}
               type="button"
-              className="agent-avatar-color"
+              className="avatar-pill-button"
               aria-pressed={size === option}
               onClick={() => setSize(option)}
             >
@@ -172,7 +172,7 @@ export function MonsterAvatarBuilder() {
       <div className="monster-builder">
         <div className="monster-stage">
           <MonsterAvatar {...config} size={176} label="Your monster" />
-          <button type="button" className="agent-avatar-color" onClick={shuffle}>
+          <button type="button" className="avatar-pill-button" onClick={shuffle}>
             Shuffle
           </button>
         </div>

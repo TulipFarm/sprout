@@ -8,7 +8,7 @@ import {
   LaptopIcon,
   MoreIcon,
 } from '@tulipfarm/sprout/icons';
-import { AgentAvatar } from '@tulipfarm/sprout/agent-avatar';
+import { MonsterAvatar } from '@tulipfarm/sprout/monster-avatar';
 import { FileAttachment, type AttachmentFile } from '@tulipfarm/sprout/attachment';
 import { BrandIcon } from '@tulipfarm/sprout/brand-icon';
 import { Button } from '@tulipfarm/sprout/button';
@@ -339,7 +339,7 @@ function ChatHeader() {
           </TooltipTrigger>
           <TooltipContent side="bottom">Back to the docs</TooltipContent>
         </Tooltip>
-        <AgentAvatar agentId="bud" name="Bud" size="sm" />
+        <MonsterAvatar agentId="bud" size={24} />
         <h1>Q3 forecast changes</h1>
       </div>
       <div className="chat-page-header-actions">
@@ -510,7 +510,7 @@ export function ChatPageDemo() {
                   <MessageScrollerContent className="chat-page-thread">
                     {turns.length === 0 && (
                       <div className="chat-page-empty">
-                        <AgentAvatar agentId="bud" name="Bud" size="lg" />
+                        <MonsterAvatar agentId="bud" size={40} />
                         <h2>What should we work on?</h2>
                       </div>
                     )}
