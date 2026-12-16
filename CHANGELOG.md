@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.20.5](https://github.com/TulipFarm/sprout/compare/v0.20.4...v0.20.5) (2026-12-16)
+
+### Bug Fixes
+
+* **monster-avatar:** keep SVG layers full-size inside buttons and controls ([#123](https://github.com/TulipFarm/sprout/issues/123)) ([b9259ad](https://github.com/TulipFarm/sprout/commit/b9259adb891d4818eef52d946fad477b2086aeba))
+
 ## [0.20.4](https://github.com/TulipFarm/sprout/compare/v0.20.3...v0.20.4) (2026-12-16)
 
 ### Features
