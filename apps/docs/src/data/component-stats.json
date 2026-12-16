@@ -913,11 +913,11 @@
   },
   "monster-avatar": {
     "size": {
-      "own": 13036,
-      "total": 22469
+      "own": 13467,
+      "total": 22873
     },
     "accessibility": 0,
-    "behavior": 5,
+    "behavior": 7,
     "compiler": {
       "compiled": 1,
       "bailouts": 0
@@ -1474,7 +1474,7 @@
   "state-panel": {
     "size": {
       "own": 2143,
-      "total": 48799
+      "total": 49166
     },
     "accessibility": 1,
     "behavior": 15,
@@ -1490,7 +1490,7 @@
   "state-panel-samples": {
     "size": {
       "own": 5246,
-      "total": 47441
+      "total": 47784
     },
     "accessibility": 1,
     "behavior": 19,

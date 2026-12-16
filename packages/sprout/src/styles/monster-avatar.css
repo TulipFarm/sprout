@@ -9,6 +9,36 @@
     vertical-align: middle;
     user-select: none;
   }
+  .sprout-monster[data-variant='portrait'] {
+    border-radius: 9999px;
+    background: var(--sm-bg);
+    overflow: hidden;
+  }
+  .sprout-monster[data-variant='portrait'][data-shape='square'] {
+    border-radius: 26%;
+  }
+  .sprout-monster[data-variant='portrait']::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.06);
+    pointer-events: none;
+  }
+  .dark .sprout-monster[data-variant='portrait'] {
+    background: var(--sm-bg-dark);
+  }
+  .dark .sprout-monster[data-variant='portrait']::after {
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not(.light):not(.dark) .sprout-monster[data-variant='portrait'] {
+      background: var(--sm-bg-dark);
+    }
+    :root:not(.light):not(.dark) .sprout-monster[data-variant='portrait']::after {
+      box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+    }
+  }
   .sprout-monster-figure,
   .sprout-monster-layer {
     position: absolute;
@@ -19,12 +49,18 @@
   .sprout-monster-layer {
     overflow: visible;
   }
+  .sprout-monster[data-variant='portrait'] .sprout-monster-layer {
+    overflow: hidden;
+  }
 
   /* Only transform and opacity animate, so the compositor runs every loop. */
   @media (prefers-reduced-motion: no-preference) {
     .sprout-monster[data-animated] .sprout-monster-figure {
       transform-origin: 50% 92.6%;
       animation: sprout-monster-breathe 3.4s ease-in-out var(--sm-delay) infinite;
+    }
+    .sprout-monster[data-variant='portrait'][data-animated] .sprout-monster-figure {
+      animation: none;
     }
     .sprout-monster[data-animated] .sprout-monster-eyes {
       animation: sprout-monster-blink var(--sm-blink) linear var(--sm-delay) infinite;

@@ -58,4 +58,38 @@ describe('MonsterAvatar', () => {
     expect(labelled).toContain('aria-label="Research agent"');
     expect(labelled).not.toContain('data-animated');
   });
+
+  it('defaults to portrait at 36px or smaller and supports explicit variant and shape', () => {
+    const small = renderToString(<MonsterAvatar config={base} size={32} />);
+    expect(small).toContain('data-variant="portrait"');
+    expect(small).toContain('data-shape="circle"');
+    expect(small).toContain('--sm-bg:');
+
+    const large = renderToString(<MonsterAvatar config={base} size={48} />);
+    expect(large).toContain('data-variant="full"');
+    expect(large).not.toContain('data-shape=');
+    expect(large).not.toContain('--sm-bg:');
+
+    const forcedPortrait = renderToString(<MonsterAvatar config={base} size={48} variant="portrait" shape="square" />);
+    expect(forcedPortrait).toContain('data-variant="portrait"');
+    expect(forcedPortrait).toContain('data-shape="square"');
+
+    const forcedFull = renderToString(<MonsterAvatar config={base} size={24} variant="full" />);
+    expect(forcedFull).toContain('data-variant="full"');
+  });
+
+  it('builds a clean portrait SVG across bodies, colors, and hats without items', () => {
+    for (const body of monsterAvatarParts.body)
+      for (const hat of ['none', 'grad-cap', 'tulip'] as const) {
+        const svg = monsterAvatarSvg({ ...base, body, hat, item: 'coffee' }, 'portrait');
+        expect(svg).toMatch(/^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" viewBox="[^"]+"><rect /);
+        expect(svg).not.toMatch(/undefined|NaN|<script|href|sm-steam/);
+      }
+    const withHat = monsterAvatarSvg({ ...base, hat: 'crown' }, 'portrait');
+    const withoutHat = monsterAvatarSvg({ ...base, hat: 'none' }, 'portrait');
+    expect(withHat).not.toBe(withoutHat);
+    expect(monsterAvatarSrc(base, 'portrait')).toBe(
+      `data:image/svg+xml,${encodeURIComponent(monsterAvatarSvg(base, 'portrait'))}`,
+    );
+  });
 });
