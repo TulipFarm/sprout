@@ -63,7 +63,7 @@ const titles = [
   'Label printer jams on seed packets',
   'Update the spring market price list',
   'Irrigation timer skips bed 12',
-  'Wholesale invoice shows the wrong tax rate',
+  'Wholesale bill shows the wrong tax rate',
   'Replace torn shade cloth',
   'Harvest report export is missing dates',
   'Onboarding guide for seasonal staff',

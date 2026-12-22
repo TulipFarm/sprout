@@ -326,7 +326,7 @@ const badgeSamples: {
   },
   {
     badge: { label: 'Partially completed', variant: 'outline' },
-    title: 'Import 1,284 rows into Customer accounts and update the matching invoices',
+    title: 'Import 1,284 rows into Customer accounts and update the matching bills',
     icon: <DatabaseIcon size="sm" />,
   },
 ];

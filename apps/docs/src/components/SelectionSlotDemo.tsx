@@ -475,7 +475,7 @@ const library: Record<Section, Item[]> = {
   ],
   trash: [
     { id: 't1', name: 'Old price list.xlsx', kind: 'file', modified: 'Jul 4' },
-    { id: 't2', name: 'Draft invoices', kind: 'folder', modified: 'Jun 20' },
+    { id: 't2', name: 'Draft bills', kind: 'folder', modified: 'Jun 20' },
   ],
 };
 

@@ -144,7 +144,7 @@ export function CollapsibleTriggers() {
           <CollapsibleContent>
             <p className="collapsible-demo-text collapsible-demo-pre-wrap">
               {
-                'Check the shared inbox every morning.\nFlag invoices over €5,000 and summarize them for the finance channel.'
+                'Check the shared inbox every morning.\nFlag bills over €5,000 and summarize them for the finance channel.'
               }
             </p>
           </CollapsibleContent>
@@ -196,7 +196,7 @@ export function CollapsibleTriggers() {
               {JSON.stringify(
                 {
                   schedule: '0 9 * * 1-5',
-                  table: 'Invoices',
+                  table: 'Bills',
                   notify: ['#finance'],
                 },
                 null,
@@ -212,7 +212,7 @@ export function CollapsibleTriggers() {
           <CollapsibleContent>
             <ul className="collapsible-demo-small collapsible-demo-list collapsible-demo-gap-sm">
               <li>
-                Every invoice has an owner: passed <code>call_7f2a91c4e0b8</code>
+                Every bill has an owner: passed <code>call_7f2a91c4e0b8</code>
               </li>
               <li>
                 Totals match the ledger: passed <code>call_3b19d0aa6f52</code>
@@ -325,12 +325,12 @@ const motionContent: Record<CollapsibleContentVariant, { trigger: string; items:
   sidebar: {
     trigger: 'Recent chats',
     note: 'Grows and fades in 180ms, for nested navigation.',
-    items: ['Q3 launch plan', 'Invoice follow-ups', 'Hiring loop notes'],
+    items: ['Q3 launch plan', 'Bill follow-ups', 'Hiring loop notes'],
   },
   card: {
     trigger: 'Create 2 tables',
     note: 'Grows in 180ms inside a bordered card.',
-    items: ['Invoices: 6 fields', 'Vendors: 4 fields'],
+    items: ['Bills: 6 fields', 'Vendors: 4 fields'],
   },
 };
 
@@ -385,8 +385,8 @@ function Reasoning({ state, defaultOpen = false }: { state: ReasoningState; defa
       </CollapsibleTrigger>
       <CollapsibleContent>
         <div className="collapsible-demo-reasoning">
-          The user wants overdue invoices. I will filter the Invoices table by due date before today and group the
-          results by vendor.
+          The user wants overdue bills. I will filter the Bills table by due date before today and group the results by
+          vendor.
         </div>
       </CollapsibleContent>
     </Collapsible>
@@ -404,7 +404,7 @@ const sources = [
     id: 's2',
     title: 'Vendor contract — Northwind',
     location: 'Drive · Legal · page 4',
-    excerpt: 'Invoices are due 30 days after receipt unless stated otherwise.',
+    excerpt: 'Bills are due 30 days after receipt unless stated otherwise.',
   },
   {
     id: 's3',
@@ -448,8 +448,8 @@ const activity = [
   'Searched Drive for “Q3 planning”',
   'Read Q3 planning notes',
   'Read Vendor contract — Northwind',
-  'Queried Invoices table',
-  'Summarized 12 overdue invoices',
+  'Queried Bills table',
+  'Summarized 12 overdue bills',
 ];
 
 function ActivityPanel({ working }: { working: boolean }) {
@@ -512,10 +512,10 @@ function ToolCall({ kind, defaultOpen = false }: { kind: ToolKind; defaultOpen?:
       <Collapsible defaultOpen={defaultOpen}>
         <CollapsibleTrigger className="collapsible-demo-tool-call-trigger">
           {kind === 'running' ? <Spinner /> : <CodeIcon size="md" aria-hidden="true" />}
-          <span className="collapsible-demo-tool-call-name">invoices.query</span>
+          <span className="collapsible-demo-tool-call-name">bills.query</span>
           <Badge variant={toolBadges[kind]}>{toolLabels[kind]}</Badge>
           <ChevronDownIcon size="sm" aria-hidden="true" data-slot="collapsible-indicator" />
-          <span className="collapsible-demo-tool-call-summary">Find invoices past their due date</span>
+          <span className="collapsible-demo-tool-call-summary">Find bills past their due date</span>
         </CollapsibleTrigger>
         <CollapsibleContent>
           <div className="collapsible-demo-tool-call-body">
@@ -546,16 +546,14 @@ function ToolCall({ kind, defaultOpen = false }: { kind: ToolKind; defaultOpen?:
                   </Button>
                 </div>
               ))}
-            {kind === 'complete' && (
-              <p className="collapsible-demo-small">Sample result: 12 invoices from 5 vendors.</p>
-            )}
+            {kind === 'complete' && <p className="collapsible-demo-small">Sample result: 12 bills from 5 vendors.</p>}
             {kind === 'error' && <p className="collapsible-demo-small">No result was returned.</p>}
           </div>
         </CollapsibleContent>
       </Collapsible>
       {kind === 'error' && (
         <div className="collapsible-demo-tool-call-error">
-          <p role="alert">The Invoices table took too long to answer.</p>
+          <p role="alert">The Bills table took too long to answer.</p>
           <Button variant="outline" size="sm">
             Retry tool
           </Button>
@@ -641,7 +639,7 @@ export function CollapsibleReviewCard() {
             </span>
             <h4 id={titleId}>
               <CollapsibleTrigger className="collapsible-demo-review-trigger">
-                Create Invoices and Vendors tables
+                Create Bills and Vendors tables
               </CollapsibleTrigger>
             </h4>
             <Badge variant={settled ? 'success' : 'warning'}>{settled ? 'Approved' : 'Needs review'}</Badge>
@@ -650,7 +648,7 @@ export function CollapsibleReviewCard() {
           <CollapsibleContent variant="card">
             <div className="collapsible-demo-review-body">
               <ul className="collapsible-demo-list collapsible-demo-small">
-                <li>Invoices: number, vendor, amount, due date, status, owner</li>
+                <li>Bills: number, vendor, amount, due date, status, owner</li>
                 <li>Vendors: name, contact, payment terms, country</li>
               </ul>
             </div>
@@ -685,7 +683,7 @@ export function CollapsibleReviewCard() {
 }
 
 type RecentState = 'ready' | 'loading' | 'empty' | 'unavailable' | 'error';
-const recentChats = ['Q3 launch plan', 'Invoice follow-ups', 'Hiring loop notes'];
+const recentChats = ['Q3 launch plan', 'Bill follow-ups', 'Hiring loop notes'];
 
 function RecentItem({ state, retry }: { state: RecentState; retry: () => void }) {
   const { isMobile, state: sidebarState, setOpenMobile } = useSidebar();

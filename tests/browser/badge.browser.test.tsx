@@ -104,7 +104,7 @@ describe('Badge in a real browser', () => {
       <div data-testid="cell" style={{ width: 140 }}>
         <Badge variant="secondary">
           <span data-testid="long" style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>
-            Billing and invoicing enquiries from enterprise
+            Payment and billing enquiries from enterprise
           </span>
         </Badge>
       </div>,

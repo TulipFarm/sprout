@@ -13,7 +13,7 @@ export function AgentsSample(props: StatePanelSampleProps) {
           {
             leading: agent('sample-collections'),
             title: 'Collections assistant',
-            detail: 'Follows up on overdue invoices',
+            detail: 'Follows up on overdue bills',
             trailing: badge('success', 'Active'),
           },
           {

@@ -20,7 +20,7 @@ export function GrantsSample(props: StatePanelSampleProps) {
         ]}
         rows={[
           [named('blue', 'Customers'), granted, granted],
-          [named('green', 'Invoices'), granted, none],
+          [named('green', 'Bills'), granted, none],
           [named('orange', 'Orders'), granted, granted],
           [named('violet', 'Products'), granted, none],
           [named('red', 'Suppliers'), none, none],

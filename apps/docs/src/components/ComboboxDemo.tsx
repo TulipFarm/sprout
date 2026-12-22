@@ -452,7 +452,7 @@ export function ComboboxGroups() {
   );
 }
 
-const tables = ['Leads', 'Invoices', 'Support tickets', 'Renewals'];
+const tables = ['Leads', 'Bills', 'Support tickets', 'Renewals'];
 
 export function ComboboxStates() {
   const id = useId();

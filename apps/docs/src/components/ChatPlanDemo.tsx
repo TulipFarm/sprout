@@ -38,7 +38,7 @@ const cleanup = [
     title: 'Find deliveries with no supplier',
     detail: 'Search the Supplier deliveries table for empty Supplier fields.',
   },
-  { id: 'match', title: 'Match each delivery to a supplier by invoice number' },
+  { id: 'match', title: 'Match each delivery to a supplier by bill number' },
   {
     id: 'review',
     title: 'Show the matches for review',
@@ -66,7 +66,7 @@ function stepsFor(progress: Progress): ChatPlanStep[] {
     if (index === done && progress === 'failed')
       return {
         ...step,
-        detail: 'Twelve invoice numbers match more than one supplier. Ask me how to resolve them.',
+        detail: 'Twelve bill numbers match more than one supplier. Ask me how to resolve them.',
         state: 'error',
       };
     if (index === done && (progress === 'first' || progress === 'halfway')) return { ...step, state: 'running' };
@@ -196,7 +196,7 @@ const longPlan: ChatPlanStep[] = [
     id: 'import',
     title: 'Import the rows into Supplier deliveries',
     detail:
-      'The column InvoiceReferenceNumberFromLegacyAccountingSystem has no matching field. Pick a field or skip the column.',
+      'The column BillReferenceNumberFromLegacyAccountingSystem has no matching field. Pick a field or skip the column.',
     state: 'error',
   },
   {
