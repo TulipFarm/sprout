@@ -188,7 +188,7 @@ Full library: **899.3 kB** gzip. Each component path is smaller. Sizes are minif
 | `result-notice`     |  151.5 kB |  42.2 kB |  35.0 kB |
 | `review-card`       |  179.5 kB |  51.1 kB |  43.6 kB |
 | `rich-text-editor`  |  581.0 kB | 179.6 kB | 152.2 kB |
-| `schema-diagram`    |  423.6 kB | 137.8 kB | 112.8 kB |
+| `schema-diagram`    |  423.7 kB | 137.8 kB | 112.7 kB |
 | `sql-viewer`        |  429.1 kB | 140.0 kB | 114.7 kB |
 | `scroll-area`       |   58.7 kB |  20.0 kB |  17.7 kB |
 | `search-dialog`     |  302.3 kB |  93.6 kB |  79.9 kB |
@@ -203,7 +203,7 @@ Full library: **899.3 kB** gzip. Each component path is smaller. Sizes are minif
 | `skeleton`          |   36.5 kB |  11.9 kB |  10.4 kB |
 | `slider`            |   84.9 kB |  29.8 kB |  26.2 kB |
 | `spinner`           |  151.8 kB |  42.3 kB |  35.1 kB |
-| `state-panel`       |  533.2 kB | 173.4 kB | 144.6 kB |
+| `state-panel`       |  533.2 kB | 173.4 kB | 144.7 kB |
 | `state-sample`      |   34.8 kB |  10.8 kB |   9.5 kB |
 | `status`            |   35.6 kB |  11.5 kB |  10.0 kB |
 | `switch`            |   51.6 kB |  17.6 kB |  15.6 kB |
