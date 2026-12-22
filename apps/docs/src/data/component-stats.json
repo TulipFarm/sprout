@@ -1233,11 +1233,11 @@
   },
   "schema-diagram": {
     "size": {
-      "own": 4824,
-      "total": 104694
+      "own": 4832,
+      "total": 104702
     },
     "accessibility": 1,
-    "behavior": 11,
+    "behavior": 12,
     "compiler": {
       "compiled": 10,
       "bailouts": 0
