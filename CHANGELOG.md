@@ -1,5 +1,7 @@
 # Changelog
 
+## [0.20.6](https://github.com/TulipFarm/sprout/compare/v0.20.5...v0.20.6) (2026-12-22)
+
 ## [0.20.5](https://github.com/TulipFarm/sprout/compare/v0.20.4...v0.20.5) (2026-12-16)
 
 ### Bug Fixes
