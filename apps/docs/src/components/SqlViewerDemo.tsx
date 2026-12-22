@@ -88,8 +88,8 @@ const tables: SqlViewerTable[] = [
     uniqueKeys: [{ id: 'deal-key', fieldIds: ['customer', 'title'] }],
   },
   {
-    id: 'invoices',
-    label: 'Invoices',
+    id: 'bills',
+    label: 'Bills',
     owningTeamId: billing,
     fields: [
       text('number', 'number', true, 32),
@@ -150,7 +150,7 @@ const tables: SqlViewerTable[] = [
     label: 'Payments',
     owningTeamId: billing,
     fields: [
-      link('invoice', 'invoice_id', 'invoices'),
+      link('bill', 'bill_id', 'bills'),
       {
         id: 'paid-at',
         label: 'paid_at',

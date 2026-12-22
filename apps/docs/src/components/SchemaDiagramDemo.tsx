@@ -508,7 +508,7 @@ const edgeTables: SchemaTable[] = [
     fields: [
       {
         id: 'renewal-contact',
-        label: 'Primary billing contact email address for invoices',
+        label: 'Primary billing contact email address for bills',
         type: 'text',
         required: true,
         unique: true,

@@ -99,7 +99,7 @@ export function InputGroupSizes() {
 
 const chats = ['Q3 board deck review', 'Northwind renewal terms', 'Hiring plan for support', 'Weekly metrics digest'];
 
-const agents = ['Invoice follow-up', 'People Ops helper', 'Renewal desk'];
+const agents = ['Bill follow-up', 'People Ops helper', 'Renewal desk'];
 
 export function InputGroupSearch() {
   const chatInput = useRef<HTMLInputElement>(null);
@@ -380,7 +380,7 @@ export function InputGroupCombobox() {
 const personas = [
   { id: 'research', label: 'Research', detail: 'Searches and cites sources' },
   { id: 'writer', label: 'Writer', detail: 'Drafts and edits long text' },
-  { id: 'invoice', label: 'Invoice follow-up', detail: 'Agent · Finance' },
+  { id: 'bill', label: 'Bill follow-up', detail: 'Agent · Finance' },
   { id: 'renewal', label: 'Renewal desk', detail: 'Agent · Sales' },
 ];
 

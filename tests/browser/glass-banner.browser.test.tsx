@@ -37,7 +37,7 @@ function Activity({ width = 352 }: { width?: number }) {
       <GlassBanner title="Your apps at work">
         <GlassChip icon={<BrandIcon brand="gmail" size="glyph" />}>Drafted 3 follow-ups</GlassChip>
         <GlassChip icon={<BrandIcon brand="slack" size="glyph" />}>Answered in #support</GlassChip>
-        <GlassChip>Summarize the quarterly supplier invoices into one tidy report</GlassChip>
+        <GlassChip>Summarize the quarterly supplier bills into one tidy report</GlassChip>
       </GlassBanner>
     </div>
   );

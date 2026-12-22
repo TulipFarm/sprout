@@ -567,7 +567,7 @@ const teams = [
 ] as const;
 const tables = [
   ['tbl-suppliers', 'Supplier contracts'],
-  ['tbl-invoices', 'October invoices'],
+  ['tbl-bills', 'October bills'],
 ] as const;
 const permissions = [
   ['table.read', 'Read rows'],

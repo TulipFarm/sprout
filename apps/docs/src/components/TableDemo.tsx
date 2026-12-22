@@ -49,8 +49,8 @@ const workspaceTables: WorkspaceTable[] = [
     changed: '2026-10-02',
   },
   {
-    id: 'invoices',
-    label: 'Invoices',
+    id: 'bills',
+    label: 'Bills',
     fields: 11,
     records: 9407,
     changed: '2026-10-14',
@@ -427,7 +427,7 @@ function StackedCards() {
   const [rows, setRows] = useState<Attachment[]>([
     { id: 'contracts', name: 'Supplier contracts', owner: 'Mara', files: 3 },
     { id: 'photos', name: 'Field photos', owner: 'Joost', files: 18 },
-    { id: 'invoices', name: 'October invoices', owner: 'Ines', files: 7 },
+    { id: 'bills', name: 'October bills', owner: 'Ines', files: 7 },
   ]);
   const [opened, setOpened] = useState('');
   return (

@@ -220,16 +220,16 @@ const confirmations: Confirmation[] = [
     done: 'You left Spring launch.',
   },
   {
-    label: 'Invoice intake',
+    label: 'Bill intake',
     note: 'Workflow · Runs hourly',
     trigger: 'Archive',
     triggerVariant: 'outline',
-    title: 'Archive Invoice intake?',
+    title: 'Archive Bill intake?',
     description:
       'Its schedule, webhook and connected-app triggers stop. Unfinished runs stop. History is kept. This cannot be undone.',
     cancel: 'Keep workflow',
     action: 'Archive workflow',
-    done: 'Invoice intake archived.',
+    done: 'Bill intake archived.',
   },
   {
     label: 'Supplier pricing questions',

@@ -1610,7 +1610,7 @@ function TimelinePreview() {
 function TablePreview() {
   const rows = [
     { name: 'Customers', records: 1284 },
-    { name: 'Invoices', records: 9407 },
+    { name: 'Bills', records: 9407 },
     { name: 'Suppliers', records: 38 },
   ];
   return (

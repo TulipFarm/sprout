@@ -278,15 +278,15 @@ export function ChatSourcesEmpty() {
 const longSources: ChatSource[] = [
   {
     id: 'export',
-    title: 'supplier-deliveries-2026-q3-final-v2-reconciled-with-InvoiceReferenceNumberFromLegacyAccountingSystem.csv',
+    title: 'supplier-deliveries-2026-q3-final-v2-reconciled-with-BillReferenceNumberFromLegacyAccountingSystem.csv',
     location: 'Google Workspace · Shared drives › Operations › Purchasing › Quarterly exports › 2026',
     excerpt:
-      'Rows with an empty Supplier field were matched by invoice number. Twelve invoice numbers match more than one supplier and still need a person to choose.',
+      'Rows with an empty Supplier field were matched by bill number. Twelve bill numbers match more than one supplier and still need a person to choose.',
     href: '#sample-export',
   },
   {
     id: 'jira',
-    title: 'OPS-2214 Reconcile legacy invoice references',
+    title: 'OPS-2214 Reconcile legacy bill references',
     location: 'Jira · In progress',
     excerpt: 'https://files.example.com/workspaces/tulipfarm/exports/supplier-deliveries-2026-q3-final-v2.csv',
     href: '#sample-jira',

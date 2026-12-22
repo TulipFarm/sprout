@@ -68,7 +68,7 @@ describe('State panel samples', () => {
     expect(tabs(html)).toEqual(['Active', 'Archived']);
     expect(count(html, /sprout-state-sample-item"/)).toBe(5);
     expect(count(html, /data-slot="state-sample-icon-tile"/)).toBe(5);
-    expect(html).toContain('Which invoices are overdue this week?');
+    expect(html).toContain('Which bills are overdue this week?');
     expect(html).toContain('data-tone="muted"');
   });
 

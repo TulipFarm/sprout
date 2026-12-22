@@ -84,7 +84,7 @@ const tasks: {
   variant: BadgeVariant;
 }[] = [
   {
-    title: 'Send reminders for invoices past 30 days',
+    title: 'Send reminders for bills past 30 days',
     owner: 'Collections assistant',
     started: '4m ago',
     status: 'Needs review',
@@ -143,7 +143,7 @@ const attendees: {
 
 const tags = [
   'Urgent',
-  'Billing and invoicing enquiries from enterprise accounts',
+  'Payment and billing enquiries from enterprise accounts',
   'Waiting on customer',
   'Resolved',
   'Follow up',
@@ -498,7 +498,7 @@ export default function BadgeDemo() {
         <div className="badge-demo-lanes">
           {[
             {
-              label: 'Billing and invoicing enquiries',
+              label: 'Payment and billing enquiries',
               variant: 'warning' as const,
             },
             { label: 'No status', variant: 'ghost' as const },

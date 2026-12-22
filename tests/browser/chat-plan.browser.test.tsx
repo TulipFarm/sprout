@@ -19,13 +19,13 @@ const steps: ChatPlanStep[] = [
 const long: ChatPlanStep[] = [
   {
     id: 'long',
-    title: 'Reconcile-every-supplier-invoice-against-the-purchase-ledger-before-closing-the-quarter',
-    detail: 'https://suppliers.example.com/invoices/2026/q3/reconciliation/unmatched-items-export.csv',
+    title: 'Reconcile-every-supplier-bill-against-the-purchase-ledger-before-closing-the-quarter',
+    detail: 'https://suppliers.example.com/bills/2026/q3/reconciliation/unmatched-items-export.csv',
     state: 'error',
   },
   {
     id: 'short',
-    title: 'Email the finance team a summary of unmatched invoices',
+    title: 'Email the finance team a summary of unmatched bills',
     state: 'pending',
   },
 ];

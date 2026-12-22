@@ -95,7 +95,7 @@ export function SearchFieldStates() {
 }
 
 const agentRows = [
-  { name: 'Invoice follow-up', detail: 'Chases unpaid invoices every Monday' },
+  { name: 'Bill follow-up', detail: 'Chases unpaid bills every Monday' },
   { name: 'People Ops helper', detail: 'Answers leave and benefits questions' },
   { name: 'Renewal desk', detail: 'Drafts renewal quotes from the CRM' },
   { name: 'Support triage', detail: 'Labels and routes new tickets' },
@@ -160,7 +160,7 @@ const projects = {
   archived: ['Q2 launch plan', 'Website refresh'],
 };
 
-const workflows = ['Weekly pipeline digest', 'New lead routing', 'Invoice reminders'];
+const workflows = ['Weekly pipeline digest', 'New lead routing', 'Bill reminders'];
 
 export function SearchFieldShelves() {
   const [archived, setArchived] = useState(false);
