@@ -36,6 +36,7 @@ export interface MentionOptionProps extends Omit<ComponentProps<'li'>, 'id' | 't
   media?: ReactNode;
   title: string;
   description?: string | undefined;
+  trailing?: ReactNode;
 }
 
 export function MentionOption({
@@ -45,6 +46,7 @@ export function MentionOption({
   media,
   title,
   description,
+  trailing,
   className,
   ...props
 }: MentionOptionProps) {
@@ -82,6 +84,11 @@ export function MentionOption({
         </span>
         {description && <span className="sprout-mention-option-description">{description}</span>}
       </span>
+      {trailing != null && trailing !== false && (
+        <span data-slot="mention-option-trailing" className="sprout-mention-option-trailing">
+          {trailing}
+        </span>
+      )}
     </li>
   );
 }

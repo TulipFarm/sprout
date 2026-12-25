@@ -1,9 +1,9 @@
 import { Fragment, useState, type ComponentProps, type CSSProperties, type ReactNode } from 'react';
 import { LinkOffIcon } from './icons.js';
-import { chatReferenceChars } from '../internal/chat-reference.js';
 import { cn } from '../internal/classes.js';
 import { KeywordHintBody } from '../internal/keyword-hint.js';
 import {
+  ReferenceChip,
   ReferenceHintBody,
   ReferencePeek,
   referenceDetail,
@@ -125,11 +125,7 @@ type Renderers = Pick<MessageRichTextProps, 'resolveReference' | 'renderNode'>;
 
 function Reference({ reference, resolved }: { reference: ChatReferenceDetail; resolved?: ChatReferenceResolved }) {
   const [open, setOpen] = useState(false);
-  const chip = (
-    <span className="sprout-chat-input-reference" data-chat-reference={reference.kind} data-id={reference.id}>
-      {`${chatReferenceChars[reference.kind] ?? ''}${reference.label}`}
-    </span>
-  );
+  const chip = <ReferenceChip reference={reference} media={resolved?.media} />;
   const hover = referenceHover(reference, resolved);
   if (hover === 'hint')
     return <ChipHint hint={<ReferenceHintBody reference={reference} media={resolved?.media} />}>{chip}</ChipHint>;

@@ -1,6 +1,8 @@
 'use client';
 
 import {
+  createContext,
+  useContext,
   useEffect,
   useId,
   useLayoutEffect,
@@ -11,12 +13,19 @@ import {
   type ReactNode,
 } from 'react';
 import { Extension, Node, mergeAttributes, type Extensions } from '@tiptap/core';
-import { PluginKey } from '@tiptap/pm/state';
-import Suggestion, { exitSuggestion, type SuggestionKeyDownProps, type SuggestionProps } from '@tiptap/suggestion';
-import { AddIcon, ArrowUpIcon, ChevronDownIcon, CloseIcon, FolderIcon, SlidersIcon } from './icons.js';
+import { NodeViewWrapper, ReactNodeViewRenderer, type NodeViewProps } from '@tiptap/react';
+import { AddIcon, ArrowUpIcon, ChevronDownIcon, CloseIcon, FolderIcon } from './icons.js';
 import { chatReferenceChars } from '../internal/chat-reference.js';
+import {
+  chatMenuExtension,
+  matchesQuery,
+  type ChatMenuItem,
+  type ChatMenuSection,
+  type ChatMenuState,
+} from '../internal/chat-suggestions.js';
 import { cn } from '../internal/classes.js';
 import {
+  ReferenceChip,
   ReferenceHintBody,
   ReferencePeek,
   referenceDetail,
@@ -29,18 +38,8 @@ import { FileViewer, type ViewableFile } from './file-viewer.js';
 import { HoverCard } from './hover-card.js';
 import { Button } from './button.js';
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from './command.js';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuGroup,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
-  DropdownMenuTrigger,
-} from './dropdown-menu.js';
 import { InputGroup, InputGroupAddon, InputGroupButton } from './input-group.js';
-import { MentionList, MentionOption, MentionStatus } from './mention-list.js';
+import { MentionGroup, MentionList, MentionOption, MentionStatus } from './mention-list.js';
 import { ModelSelector, type ModelSelectorModel } from './model-selector.js';
 import { Popover, PopoverContent, PopoverTrigger } from './popover.js';
 import {
@@ -51,7 +50,7 @@ import {
 } from './rich-text-editor.js';
 import { Tooltip, TooltipContent, TooltipTrigger } from './tooltip.js';
 
-export const chatInputReferenceKindNames = ['agent', 'skill', 'file'] as const;
+export const chatInputReferenceKindNames = ['agent', 'member', 'skill', 'file'] as const;
 export const chatInputStatusNames = ['idle', 'streaming'] as const;
 
 export type ChatInputReferenceKind = (typeof chatInputReferenceKindNames)[number];
@@ -65,9 +64,18 @@ export interface ChatInputSuggestion {
   description?: string | undefined;
   media?: ReactNode;
   file?: ViewableFile | undefined;
+  source?: ChatInputSuggestionSource | undefined;
 }
 
-export type ChatInputSource = (query: string) => ChatInputSuggestion[] | Promise<ChatInputSuggestion[]>;
+export interface ChatInputSuggestionSource {
+  label: string;
+  icon: ReactNode;
+}
+
+export type ChatInputSource = (
+  query: string,
+  signal: AbortSignal,
+) => ChatInputSuggestion[] | Promise<ChatInputSuggestion[]>;
 
 export interface ChatInputAction {
   id: string;
@@ -108,6 +116,7 @@ export interface ChatInputProps {
   disabled?: boolean | undefined;
   label?: string | undefined;
   agents?: ChatInputSource | undefined;
+  members?: ChatInputSource | undefined;
   skills?: ChatInputSource | undefined;
   files?: ChatInputSource | undefined;
   integrations?: readonly ChatInputIntegration[] | undefined;
@@ -119,6 +128,7 @@ export interface ChatInputProps {
   attachments?: AttachmentFile[] | undefined;
   onRemoveAttachment?: ((id: string) => void) | undefined;
   attachActions?: ChatInputAction[] | undefined;
+  commands?: ChatInputAction[] | undefined;
   modes?: ChatInputOption[] | undefined;
   mode?: string | null | undefined;
   onModeChange?: ((mode: string | null) => void) | undefined;
@@ -133,18 +143,16 @@ export interface ChatInputProps {
   className?: string | undefined;
 }
 
-const triggers = {
-  agent: { char: chatReferenceChars.agent, label: 'Agents', empty: 'No agents match.' },
-  skill: { char: chatReferenceChars.skill, label: 'Skills', empty: 'No skills match.' },
-  file: { char: chatReferenceChars.file, label: 'Files', empty: 'No files match.' },
-} as const satisfies Record<ChatInputReferenceKind, { char: string; label: string; empty: string }>;
+const narrowWidth = 480;
+const defaultPlaceholder = 'What would you like to get done?';
+const referenceSections = {
+  agent: 'Agents',
+  member: 'Members',
+  skill: 'Skills',
+  file: 'Files',
+} as const satisfies Record<ChatInputReferenceKind, string>;
 
-type PanelState = {
-  kind: ChatInputReferenceKind;
-  items: ChatInputSuggestion[];
-  active: number;
-  select: (index: number) => void;
-} | null;
+const lowerList = (labels: readonly string[]) => labels.map(label => label.toLowerCase()).join(' or ');
 
 const referenceNode = Node.create({
   name: 'chatReference',
@@ -190,12 +198,15 @@ const referenceNode = Node.create({
         'data-description': node.attrs.description ?? undefined,
         class: 'sprout-chat-input-reference',
       }),
-      `${triggers[kind]?.char ?? ''}${node.attrs.label}`,
+      `${chatReferenceChars[kind] ?? ''}${node.attrs.label}`,
     ];
+  },
+  addNodeView() {
+    return ReactNodeViewRenderer(ReferenceNode, { as: 'span' });
   },
   renderText({ node }) {
     const kind = node.attrs.kind as ChatInputReferenceKind;
-    return `${triggers[kind]?.char ?? ''}${node.attrs.label}`;
+    return `${chatReferenceChars[kind] ?? ''}${node.attrs.label}`;
   },
 });
 
@@ -221,92 +232,32 @@ const linkShortcut = Extension.create({
   },
 });
 
-function triggerExtension(
-  kind: ChatInputReferenceKind,
-  source: { current: ChatInputSource | undefined },
-  onState: (state: PanelState) => void,
-  picked: Map<string, ChatInputSuggestion>,
-) {
-  const key = new PluginKey(`chatInput-${kind}`);
-  return Extension.create({
-    name: `chatInput-${kind}`,
-    addProseMirrorPlugins() {
-      return [
-        Suggestion<ChatInputSuggestion>({
-          editor: this.editor,
-          pluginKey: key,
-          char: triggers[kind].char,
-          allowSpaces: false,
-          items: async ({ query }) => (await source.current?.(query)) ?? [],
-          command: ({ editor, range, props }) => {
-            picked.set(`${kind}:${props.id}`, props);
-            return editor
-              .chain()
-              .focus()
-              .insertContentAt(range, [
-                {
-                  type: 'chatReference',
-                  attrs: { kind, id: props.id, label: props.label, description: props.description ?? null },
-                },
-                { type: 'text', text: ' ' },
-              ])
-              .run();
-          },
-          render: () => {
-            let current: SuggestionProps<ChatInputSuggestion> | null = null;
-            let active = 0;
-            const publish = () => {
-              if (!current) return;
-              const items = current.items;
-              onState({
-                kind,
-                items,
-                active: Math.min(active, Math.max(0, items.length - 1)),
-                select: index => {
-                  const item = items[index];
-                  if (item) current?.command(item);
-                },
-              });
-            };
-            return {
-              onStart: props => {
-                current = props;
-                active = 0;
-                publish();
-              },
-              onUpdate: props => {
-                current = props;
-                active = 0;
-                publish();
-              },
-              onKeyDown: ({ event, view }: SuggestionKeyDownProps) => {
-                if (event.key === 'Escape') {
-                  exitSuggestion(view, key);
-                  return true;
-                }
-                const count = current?.items.length ?? 0;
-                if (!count) return false;
-                if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
-                  active = (active + (event.key === 'ArrowDown' ? 1 : count - 1)) % count;
-                  publish();
-                  return true;
-                }
-                if ((event.key === 'Enter' && !event.shiftKey) || event.key === 'Tab') {
-                  current!.command(current!.items[active]!);
-                  return true;
-                }
-                return false;
-              },
-              onExit: () => {
-                current = null;
-                onState(null);
-              },
-            };
-          },
-        }),
-      ];
-    },
-  });
+const ReferenceResolver = createContext<
+  ((reference: ChatReferenceDetail) => ChatReferenceResolved | undefined) | undefined
+>(undefined);
+
+function ReferenceNode({ node }: NodeViewProps) {
+  const resolve = useContext(ReferenceResolver);
+  const reference = referenceDetail(node.attrs);
+  return (
+    <NodeViewWrapper as="span">
+      <ReferenceChip reference={reference} media={resolve?.(reference)?.media} />
+    </NodeViewWrapper>
+  );
+}
+
+function useNarrow(target: { current: HTMLElement | null }) {
+  const [narrow, setNarrow] = useState(false);
+  useLayoutEffect(() => {
+    const element = target.current;
+    if (!element || typeof ResizeObserver !== 'function') return;
+    const update = () => setNarrow(element.clientWidth > 0 && element.clientWidth < narrowWidth);
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+  return narrow;
 }
 
 function firstLine(element: HTMLElement) {
@@ -334,7 +285,6 @@ function OptionPicker({
   onChange,
   disabled,
   icon,
-  align,
 }: {
   label: string;
   search: string;
@@ -343,7 +293,6 @@ function OptionPicker({
   onChange: (id: string) => void;
   disabled: boolean;
   icon: (option: ChatInputOption | undefined) => ReactNode;
-  align: 'start' | 'end';
 }) {
   const [open, setOpen] = useState(false);
   const selected = options.find(option => option.id === value);
@@ -362,7 +311,7 @@ function OptionPicker({
         <span className="sprout-chat-input-picker-label">{selected?.label ?? label}</span>
         <ChevronDownIcon size="xs" aria-hidden="true" />
       </PopoverTrigger>
-      <PopoverContent size="picker" side="top" align={align} sideOffset={8} className="sprout-chat-input-menu">
+      <PopoverContent size="picker" side="top" align="start" sideOffset={8} className="sprout-chat-input-menu">
         <Command>
           <CommandInput aria-label={search} placeholder={`${search}…`} />
           <CommandList>
@@ -401,12 +350,13 @@ export function ChatInput({
   onSend,
   onStop,
   status = 'idle',
-  placeholder = 'Ask anything, @agents, /skills, #files…',
+  placeholder,
   streamingPlaceholder = 'Working on your request…',
   minRows,
   disabled = false,
   label = 'Message',
   agents,
+  members,
   skills,
   files,
   integrations,
@@ -416,6 +366,7 @@ export function ChatInput({
   attachments = [],
   onRemoveAttachment,
   attachActions,
+  commands,
   modes,
   mode = null,
   onModeChange,
@@ -431,10 +382,16 @@ export function ChatInput({
 }: ChatInputProps) {
   const editor = useRef<RichTextEditorHandle>(null);
   const form = useRef<HTMLFormElement>(null);
+  const narrow = useNarrow(form);
   const listId = useId();
-  const [panel, setPanel] = useState<PanelState>(null);
+  const [panel, setPanel] = useState<ChatMenuState | null>(null);
   const [panelBelow, setPanelBelow] = useState(false);
   const picked = useRef(new Map<string, ChatInputSuggestion>()).current;
+  const resolve = useMemo(
+    () => (reference: ChatReferenceDetail) =>
+      picked.get(`${reference.kind}:${reference.id}`) ?? resolveReference?.(reference),
+    [resolveReference],
+  );
   type ReferenceHint = {
     anchor: HTMLElement;
     reference: ChatReferenceDetail;
@@ -456,7 +413,7 @@ export function ChatInput({
       label: anchor.dataset.label,
       description: anchor.dataset.description,
     });
-    const resolved = picked.get(`${reference.kind}:${reference.id}`) ?? resolveReference?.(reference);
+    const resolved = resolve(reference);
     if (reference.kind === 'file') anchor.toggleAttribute('data-openable', !!resolved?.file);
     return { anchor, reference, resolved };
   };
@@ -477,25 +434,131 @@ export function ChatInput({
     setReferenceHint(null);
     setViewing({ file, open: true });
   };
-  const sources = {
-    agent: useRef(agents),
-    skill: useRef(skills),
-    file: useRef(files),
+  const referenceSection = (kind: ChatInputReferenceKind, source: ChatInputSource | undefined): ChatMenuSection[] => {
+    if (!source) return [];
+    const toItem = (item: ChatInputSuggestion): ChatMenuItem => ({
+      key: `${kind}:${item.id}`,
+      label: item.label,
+      description: item.description,
+      media: item.media,
+      trailing: item.source && (
+        <span role="img" aria-label={item.source.label} title={item.source.label} className="sprout-chat-input-source">
+          {item.source.icon}
+        </span>
+      ),
+      run: (target, range) => {
+        picked.set(`${kind}:${item.id}`, item);
+        target
+          .chain()
+          .focus()
+          .insertContentAt(range, [
+            {
+              type: 'chatReference',
+              attrs: { kind, id: item.id, label: item.label, description: item.description ?? null },
+            },
+            { type: 'text', text: ' ' },
+          ])
+          .run();
+      },
+    });
+    return [
+      {
+        id: kind,
+        label: referenceSections[kind],
+        load: (query, signal) => {
+          const result = source(query, signal);
+          return Array.isArray(result) ? result.map(toItem) : result.then(items => items.map(toItem));
+        },
+      },
+    ];
   };
-  sources.agent.current = agents;
-  sources.skill.current = skills;
-  sources.file.current = files;
-  const enabled = `${!!agents}${!!skills}${!!files}`;
+  const actionSection = (id: string, title: string, actions: ChatInputAction[]): ChatMenuSection[] =>
+    actions.length
+      ? [
+          {
+            id,
+            label: title,
+            load: query =>
+              actions
+                .filter(action => matchesQuery(action, query))
+                .map(action => ({
+                  key: `${id}:${action.id}`,
+                  label: action.label,
+                  description: action.description,
+                  media: action.icon,
+                  run: (target, range) => {
+                    target.chain().focus().deleteRange(range).run();
+                    action.onSelect();
+                  },
+                })),
+          },
+        ]
+      : [];
+  const mentionLabel = [agents && 'Agents', members && 'Members'].filter(Boolean).join(' and ');
+  const mentionHint = lowerList([...(agents ? ['agents'] : []), ...(members ? ['people'] : [])]);
+  const menus = [
+    {
+      char: chatReferenceChars.skill,
+      name: 'commands',
+      label: 'Commands',
+      hint: 'commands',
+      sections: [
+        ...actionSection('add', 'Add', attachActions ?? []),
+        ...actionSection('commands', 'Commands', [
+          ...(commands ?? []),
+          ...(modes ?? []).map(option => ({
+            id: `mode-${option.id}`,
+            label: option.label,
+            description: option.id === mode ? 'On' : option.description,
+            icon: option.color ? (
+              <span className="sprout-chat-input-mode-icon" style={{ color: option.color }}>
+                {option.icon}
+              </span>
+            ) : (
+              option.icon
+            ),
+            onSelect: () => onModeChange?.(option.id === mode ? null : option.id),
+          })),
+        ]),
+        ...referenceSection('skill', skills),
+      ],
+    },
+    {
+      char: chatReferenceChars.file,
+      name: 'files',
+      label: 'Files',
+      hint: 'files',
+      sections: referenceSection('file', files),
+    },
+    {
+      char: chatReferenceChars.agent,
+      name: 'mentions',
+      label: mentionLabel,
+      hint: mentionHint,
+      sections: [...referenceSection('agent', agents), ...referenceSection('member', members)],
+    },
+  ].filter(menu => menu.sections.length);
+  const latestMenus = useRef(menus);
+  latestMenus.current = menus;
+  const enabled = menus.map(menu => menu.char).join('');
   const extensions = useMemo<Extensions>(
     () => [
       referenceNode,
       linkShortcut,
-      ...chatInputReferenceKindNames
-        .filter(kind => sources[kind].current)
-        .map(kind => triggerExtension(kind, sources[kind], setPanel, picked)),
+      ...[...enabled].map(char =>
+        chatMenuExtension({
+          char,
+          sections: () => latestMenus.current.find(menu => menu.char === char)?.sections ?? [],
+          onState: next => setPanel(current => (next || current?.char === char ? next : current)),
+        }),
+      ),
     ],
     [enabled],
   );
+  const triggerHints = menus.map(menu => `${menu.char} for ${menu.hint}`);
+  const idlePlaceholder =
+    placeholder ??
+    (narrow || !triggerHints.length ? defaultPlaceholder : `${defaultPlaceholder} ${triggerHints.join(', ')}`);
   const streaming = status === 'streaming';
   const filled = hasContent(value) || attachments.length > 0;
   const canSend = filled && !disabled && !streaming;
@@ -508,6 +571,29 @@ export function ChatInput({
     if (panel && bounds) setPanelBelow(bounds.top < 320 && window.innerHeight - bounds.bottom > bounds.top);
   }, [panelOpen]);
 
+  useEffect(() => {
+    if (!panel) return;
+    const dismiss = (event: PointerEvent) => {
+      if (!form.current?.contains(event.target as Element)) panel.dismiss();
+    };
+    document.addEventListener('pointerdown', dismiss, true);
+    return () => document.removeEventListener('pointerdown', dismiss, true);
+  }, [panel]);
+
+  const commandsOpen = panel?.char === '/';
+  const toggleCommands = () => {
+    if (commandsOpen) return panel.clear();
+    const target = editor.current?.editor();
+    if (!target) return;
+    const { $to, to } = target.state.selection;
+    const before = $to.parent.textBetween(0, $to.parentOffset, undefined, '\n').at(-1);
+    target
+      .chain()
+      .focus()
+      .setTextSelection(to)
+      .insertContent({ type: 'text', text: before && !/\s/u.test(before) ? ' /' : '/' })
+      .run();
+  };
   const send = () => {
     if (canSend) onSend();
   };
@@ -517,9 +603,38 @@ export function ChatInput({
     onPromptSelect?.(prompt);
   };
 
+  const addLabel = attachActions?.length ? 'Add files or run commands' : 'Run commands';
+  const scopePicker = projects && projects.length > 0 && (
+    <OptionPicker
+      label="Project"
+      search="Search projects"
+      options={projects}
+      value={project}
+      onChange={id => onProjectChange?.(id)}
+      disabled={disabled}
+      icon={option => option?.icon ?? <FolderIcon size="md" aria-hidden="true" />}
+    />
+  );
+  const modelPicker = models && models.length > 0 && (
+    <ModelSelector
+      models={models}
+      value={model}
+      onValueChange={id => onModelChange?.(id)}
+      disabled={disabled}
+      side="top"
+      align="end"
+      render={<InputGroupButton className="sprout-chat-input-picker" />}
+    />
+  );
+  const shell = !narrow && !!scopePicker;
+  const openMenu = menus.find(menu => menu.char === panel?.char);
+  const panelLabel = openMenu?.label ?? '';
+  let optionIndex = 0;
+
   return (
     <div
       data-slot="chat-input"
+      data-narrow={narrow ? '' : undefined}
       data-status={status}
       data-mode-color={activeMode?.color ? '' : undefined}
       style={
@@ -543,227 +658,166 @@ export function ChatInput({
           send();
         }}
       >
-        <InputGroup variant="composer" className="sprout-chat-input-box">
-          {attachments.length > 0 && (
-            <InputGroupAddon align="block-start" className="sprout-chat-input-attachments">
-              {attachments.map(file => (
-                <FileAttachment
-                  key={file.id}
-                  file={file}
-                  variant="chip"
-                  viewable
-                  preview
-                  onRemove={onRemoveAttachment && !disabled ? () => onRemoveAttachment(file.id) : undefined}
-                />
-              ))}
-            </InputGroupAddon>
-          )}
-          <RichTextEditor
-            ref={editor}
-            minRows={minRows}
-            value={value}
-            onChange={next => {
-              setReferenceHint(null);
-              onValueChange(next);
-            }}
-            onSend={send}
-            extensions={extensions}
-            keywords={integrations}
-            onKeywordConnect={onConnectIntegration}
-            onKeywordAccountChange={onIntegrationAccountChange}
-            placeholder={streaming ? streamingPlaceholder : placeholder}
-            disabled={disabled}
-            ariaLabel={label}
-            ariaExpanded={!!panel}
-            ariaControls={panel ? listId : undefined}
-            ariaActiveDescendant={panel?.items.length ? optionId(panel.active) : undefined}
-            className="sprout-chat-input-editor"
-            toolbarAddon={
-              <div className="sprout-chat-input-bar">
-                <div className="sprout-chat-input-bar-start">
-                  {attachActions && attachActions.length > 0 && (
-                    <DropdownMenu>
-                      <Tooltip>
-                        <TooltipTrigger
-                          render={
-                            <DropdownMenuTrigger
-                              render={
-                                <InputGroupButton size="icon" aria-label="Add files and more" disabled={disabled} />
-                              }
-                            />
-                          }
-                        >
-                          <AddIcon size="md" aria-hidden="true" />
-                        </TooltipTrigger>
-                        <TooltipContent>Add files and more</TooltipContent>
-                      </Tooltip>
-                      <DropdownMenuContent size="menu" side="top" align="start" className="sprout-chat-input-menu">
-                        <DropdownMenuGroup>
-                          <DropdownMenuLabel>Add</DropdownMenuLabel>
-                          {attachActions.map(action => (
-                            <DropdownMenuItem key={action.id} onClick={action.onSelect}>
-                              {action.icon}
-                              <span className="sprout-chat-input-option-text">
-                                <span>{action.label}</span>
-                                {action.description && (
-                                  <span className="sprout-chat-input-option-description">{action.description}</span>
-                                )}
-                              </span>
-                            </DropdownMenuItem>
-                          ))}
-                        </DropdownMenuGroup>
-                      </DropdownMenuContent>
-                    </DropdownMenu>
-                  )}
-                  {modes && modes.length > 0 && (
-                    <DropdownMenu>
-                      <Tooltip>
-                        <TooltipTrigger
-                          render={
-                            <DropdownMenuTrigger
-                              render={
-                                <InputGroupButton
-                                  size="icon"
-                                  aria-label={`Mode: ${activeMode?.label ?? 'Default'}`}
-                                  disabled={disabled}
-                                />
-                              }
-                            />
-                          }
-                        >
-                          <SlidersIcon size="md" aria-hidden="true" />
-                        </TooltipTrigger>
-                        <TooltipContent>Modes</TooltipContent>
-                      </Tooltip>
-                      <DropdownMenuContent size="menu" side="top" align="start" className="sprout-chat-input-menu">
-                        <DropdownMenuGroup>
-                          <DropdownMenuLabel>Mode</DropdownMenuLabel>
-                          <DropdownMenuRadioGroup
-                            value={mode ?? ''}
-                            onValueChange={next => onModeChange?.(next === mode || !next ? null : String(next))}
+        <div className={shell ? 'sprout-chat-input-shell' : undefined}>
+          {shell && <div className="sprout-chat-input-shell-bar">{scopePicker}</div>}
+          <InputGroup variant="composer" className="sprout-chat-input-box">
+            {attachments.length > 0 && (
+              <InputGroupAddon align="block-start" className="sprout-chat-input-attachments">
+                {attachments.map(file => (
+                  <FileAttachment
+                    key={file.id}
+                    file={file}
+                    variant="chip"
+                    viewable
+                    preview
+                    onRemove={onRemoveAttachment && !disabled ? () => onRemoveAttachment(file.id) : undefined}
+                  />
+                ))}
+              </InputGroupAddon>
+            )}
+            <ReferenceResolver.Provider value={resolve}>
+              <RichTextEditor
+                ref={editor}
+                minRows={minRows}
+                value={value}
+                onChange={next => {
+                  setReferenceHint(null);
+                  onValueChange(next);
+                }}
+                onSend={send}
+                extensions={extensions}
+                keywords={integrations}
+                onKeywordConnect={onConnectIntegration}
+                onKeywordAccountChange={onIntegrationAccountChange}
+                placeholder={streaming ? streamingPlaceholder : idlePlaceholder}
+                disabled={disabled}
+                ariaLabel={label}
+                ariaExpanded={!!panel}
+                ariaControls={panel ? listId : undefined}
+                ariaActiveDescendant={panel?.items.length ? optionId(panel.active) : undefined}
+                className="sprout-chat-input-editor"
+                toolbarAddon={
+                  <div className="sprout-chat-input-bar">
+                    <div className="sprout-chat-input-bar-start">
+                      {enabled.includes('/') && (
+                        <Tooltip>
+                          <TooltipTrigger
+                            render={
+                              <InputGroupButton
+                                size="icon"
+                                aria-label={addLabel}
+                                aria-expanded={commandsOpen}
+                                aria-controls={commandsOpen ? listId : undefined}
+                                disabled={disabled}
+                                onMouseDown={event => event.preventDefault()}
+                                onClick={toggleCommands}
+                              />
+                            }
                           >
-                            {modes.map(option => (
-                              <DropdownMenuRadioItem
-                                key={option.id}
-                                value={option.id}
-                                closeOnClick
-                                style={
-                                  option.color
-                                    ? ({
-                                        '--sprout-chat-input-mode': option.color,
-                                      } as CSSProperties)
-                                    : undefined
-                                }
-                                className={option.color ? 'sprout-chat-input-mode-option' : undefined}
-                              >
-                                {option.icon}
-                                <span className="sprout-chat-input-option-text">
-                                  <span>{option.label}</span>
-                                  {option.description && (
-                                    <span className="sprout-chat-input-option-description">{option.description}</span>
-                                  )}
-                                </span>
-                              </DropdownMenuRadioItem>
-                            ))}
-                          </DropdownMenuRadioGroup>
-                        </DropdownMenuGroup>
-                      </DropdownMenuContent>
-                    </DropdownMenu>
-                  )}
-                  {activeMode && (
-                    <InputGroupButton
-                      variant="secondary"
-                      className="sprout-chat-input-mode"
-                      aria-label={`Turn off ${activeMode.label}`}
-                      disabled={disabled}
-                      onClick={() => onModeChange?.(null)}
-                    >
-                      {activeMode.icon}
-                      <span className="sprout-chat-input-picker-label">{activeMode.label}</span>
-                      <CloseIcon size="xs" aria-hidden="true" />
-                    </InputGroupButton>
-                  )}
-                  {projects && projects.length > 0 && (
-                    <>
-                      <span className="sprout-chat-input-divider" aria-hidden="true" />
-                      <OptionPicker
-                        label="Project"
-                        search="Search projects"
-                        options={projects}
-                        value={project}
-                        onChange={id => onProjectChange?.(id)}
-                        disabled={disabled}
-                        icon={option => option?.icon ?? <FolderIcon size="md" aria-hidden="true" />}
-                        align="start"
-                      />
-                    </>
-                  )}
-                </div>
-                <div className="sprout-chat-input-bar-end">
-                  {models && models.length > 0 && (
-                    <ModelSelector
-                      models={models}
-                      value={model}
-                      onValueChange={id => onModelChange?.(id)}
-                      disabled={disabled}
-                      side="top"
-                      align="end"
-                      render={<InputGroupButton className="sprout-chat-input-picker" />}
-                    />
-                  )}
-                  {streaming ? (
-                    <InputGroupButton
-                      size="icon"
-                      variant="default"
-                      className="sprout-chat-input-send"
-                      aria-label="Stop"
-                      onClick={onStop}
-                    >
-                      <span className="sprout-chat-input-stop" aria-hidden="true" />
-                    </InputGroupButton>
-                  ) : (
-                    <InputGroupButton
-                      type="submit"
-                      size="icon"
-                      variant={canSend ? 'default' : 'secondary'}
-                      className="sprout-chat-input-send"
-                      aria-label="Send message"
-                      disabled={!canSend}
-                    >
-                      <ArrowUpIcon size="md" aria-hidden="true" />
-                    </InputGroupButton>
-                  )}
-                </div>
-              </div>
-            }
-          />
-        </InputGroup>
+                            <AddIcon size="md" aria-hidden="true" />
+                          </TooltipTrigger>
+                          <TooltipContent>{addLabel} (/)</TooltipContent>
+                        </Tooltip>
+                      )}
+                      {activeMode && (
+                        <InputGroupButton
+                          variant="secondary"
+                          className="sprout-chat-input-mode"
+                          aria-label={`Turn off ${activeMode.label}`}
+                          disabled={disabled}
+                          onClick={() => onModeChange?.(null)}
+                        >
+                          {activeMode.icon}
+                          <span className="sprout-chat-input-picker-label">{activeMode.label}</span>
+                          <CloseIcon size="xs" aria-hidden="true" />
+                        </InputGroupButton>
+                      )}
+                    </div>
+                    <div className="sprout-chat-input-bar-end">
+                      {!narrow && modelPicker}
+                      {streaming ? (
+                        <InputGroupButton
+                          size="icon"
+                          variant="default"
+                          className="sprout-chat-input-send"
+                          aria-label="Stop"
+                          onClick={onStop}
+                        >
+                          <span className="sprout-chat-input-stop" aria-hidden="true" />
+                        </InputGroupButton>
+                      ) : (
+                        <InputGroupButton
+                          type="submit"
+                          size="icon"
+                          variant={canSend ? 'default' : 'ghost'}
+                          className="sprout-chat-input-send"
+                          aria-label="Send message"
+                          disabled={!canSend}
+                        >
+                          <ArrowUpIcon size="md" aria-hidden="true" />
+                        </InputGroupButton>
+                      )}
+                    </div>
+                  </div>
+                }
+              />
+            </ReferenceResolver.Provider>
+          </InputGroup>
+        </div>
+        {narrow && (scopePicker || modelPicker) && (
+          <div className="sprout-chat-input-footer">
+            <div className="sprout-chat-input-footer-start">{scopePicker}</div>
+            {modelPicker}
+          </div>
+        )}
         {panel && (
-          <div className="sprout-chat-input-panel" data-side={panelBelow ? 'bottom' : 'top'}>
+          <div className="sprout-chat-input-panel" data-side={panelBelow ? 'bottom' : 'top'} data-menu={openMenu?.name}>
             <MentionList
               id={listId}
-              label={triggers[panel.kind].label}
+              label={panelLabel}
               announcement={
                 panel.items.length
-                  ? `${panel.items.length} ${triggers[panel.kind].label.toLowerCase()}. Use Up and Down to choose, Enter to add, Escape to close.`
-                  : triggers[panel.kind].empty
+                  ? `${panel.items.length} ${panel.items.length === 1 ? 'option' : 'options'}. Use Up and Down to choose, Enter to select, Escape to close.`
+                  : undefined
               }
               status={
-                panel.items.length ? undefined : (
-                  <MentionStatus tone="empty">{triggers[panel.kind].empty}</MentionStatus>
-                )
+                <>
+                  {panel.loading.length > 0 && (
+                    <MentionStatus tone="loading">
+                      {panel.query.trim() ? 'Searching' : 'Loading'} {lowerList(panel.loading)}…
+                    </MentionStatus>
+                  )}
+                  {panel.failed.length > 0 && (
+                    <MentionStatus tone="error" action={{ label: 'Try again', onAction: panel.retry }}>
+                      Couldn’t load {lowerList(panel.failed)}.
+                    </MentionStatus>
+                  )}
+                  {!panel.items.length && !panel.loading.length && !panel.failed.length && (
+                    <MentionStatus tone="empty">
+                      No {panelLabel.toLowerCase().replace(' and ', ' or ')} match.
+                    </MentionStatus>
+                  )}
+                </>
               }
             >
-              {panel.items.map((item, index) => (
-                <MentionOption
-                  key={item.id}
-                  id={optionId(index)}
-                  active={index === panel.active}
-                  onSelect={() => panel.select(index)}
-                  media={item.media}
-                  title={item.label}
-                  description={item.description}
-                />
+              {panel.groups.map(group => (
+                <MentionGroup key={group.id} label={group.label}>
+                  {group.items.map(item => {
+                    const index = optionIndex++;
+                    return (
+                      <MentionOption
+                        key={item.key}
+                        id={optionId(index)}
+                        active={index === panel.active}
+                        onSelect={() => panel.select(index)}
+                        media={item.media}
+                        title={item.label}
+                        description={item.description}
+                        trailing={item.trailing}
+                      />
+                    );
+                  })}
+                </MentionGroup>
               ))}
             </MentionList>
           </div>

@@ -76,13 +76,7 @@ describe('MessageRichText in a real browser', () => {
     const screen = await render(
       <div>
         <div data-testid="composer">
-          <ChatInput
-            value={value}
-            onValueChange={() => {}}
-            onSend={() => {}}
-            integrations={[slack]}
-            resolveReference={resolve}
-          />
+          <ChatInput value={value} onValueChange={() => {}} onSend={() => {}} resolveReference={resolve} />
         </div>
         <div data-testid="message">
           <MessageBubble>
@@ -93,11 +87,7 @@ describe('MessageRichText in a real browser', () => {
     );
     const height = (root: string, selector: string) =>
       screen.getByTestId(root).element().querySelector(selector)!.getBoundingClientRect().height;
-    for (const selector of [
-      '[data-keyword="slack"]',
-      '[data-chat-reference="agent"]',
-      '[data-chat-reference="file"]',
-    ]) {
+    for (const selector of ['[data-chat-reference="agent"]', '[data-chat-reference="file"]']) {
       await expect.poll(() => height('composer', selector)).toBeGreaterThan(0);
       expect(height('message', selector), selector).toBe(height('composer', selector));
     }

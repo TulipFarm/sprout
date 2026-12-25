@@ -190,7 +190,7 @@ describe('Message in a real browser', () => {
     expect(box(name).right).toBeLessThanOrEqual(box(node).left + width + 1);
   });
 
-  it('gives sent messages, replies and the composer the same type in every theme', async () => {
+  it('gives messages one reading size and the composer the size of other controls in every theme', async () => {
     const screen = await render(
       <div style={{ width: 640 }}>
         <MessageBubble data-testid="sent">Which orders are missing?</MessageBubble>
@@ -200,15 +200,18 @@ describe('Message in a real browser', () => {
           onValueChange={() => {}}
           onSend={() => {}}
         />
+        <Button>Export</Button>
       </div>,
     );
     await settle();
     for (const [theme, mode] of themes) {
       setTheme(theme, mode);
+      const composer = screen.container.querySelector('.sprout-rich-text-editor-content')!;
+      const control = screen.getByRole('button', { name: 'Export' }).element();
+      expect(css(composer).fontSize, `${theme} ${mode}`).toBe(css(control).fontSize);
       const type = [
         screen.getByTestId('sent').element(),
         screen.container.querySelector('.sprout-message-response')!,
-        screen.container.querySelector('.sprout-rich-text-editor-content')!,
       ].map(node => `${css(node).fontSize}/${css(node).lineHeight}`);
       expect(new Set(type).size, `${theme} ${mode}: ${type.join(', ')}`).toBe(1);
     }

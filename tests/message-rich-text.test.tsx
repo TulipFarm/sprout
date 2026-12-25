@@ -73,7 +73,7 @@ describe('MessageRichText', () => {
     expect(sent).not.toContain('sprout-rich-text-keyword-status');
   });
 
-  it('renders tagged agents, skills and files with their prefix, and only a known file as a button', () => {
+  it('renders tagged agents and files as chips, and only a known file as a button', () => {
     const value = doc(
       reference('agent', 'researcher', 'researcher', 'Finds sources'),
       text(' '),
@@ -91,12 +91,12 @@ describe('MessageRichText', () => {
         }
       />,
     );
-    expect(html).toMatch(/data-chat-reference="agent" data-id="researcher">@researcher</);
+    expect(html).toMatch(/data-chat-reference="agent" data-id="researcher".*?-label">researcher</);
     expect(html).toMatch(
-      /<button type="button" class="[^"]*sprout-message-rich-text-file[^"]*"[^>]*><span[^>]*data-id="q3">#q3.csv/,
+      /<button type="button" class="[^"]*sprout-message-rich-text-file[^"]*"[^>]*><span[^>]*data-id="q3".*?-label">q3\.csv/,
     );
     expect(html).not.toMatch(/<button[^>]*><span[^>]*data-id="gone"/);
-    expect(html).toContain('#gone.pdf');
+    expect(html).toContain('>gone.pdf<');
   });
 
   it('renders every block type and mark, and leaves keywords inside code alone', () => {
@@ -198,7 +198,7 @@ describe('reference hints', () => {
       );
     expect(body('agent', <img alt="" src="/a.png" />, 'Finds sources')).toContain('src="/a.png"');
     expect(body('agent', undefined, 'Finds sources')).toContain('Finds sources');
-    for (const kind of ['agent', 'skill', 'file']) {
+    for (const kind of ['agent', 'member', 'skill', 'file']) {
       const html = body(kind);
       expect(html).toContain('<svg');
       expect(html).not.toContain('keyword-hint-account');
@@ -222,9 +222,7 @@ describe('MessageRichText edge cases', () => {
         }}
       />,
     );
-    expect(html).toMatch(
-      /<button type="button" class="[^"]*sprout-message-rich-text-file[^"]*"><span[^>]*data-id="a">/,
-    );
+    expect(html).toMatch(/<button type="button" class="[^"]*sprout-message-rich-text-file[^"]*"><span[^>]*data-id="a"/);
     expect(html).not.toContain('tooltip-trigger');
     expect(html).toContain('data-keyword="notion"');
     expect(html).toContain('<pre><code></code></pre>');
