@@ -321,18 +321,18 @@
   },
   "chat-input": {
     "size": {
-      "own": 6477,
-      "total": 284587
+      "own": 8466,
+      "total": 289724
     },
     "accessibility": 1,
-    "behavior": 14,
+    "behavior": 17,
     "compiler": {
-      "compiled": 4,
-      "bailouts": 4
+      "compiled": 8,
+      "bailouts": 1
     },
     "doctor": {
-      "errors": 0,
-      "warnings": 6
+      "errors": 1,
+      "warnings": 7
     }
   },
   "chat-plan": {
@@ -769,8 +769,8 @@
   },
   "mention-list": {
     "size": {
-      "own": 1030,
-      "total": 14990
+      "own": 1055,
+      "total": 15022
     },
     "accessibility": 1,
     "behavior": 12,
@@ -849,13 +849,13 @@
   },
   "message-rich-text": {
     "size": {
-      "own": 4148,
-      "total": 101201
+      "own": 4216,
+      "total": 101635
     },
     "accessibility": 0,
     "behavior": 16,
     "compiler": {
-      "compiled": 8,
+      "compiled": 10,
       "bailouts": 0
     },
     "doctor": {

@@ -1678,8 +1678,11 @@ import { ChatInput } from '@tulipfarm/sprout/chat-input';
   onStop={stop}
   status={streaming ? 'streaming' : 'idle'}
   agents={query => searchAgents(query)}
+  members={query => searchMembers(query)}
   skills={query => searchSkills(query)}
-  files={query => searchFiles(query)}
+  files={(query, signal) => searchFiles(query, { signal })}
+  attachActions={[{ id: 'device', label: 'Upload files', onSelect: pickFiles }]}
+  commands={[{ id: 'compact', label: 'Compact', onSelect: compact }]}
   modes={[{ id: 'plan', label: 'Plan', color: '#3b9ef5' }]}
   mode={mode}
   onModeChange={setMode}
@@ -1689,14 +1692,17 @@ import { ChatInput } from '@tulipfarm/sprout/chat-input';
 />;
 ```
 
-- Leave `agents`, `skills`, or `files` unset to turn off `@`, `/`, or `#`.
-- `attachments` show as `FileAttachment` chips in one row that scrolls sideways. `attachActions` fills the `+` menu.
+- `@` lists `agents` and `members`, `#` lists `files`, and `/` or the `+` button lists `attachActions`, `commands`, `modes`, and `skills`. A trigger with nothing to list is off.
+- A source may return a promise. Later searches are debounced, and `signal` aborts stale ones. A rejection shows Try again.
+- Give a suggestion a `source` (`{ label, icon }`) to show where it comes from.
+- `projects` fills the scope picker above the box. Under 480px wide, the scope and model pickers move below the box.
+- `attachments` show as `FileAttachment` chips in one row that scrolls sideways.
 - Give every mode a `color` (any CSS color). While the mode is on, the box border, the mode chip, and its menu icon use it. Use bright colors such as `#3b9ef5`, `#6366f1`, `#10b981`, `#f97316`.
-- `description` on actions and modes shows as a second line in the menu.
+- `description` shows on the right of a menu row. In a narrow composer, `/` rows keep it for screen readers only.
 - `prompts` show only while the message is empty.
 - `integrations` turns app names into chips with brand icons (the editor's `keywords`). Mark unconnected apps `connected: false` and pass `onConnectIntegration`. Set `accounts` and `account` per app and pass `onIntegrationAccountChange(integration, accountId)` to show and switch the account from the chip's tooltip (return a promise for a pending spinner). Use `findKeywords(value, integrations)` on send to know which apps the message uses.
 - A suggestion's `media` is its chip icon and `description` its hover hint. Give `#` files a `file` (a `ViewableFile`) so the chip previews and opens in the File Viewer. `resolveReference` looks up tags in a restored draft. Show sent messages with Message Rich Text.
-- On touch screens, bar buttons grow to 44px tap targets. The send fill stays at 28px. Do not override these sizes.
+- On touch screens, buttons keep their compact look and get a larger invisible tap area. Text is 16px so iOS does not zoom. Do not override these sizes.
 
 ### Chat Plan
 
