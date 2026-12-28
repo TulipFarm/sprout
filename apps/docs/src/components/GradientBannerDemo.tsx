@@ -153,7 +153,7 @@ const sizedExamples: Record<GradientBannerSize, { variant: GradientBannerVariant
     body: (
       <GradientBannerPanel>
         <BrandIcon brand="gmail" size="glyph" />
-        <span>Label every invoice email</span>
+        <span>Label every bill email</span>
       </GradientBannerPanel>
     ),
   },
@@ -256,11 +256,7 @@ const apps = [
     id: 'gmail',
     name: 'Gmail',
     brand: 'gmail',
-    prompts: [
-      'Draft follow-ups to last week’s leads',
-      'Sum up unread mail from customers',
-      'Label every invoice email',
-    ],
+    prompts: ['Draft follow-ups to last week’s leads', 'Sum up unread mail from customers', 'Label every bill email'],
   },
   {
     id: 'google-calendar',

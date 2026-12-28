@@ -269,7 +269,7 @@ const sampleAgents = [
   {
     id: 'sample-collections',
     name: 'Collections assistant',
-    detail: 'Follows up on overdue invoices',
+    detail: 'Follows up on overdue bills',
     status: 'Active',
   },
   {

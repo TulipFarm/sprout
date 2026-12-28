@@ -249,7 +249,7 @@ describe('ActivityPanel', () => {
   it('names the region and status', () => {
     const html = decode(
       renderToString(
-        <ActivityPanel working activityLabel="Reading invoices" hasResult>
+        <ActivityPanel working activityLabel="Reading bills" hasResult>
           <ToolActivity variant="stepper" items={[item('1', 'running')]} />
         </ActivityPanel>,
       ),
@@ -257,7 +257,7 @@ describe('ActivityPanel', () => {
     expect(html).toContain('aria-label="Chat activity"');
     expect(html).toContain('aria-label="Activity timeline"');
     expect(html).toContain('data-has-result="true"');
-    expect(html).toContain('Reading invoices');
+    expect(html).toContain('Reading bills');
     expect(html).toContain('data-slot="activity-viewport"');
   });
 

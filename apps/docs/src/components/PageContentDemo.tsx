@@ -120,7 +120,7 @@ function TaskPage() {
         </Button>
       </nav>
       <PageHeader
-        title="Reconcile October supplier invoices"
+        title="Reconcile October supplier bills"
         description="Started by you 12 minutes ago with the Finance assistant."
         actions={<Badge variant="info">Running</Badge>}
       />
@@ -132,7 +132,7 @@ function TaskPage() {
       </div>
       <section className="page-content-demo-card" aria-label="Task actions">
         <h2>Task actions</h2>
-        <p>Read 42 invoice rows. Matched 39 to purchase orders.</p>
+        <p>Read 42 bill rows. Matched 39 to purchase orders.</p>
       </section>
     </>
   );

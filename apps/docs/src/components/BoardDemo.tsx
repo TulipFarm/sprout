@@ -48,7 +48,7 @@ const initialColumns: BoardColumn[] = [
 const titles = [
   "Import last season's seed orders",
   'Greenhouse sensor dashboard',
-  'Fix duplicate invoices for wholesale buyers',
+  'Fix duplicate bills for wholesale buyers',
   'Watering schedule by bed',
   'Export harvest report to CSV',
   'Supplier contact sheet',

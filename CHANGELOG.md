@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.21.0](https://github.com/TulipFarm/sprout/compare/v0.20.7...v0.21.0) (2026-12-25)
+
+### Features
+
+* **chat-input:** rebuild the composer around commands, files and mentions ([#129](https://github.com/TulipFarm/sprout/issues/129)) ([dbd4374](https://github.com/TulipFarm/sprout/commit/dbd4374474e5635b9b990f3d6ae1941a52e2d9e9))
+
+## [0.20.7](https://github.com/TulipFarm/sprout/compare/v0.20.6...v0.20.7) (2026-12-22)
+
+### Bug Fixes
+
+* **schema-diagram:** pan when a drag starts on a table card ([#128](https://github.com/TulipFarm/sprout/issues/128)) ([8b49720](https://github.com/TulipFarm/sprout/commit/8b497206755af41aba3027c72cdd98d23caaceb7))
+
+## [0.20.6](https://github.com/TulipFarm/sprout/compare/v0.20.5...v0.20.6) (2026-12-22)
+
 ## [0.20.5](https://github.com/TulipFarm/sprout/compare/v0.20.4...v0.20.5) (2026-12-16)
 
 ### Bug Fixes

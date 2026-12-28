@@ -81,6 +81,13 @@
   .sprout-mention-option-media > :where(svg) {
     flex-shrink: 0;
   }
+  .sprout-mention-option-trailing {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    color: var(--sprout-muted);
+    font-size: var(--sprout-text-xs);
+  }
   .sprout-mention-option-text {
     flex: 1;
     min-width: 0;

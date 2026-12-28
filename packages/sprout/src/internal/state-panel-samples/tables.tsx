@@ -5,7 +5,7 @@ import { named, type StatePanelSampleProps } from './shared.js';
 export function TablesSample(props: StatePanelSampleProps) {
   const rows = [
     ['blue', 'Customers', '12', '1,248'],
-    ['green', 'Invoices', '9', '3,902'],
+    ['green', 'Bills', '9', '3,902'],
     ['orange', 'Orders', '14', '8,417'],
     ['violet', 'Products', '8', '326'],
     ['red', 'Suppliers', '7', '58'],

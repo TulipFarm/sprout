@@ -80,7 +80,7 @@ const scenes = {
         icon: ChatIcon,
         title: 'No chats yet',
         description:
-          'Ask about your customers, orders, or invoices in plain language. Every private conversation is saved here so you can pick it up later.',
+          'Ask about your customers, orders, or bills in plain language. Every private conversation is saved here so you can pick it up later.',
         sample: <ChatsSample />,
         actions: <Button>{add}Start a chat</Button>,
       },
@@ -217,7 +217,7 @@ const scenes = {
         icon: DatabaseIcon,
         title: 'No tables yet',
         description:
-          'A table holds one kind of business row, such as customers or invoices. Describe the fields in chat, and the table appears here after it is created. Ask an administrator if you need read access.',
+          'A table holds one kind of business row, such as customers or bills. Describe the fields in chat, and the table appears here after it is created. Ask an administrator if you need read access.',
         sample: <TablesSample />,
         actions: <Button>{add}Create table in chat</Button>,
       },

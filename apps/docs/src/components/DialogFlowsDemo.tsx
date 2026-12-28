@@ -247,7 +247,7 @@ function DeleteSkill({ finish }: { finish: Finish }) {
             {blocked && (
               <ul aria-label="Agents using this skill" className="dialog-demo-bordered">
                 <li className="dialog-demo-split-row">
-                  <span className="dialog-demo-strong">Invoice triage</span>
+                  <span className="dialog-demo-strong">Bill triage</span>
                   <span className="dialog-demo-muted dialog-demo-xs">Active</span>
                 </li>
                 <li className="dialog-demo-split-row">

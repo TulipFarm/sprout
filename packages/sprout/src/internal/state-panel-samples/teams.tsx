@@ -15,7 +15,7 @@ export function TeamsSample(props: StatePanelSampleProps) {
           {
             leading: <SampleMark tone="green" size="md" />,
             title: 'Finance',
-            detail: 'Invoices and collections · 3 members',
+            detail: 'Bills and collections · 3 members',
           },
           {
             leading: <SampleMark tone="orange" size="md" />,

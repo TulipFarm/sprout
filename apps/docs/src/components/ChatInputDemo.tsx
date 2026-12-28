@@ -7,12 +7,15 @@ import {
   LaptopIcon,
   LightbulbIcon,
   LinkIcon,
+  LockIcon,
   MapIcon,
+  MinimizeIcon,
   SparklesIcon,
   TargetIcon,
   TelescopeIcon,
   UserIcon,
 } from '@tulipfarm/sprout/icons';
+import { Avatar, AvatarFallback, AvatarImage } from '@tulipfarm/sprout/avatar';
 import { FileTypeIcon, type AttachmentFile } from '@tulipfarm/sprout/attachment';
 import { BrandIcon, type Brand } from '@tulipfarm/sprout/brand-icon';
 import {
@@ -73,6 +76,26 @@ export const agents: ChatInputSuggestion[] = [
     media: icon(UserIcon),
   },
 ];
+export const members: ChatInputSuggestion[] = [
+  { name: 'Meera Iyer', role: 'Customer success' },
+  { name: 'Hector Salinas', role: 'Compliance lead' },
+  { name: 'Yanting Liu', role: 'Account executive' },
+  { name: 'Omar Haddad', role: 'Solutions engineer' },
+  { name: 'Funmi Adeyemi', role: 'Project manager' },
+].map(({ name, role }) => {
+  const id = name.toLowerCase().replace(' ', '-');
+  return {
+    id,
+    label: name,
+    description: role,
+    media: (
+      <Avatar size="sm">
+        <AvatarImage src={`/avatar-samples/${id}.jpg`} alt="" />
+        <AvatarFallback>{name[0]}</AvatarFallback>
+      </Avatar>
+    ),
+  };
+});
 export const skills: ChatInputSuggestion[] = [
   {
     id: 'usability-review',
@@ -100,16 +123,42 @@ const savedFiles = [
   { name: 'harvest-log.txt', mediaType: 'text/plain', size: '1 KB' },
   { name: 'returns-policy.pdf', mediaType: 'application/pdf', size: '1 KB' },
 ];
-export const fileSuggestions: ChatInputSuggestion[] = savedFiles.map(file => ({
+const sources = {
+  workspace: { label: 'Workspace files', icon: <img src="/favicon.svg" alt="" width={16} height={16} /> },
+  drive: { label: 'Google Drive', icon: <BrandIcon brand="google-drive" size="inline" /> },
+};
+const driveFiles = [
+  { name: 'Supplier contracts', mediaType: 'application/vnd.google-apps.document' },
+  { name: 'Seed budget', mediaType: 'application/vnd.google-apps.spreadsheet' },
+  { name: 'Spring launch deck', mediaType: 'application/vnd.google-apps.presentation' },
+];
+const workspaceFiles: ChatInputSuggestion[] = savedFiles.map(file => ({
   id: file.name,
   label: file.name,
-  description: file.size,
+  source: sources.workspace,
   media: <FileTypeIcon name={file.name} mediaType={file.mediaType} />,
   file: { name: file.name, mediaType: file.mediaType, source: { kind: 'remote', url: sample(file.name) } },
 }));
+const remoteFiles: ChatInputSuggestion[] = driveFiles.map(file => ({
+  id: file.name,
+  label: file.name,
+  source: sources.drive,
+  media: <FileTypeIcon name={file.name} mediaType={file.mediaType} />,
+}));
+export const fileSuggestions: ChatInputSuggestion[] = [
+  ...workspaceFiles.slice(0, 2),
+  ...remoteFiles.slice(0, 2),
+  ...workspaceFiles.slice(2),
+  ...remoteFiles.slice(2),
+];
 
 export const search = (items: ChatInputSuggestion[]) => (query: string) =>
   items.filter(item => item.label.toLowerCase().includes(query.toLowerCase()));
+
+const searchRemote = (items: ChatInputSuggestion[]) => async (query: string) => {
+  await new Promise(resolve => setTimeout(resolve, 350));
+  return search(items)(query);
+};
 
 export const modes: ChatInputOption[] = [
   {
@@ -142,7 +191,7 @@ export const modes: ChatInputOption[] = [
   },
 ];
 export const projects: ChatInputOption[] = [
-  { id: 'none', label: 'No project' },
+  { id: 'personal', label: 'Personal chat', description: 'Only you can see it', icon: icon(LockIcon) },
   { id: 'onboarding', label: 'Onboarding redesign' },
   { id: 'billing', label: 'Billing revamp' },
   { id: 'q3', label: 'Q3 research' },
@@ -285,7 +334,7 @@ const tints: Partial<Record<string, string>> = {
 const accountOptions: Record<string, readonly string[]> = {
   openai: ['dhruv@tulipfarm.ai', 'research@tulipfarm.ai'],
   claude: ['dhruv@tulipfarm.ai', 'research@tulipfarm.ai'],
-  slack: ['tulipfarm.slack.com', 'acme-partners.slack.com', 'growth-guild.slack.com'],
+  slack: ['tulipfarm.slack.com', 'harbor-glass.slack.com', 'growth-guild.slack.com'],
   gmail: ['dhruv@tulipfarm.ai', 'sales@tulipfarm.ai', 'dhruv.personal@gmail.com'],
   'google-docs': ['dhruv@tulipfarm.ai', 'sales@tulipfarm.ai'],
   'google-drive': ['dhruv@tulipfarm.ai', 'sales@tulipfarm.ai'],
@@ -293,10 +342,10 @@ const accountOptions: Record<string, readonly string[]> = {
   'google-slides': ['dhruv@tulipfarm.ai', 'sales@tulipfarm.ai'],
   'google-calendar': ['dhruv@tulipfarm.ai', 'sales@tulipfarm.ai'],
   github: ['TulipFarm', 'maddhruv'],
-  linear: ['TulipFarm', 'Acme'],
+  linear: ['TulipFarm', 'Harbor Glass'],
   notion: ['TulipFarm workspace', 'Personal'],
-  hubspot: ['TulipFarm CRM', 'Acme CRM'],
-  jira: ['tulipfarm.atlassian.net', 'acme.atlassian.net'],
+  hubspot: ['TulipFarm CRM', 'Harbor Glass CRM'],
+  jira: ['tulipfarm.atlassian.net', 'harbor-glass.atlassian.net'],
 };
 
 export function useIntegrations(tinted: boolean) {
@@ -367,7 +416,7 @@ function Composer({
   const chat = useChat(initial, initialFiles, initialStatus);
   const integrations = useIntegrations(tinted);
   const [mode, setMode] = useState<string | null>(null);
-  const [project, setProject] = useState('onboarding');
+  const [project, setProject] = useState('personal');
   const [model, setModel] = useState('claude-opus');
   const picker = useRef<HTMLInputElement>(null);
   const add = (file: AttachmentFile) => chat.setAttachments(current => [...current, file]);
@@ -400,7 +449,8 @@ function Composer({
         status={chat.status}
         agents={search(agents)}
         skills={search(skills)}
-        files={search(fileSuggestions)}
+        members={search(members)}
+        files={searchRemote(fileSuggestions)}
         integrations={integrations.list}
         onConnectIntegration={item => {
           integrations.connect(item);
@@ -415,9 +465,9 @@ function Composer({
         onRemoveAttachment={id => chat.setAttachments(current => current.filter(file => file.id !== id))}
         attachActions={[
           {
-            id: 'computer',
-            label: 'Upload from computer',
-            description: 'Files and images from this device',
+            id: 'device',
+            label: 'Upload files',
+            description: 'Upload files from your device',
             icon: icon(LaptopIcon),
             onSelect: () => picker.current?.click(),
           },
@@ -434,6 +484,15 @@ function Composer({
             description: 'Reads the page at a URL',
             icon: icon(LinkIcon),
             onSelect: () => add(ready('sprout.dev', 'text/html', 'Web page')),
+          },
+        ]}
+        commands={[
+          {
+            id: 'compact',
+            label: 'Compact',
+            description: 'Shorten the chat so far',
+            icon: icon(MinimizeIcon),
+            onSelect: () => chat.setNote('The chat was compacted.'),
           },
         ]}
         modes={modes}
@@ -481,7 +540,7 @@ export function ChatInputComposer() {
   return (
     <Example
       title="Chat input"
-      description="Type @ for agents, / for skills, or # for files. ** makes bold, _ makes italic, and links and emails turn into links. + adds files, the sliders pick a mode, and the model sits by send. Starter prompts show under an empty box."
+      description="Type / for commands, # for files, or @ for agents and people. + opens the same commands. The top bar picks who the chat is for, and the model sits by send. Starter prompts show under an empty box."
     >
       <Composer />
     </Example>

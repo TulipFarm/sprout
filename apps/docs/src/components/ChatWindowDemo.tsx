@@ -50,7 +50,18 @@ import { PromptList } from '@tulipfarm/sprout/prompt-list';
 import { ToolActivity } from '@tulipfarm/sprout/tool-activity';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@tulipfarm/sprout/tooltip';
 import type { RichTextValue } from '@tulipfarm/sprout/rich-text-editor';
-import { agents, fileSuggestions, icon, models, modes, ready, search, skills, useIntegrations } from './ChatInputDemo';
+import {
+  agents,
+  fileSuggestions,
+  icon,
+  members,
+  models,
+  modes,
+  ready,
+  search,
+  skills,
+  useIntegrations,
+} from './ChatInputDemo';
 import DocsSelect from './DocsSelect';
 import '../styles/chat-window-demo.css';
 
@@ -208,6 +219,7 @@ function BudChat() {
           }}
           status={status}
           agents={search(agents)}
+          members={search(members)}
           skills={search(skills)}
           files={search(fileSuggestions)}
           integrations={integrations.list}
@@ -217,9 +229,9 @@ function BudChat() {
           onRemoveAttachment={id => setAttachments(current => current.filter(file => file.id !== id))}
           attachActions={[
             {
-              id: 'computer',
-              label: 'Upload from computer',
-              description: 'Files and images from this device',
+              id: 'device',
+              label: 'Upload files',
+              description: 'Upload files from your device',
               icon: icon(LaptopIcon),
               onSelect: () => picker.current?.click(),
             },

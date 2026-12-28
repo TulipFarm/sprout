@@ -75,6 +75,7 @@
     ]
   },
   "simple-git-hooks": {
-    "commit-msg": "pnpm exec commitlint --edit \"$1\""
+    "commit-msg": "pnpm exec commitlint --edit \"$1\"",
+    "preserveUnused": true
   }
 }

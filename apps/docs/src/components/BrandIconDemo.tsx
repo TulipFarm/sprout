@@ -194,7 +194,7 @@ const models: { brand: Brand; name: string; detail: string }[] = [
 
 const toolRows: { brand: Brand | null; label: string }[] = [
   { brand: 'google-sheets', label: 'Read the Pipeline sheet' },
-  { brand: 'gmail', label: 'Searched the inbox for invoices' },
+  { brand: 'gmail', label: 'Searched the inbox for bills' },
   { brand: 'slack', label: 'Posted in #support' },
   { brand: 'github', label: 'Opened issue #482' },
   { brand: 'confluence', label: 'Read the Onboarding page' },
@@ -303,7 +303,7 @@ const driveFiles: { brand: Brand | null; name: string }[] = [
 ];
 
 const workflowSteps: { brand: Brand; title: string }[] = [
-  { brand: 'gmail', title: 'When a new invoice email arrives' },
+  { brand: 'gmail', title: 'When a new bill email arrives' },
   { brand: 'google-sheets', title: 'Add a row to Accounts payable' },
   { brand: 'slack', title: 'Post a summary in #finance' },
 ];
@@ -443,7 +443,7 @@ const knowledgeSources: {
   },
   {
     brand: 'gmail',
-    title: 'Invoices label',
+    title: 'Bills label',
     detail: 'Mail after 2026-03-01',
     status: ['secondary', 'Synced'],
   },
@@ -654,7 +654,7 @@ const workflowApps: ResultApp[] = [
     brand: 'gmail',
     name: 'Gmail',
     actions: [
-      { label: 'Found 4 unpaid invoices', state: 'completed' },
+      { label: 'Found 4 unpaid bills', state: 'completed' },
       { label: 'Drafted reminders', state: 'running' },
     ],
   },
@@ -679,7 +679,7 @@ export function ResultCardCompositions() {
   return (
     <Frame title="Result cards · action tiles">
       <div className="brand-demo-results">
-        <ResultCard title="Chase unpaid invoices" kind="Workflow" status="Running" apps={workflowApps} />
+        <ResultCard title="Chase unpaid bills" kind="Workflow" status="Running" apps={workflowApps} />
         <ResultCard title="Webhook sync" kind="Action" status="Waiting for a connection" apps={[workflowApps[3]!]} />
         <ResultCard
           title="Weekly pipeline report"

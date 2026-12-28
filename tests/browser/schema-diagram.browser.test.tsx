@@ -202,6 +202,24 @@ describe('SchemaDiagram in a real browser', () => {
     await expect.element(zoomIn).toBeEnabled();
   });
 
+  it('pans when a drag starts on a table card and leaves the card in place', async () => {
+    await emulate({ reducedMotion: true });
+    await render(<Diagram />);
+    await ready();
+    const card = document.querySelector<HTMLElement>('.react-flow__node')!;
+    const placed = card.style.transform;
+    const fitted = transform();
+    const box = card.getBoundingClientRect();
+    const frame = flow().getBoundingClientRect();
+    const start = { x: box.left - frame.left + 24, y: box.top - frame.top + 12 };
+    await userEvent.dragAndDrop(flow(), flow(), {
+      sourcePosition: start,
+      targetPosition: { x: start.x + 60, y: start.y + 40 },
+    });
+    await expect.poll(transform).not.toBe(fitted);
+    expect(card.style.transform).toBe(placed);
+  });
+
   it('stacks tables with controls at the top on a phone', async () => {
     await page.viewport(390, 800);
     await render(<Diagram />);

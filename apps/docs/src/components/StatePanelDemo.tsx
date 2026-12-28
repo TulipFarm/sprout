@@ -370,7 +370,7 @@ export function StatePanelSamples() {
                 <SampleRows
                   icon={BranchIcon}
                   rows={[
-                    ['Invoice reminders', 'Every weekday at 9:00', 'Active'],
+                    ['Bill reminders', 'Every weekday at 9:00', 'Active'],
                     ['New customer kickoff', 'When a deal closes', 'Active'],
                   ]}
                 />

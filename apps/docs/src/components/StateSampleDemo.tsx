@@ -75,8 +75,8 @@ function ChatsSample() {
         items={[
           {
             leading: <SampleIconTile icon={ChatIcon} />,
-            title: 'Which invoices are overdue this week?',
-            detail: 'Found 7 invoices across 4 customers',
+            title: 'Which bills are overdue this week?',
+            detail: 'Found 7 bills across 4 customers',
             trailing: muted('2m ago'),
           },
           {
@@ -160,7 +160,7 @@ function AgentsSample() {
           {
             leading: agent('sample-collections'),
             title: 'Collections assistant',
-            detail: 'Follows up on overdue invoices',
+            detail: 'Follows up on overdue bills',
             trailing: <Badge variant="success">Active</Badge>,
           },
           {
@@ -234,7 +234,7 @@ function AgentTasksSample() {
         items={[
           {
             leading: agent('sample-collections'),
-            title: 'Send reminders for invoices past 30 days',
+            title: 'Send reminders for bills past 30 days',
             detail: 'Collections assistant · Started 4m ago',
             trailing: <Badge variant="warning">Needs review</Badge>,
           },
@@ -317,7 +317,7 @@ function WorkflowsSample() {
 function TablesSample() {
   const rows = [
     ['blue', 'Customers', '12', '1,248'],
-    ['green', 'Invoices', '9', '3,902'],
+    ['green', 'Bills', '9', '3,902'],
     ['orange', 'Orders', '14', '8,417'],
     ['violet', 'Products', '8', '326'],
     ['red', 'Suppliers', '7', '58'],
@@ -510,7 +510,7 @@ function TeamsSample() {
           {
             leading: <SampleMark tone="green" size="md" />,
             title: 'Finance',
-            detail: 'Invoices and collections · 3 members',
+            detail: 'Bills and collections · 3 members',
           },
           {
             leading: <SampleMark tone="orange" size="md" />,
@@ -557,7 +557,7 @@ function GrantsSample() {
         ]}
         rows={[
           [named('blue', 'Customers'), granted, granted],
-          [named('green', 'Invoices'), granted, muted('None')],
+          [named('green', 'Bills'), granted, muted('None')],
           [named('orange', 'Orders'), granted, granted],
           [named('violet', 'Products'), granted, muted('None')],
           [named('red', 'Suppliers'), muted('None'), muted('None')],
@@ -584,7 +584,7 @@ const scenes = {
     parts: 'List · icon tiles · two tabs · muted times',
     title: 'No chats yet',
     description:
-      'Ask about your customers, orders, or invoices in plain language. Every private conversation is saved here so you can pick it up later.',
+      'Ask about your customers, orders, or bills in plain language. Every private conversation is saved here so you can pick it up later.',
     action: 'Start a chat',
     sample: ChatsSample,
   },
@@ -653,7 +653,7 @@ const scenes = {
     parts: 'Table · one wide and two narrow columns · default text',
     title: 'No tables yet',
     description:
-      'A table holds one kind of business row, such as customers or invoices. Describe the fields in chat, and the table appears here after it is created.',
+      'A table holds one kind of business row, such as customers or bills. Describe the fields in chat, and the table appears here after it is created.',
     action: 'Create table in chat',
     sample: TablesSample,
   },

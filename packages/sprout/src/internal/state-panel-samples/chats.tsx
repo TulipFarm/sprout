@@ -10,8 +10,8 @@ export function ChatsSample(props: StatePanelSampleProps) {
         items={[
           {
             leading: chat,
-            title: 'Which invoices are overdue this week?',
-            detail: 'Found 7 invoices across 4 customers',
+            title: 'Which bills are overdue this week?',
+            detail: 'Found 7 bills across 4 customers',
             trailing: muted('2m ago'),
           },
           {

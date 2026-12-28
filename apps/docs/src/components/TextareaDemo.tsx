@@ -141,7 +141,7 @@ const rowSamples = [
     label: 'Processing instructions',
     note: 'rows={5} · 118px',
     value:
-      'Label invoices from vendors as Finance.\nArchive newsletters older than a week.\nFlag anything from legal@ for review.',
+      'Label bills from vendors as Finance.\nArchive newsletters older than a week.\nFlag anything from legal@ for review.',
   },
   {
     rows: 9,
@@ -241,7 +241,7 @@ export function TextareaStates() {
           </div>
         </div>
         <Field label="Processing instructions" optional disabled helper="Connect Gmail to edit these.">
-          <Textarea rows={5} defaultValue="Label invoices from vendors as Finance." />
+          <Textarea rows={5} defaultValue="Label bills from vendors as Finance." />
         </Field>
         <Field label="Request" required error="Enter a request.">
           <Textarea maxLength={8000} />

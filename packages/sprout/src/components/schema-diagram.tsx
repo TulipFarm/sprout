@@ -266,6 +266,7 @@ function DiagramFlow({
       fitViewOptions={fitOptions}
       minZoom={minZoom}
       maxZoom={maxZoom}
+      nodesDraggable={false}
       nodesConnectable={false}
       elementsSelectable={false}
       edgesFocusable={false}

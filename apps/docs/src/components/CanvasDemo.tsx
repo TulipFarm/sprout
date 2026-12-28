@@ -379,7 +379,7 @@ function SchemaResult() {
         <Badge variant="info">Not yet applied</Badge>
       </div>
       <div className="canvas-demo-schema" aria-label="Schema diagram for Customer storage" role="img">
-        {['Customers', 'Orders', 'Invoices'].map(name => (
+        {['Customers', 'Orders', 'Bills'].map(name => (
           <span key={name} className="canvas-demo-schema-table">
             <DatabaseIcon size="sm" aria-hidden="true" />
             {name}

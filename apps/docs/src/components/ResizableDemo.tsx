@@ -54,7 +54,7 @@ const splits: Record<ResizableOrientation, { label: string; first: ReactNode; se
         <p className="resizable-demo-eyebrow">Runs</p>
         <ul className="resizable-demo-list">
           <li>Weekly digest</li>
-          <li>Invoice follow-up</li>
+          <li>Bill follow-up</li>
           <li>Lead scoring</li>
         </ul>
       </div>
@@ -72,14 +72,14 @@ const splits: Record<ResizableOrientation, { label: string; first: ReactNode; se
     first: (
       <div className="resizable-demo-pane">
         <p className="resizable-demo-eyebrow">Prompt</p>
-        <p className="resizable-demo-muted">Summarise the open invoices older than 30 days.</p>
+        <p className="resizable-demo-muted">Summarise the open bills older than 30 days.</p>
       </div>
     ),
     second: (
       <div className="resizable-demo-pane">
         <p className="resizable-demo-eyebrow">Response</p>
         <p className="resizable-demo-muted">
-          Four invoices are overdue, totalling $12,480. Northwind Ltd has the oldest, at 47 days.
+          Four bills are overdue, totalling $12,480. Northwind Ltd has the oldest, at 47 days.
         </p>
       </div>
     ),
@@ -134,7 +134,7 @@ const chatLayoutId = 'sprout-docs:chat-canvas';
 function CanvasBody() {
   return (
     <div className="resizable-demo-canvas">
-      <p className="resizable-demo-strong">Overdue invoices</p>
+      <p className="resizable-demo-strong">Overdue bills</p>
       <table className="resizable-demo-table">
         <thead>
           <tr>
@@ -227,7 +227,7 @@ function ChatSplit({ open, split }: { open: boolean; split: boolean }) {
       <ResizablePanel id="docs-chat" minSize="40%" defaultSize={split ? '55%' : '100%'}>
         <div className="resizable-demo-chat">
           <p className="resizable-demo-bubble" data-from="user">
-            Which invoices are overdue?
+            Which bills are overdue?
           </p>
           <p className="resizable-demo-bubble">
             Three customers are more than 30 days late. I opened the details in the canvas.

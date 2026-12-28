@@ -24,7 +24,7 @@ it.each(themes)('alert %s %s', async (theme, mode) => {
           </svg>
           <AlertTitle>Payment {variant}</AlertTitle>
           <AlertDescription>
-            The invoice is ready. <a href="#details">See what changes</a>
+            The bill is ready. <a href="#details">See what changes</a>
           </AlertDescription>
           <AlertAction>
             <Button size="sm" variant="outline">

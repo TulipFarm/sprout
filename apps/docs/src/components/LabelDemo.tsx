@@ -488,7 +488,7 @@ function LockedFields() {
         <div data-slot="field" data-disabled={saving || undefined}>
           <Stack>
             <Label htmlFor={`${id}-query`}>Gmail query</Label>
-            <Input id={`${id}-query`} defaultValue="label:invoices is:unread" disabled={saving} />
+            <Input id={`${id}-query`} defaultValue="label:bills is:unread" disabled={saving} />
           </Stack>
         </div>
       </div>

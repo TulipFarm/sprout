@@ -55,19 +55,19 @@ describe('ChatInput', () => {
   });
 
   it('lists reference kinds and statuses', () => {
-    expect(chatInputReferenceKindNames).toEqual(['agent', 'skill', 'file']);
+    expect(chatInputReferenceKindNames).toEqual(['agent', 'member', 'skill', 'file']);
     expect(chatInputStatusNames).toEqual(['idle', 'streaming']);
   });
 
-  it('renders the bar: attach, mode, project, model, send', () => {
+  it('renders the scope above the box, then commands, model and send', () => {
     const html = render();
     expect(html).toContain('data-slot="chat-input"');
     expect(html).toContain('data-status="idle"');
-    expect(html).toContain('aria-label="Add files and more"');
-    expect(html).toContain('aria-label="Mode: Default"');
+    expect(html).toContain('aria-label="Add files or run commands"');
     expect(html).toContain('Q3 research');
     expect(html).toContain('Claude Opus 5.5');
     expect(html).toContain('data-brand="claude"');
+    expect(html.indexOf('Q3 research')).toBeLessThan(html.indexOf('aria-label="Add files or run commands"'));
     expect(html.indexOf('Q3 research')).toBeLessThan(html.indexOf('Claude Opus 5.5'));
     expect(html.indexOf('Claude Opus 5.5')).toBeLessThan(html.indexOf('aria-label="Send message"'));
   });
@@ -100,7 +100,6 @@ describe('ChatInput', () => {
 
   it('shows the active mode as a removable chip', () => {
     const html = render({ mode: 'plan' });
-    expect(html).toContain('aria-label="Mode: Plan"');
     expect(html).toContain('aria-label="Turn off Plan"');
   });
 

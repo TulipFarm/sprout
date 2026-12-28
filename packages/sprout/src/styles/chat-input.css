@@ -30,32 +30,95 @@
     flex-shrink: 0;
   }
 
-  .sprout-chat-input-editor .sprout-rich-text-editor-body {
-    min-height: 4.5rem;
+  .sprout-chat-input-shell {
+    border: 1px solid var(--sprout-input);
+    border-radius: var(--sprout-radius-panel);
+    background: color-mix(in oklab, var(--sprout-text) 3%, var(--sprout-surface));
   }
+  .sprout-chat-input-shell-bar {
+    --sprout-input-group-button-height: 24px;
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    padding: 4px 8px;
+  }
+  /* The box covers the shell's border, so the two read as one frame. */
+  .sprout-chat-input-shell > .sprout-chat-input-box {
+    width: calc(100% + 2px);
+    margin: 0 -1px -1px;
+  }
+  .sprout-chat-input-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-width: 0;
+    padding: 4px 4px 0;
+  }
+  .sprout-chat-input-footer-start {
+    min-width: 0;
+  }
+
   .sprout-chat-input-editor .sprout-rich-text-editor-content {
-    font-size: var(--sprout-text-base);
-    line-height: 1.625;
+    font-size: var(--sprout-text-sm);
+    line-height: 1.25rem;
   }
-  /* Inline like a keyword chip, so @ and # chips share its height, padding, and type size. */
+  .sprout-chat-input-editor[data-min-rows] > .sprout-rich-text-editor-body {
+    min-height: calc(var(--sprout-rich-text-editor-min-rows) * 1.25rem + 16px);
+  }
   .sprout-chat-input-reference {
-    padding: 0 0.4375em;
-    border-radius: var(--sprout-radius-control);
-    background: color-mix(in oklab, var(--sprout-text) 8%, transparent);
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    max-width: min(16rem, 100%);
+    height: 24px;
+    padding: 0 7px;
+    border: 1px solid var(--sprout-border);
+    border-radius: max(calc(var(--sprout-radius-control) - 2px), 2px);
+    background: var(--sprout-surface);
     color: var(--sprout-text);
     font-weight: 500;
+    line-height: 1.35;
+    vertical-align: middle;
     white-space: nowrap;
-    box-decoration-break: clone;
-    -webkit-box-decoration-break: clone;
+  }
+  .sprout-chat-input-reference-media {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+  }
+  .sprout-chat-input-reference .sprout-chat-input-reference-media > * {
+    width: 16px;
+    height: 16px;
+    font-size: 8px;
+  }
+  .sprout-chat-input-reference-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .sprout-chat-input-reference[data-openable] {
     cursor: pointer;
   }
   .sprout-chat-input-reference[data-chat-reference='agent'] {
+    border-color: color-mix(in oklab, var(--sprout-info) 28%, transparent);
     background: var(--sprout-info-subtle);
     color: var(--sprout-info);
   }
-  .sprout-chat-input-reference.ProseMirror-selectednode {
+  .sprout-chat-input-reference[data-chat-reference='skill'] {
+    border-color: color-mix(in oklab, var(--sprout-primary) 28%, transparent);
+    background: color-mix(in oklab, var(--sprout-primary) 10%, transparent);
+  }
+  .sprout-chat-input-reference[data-chat-reference='skill'] .sprout-chat-input-reference-media {
+    color: var(--sprout-primary);
+  }
+  .sprout-chat-input-reference[data-chat-reference='member'] {
+    background: var(--sprout-hover);
+  }
+  .ProseMirror-selectednode .sprout-chat-input-reference {
     outline: var(--sprout-focus-width) solid var(--sprout-focus-ring);
     outline-offset: 0;
   }
@@ -84,19 +147,13 @@
     flex-shrink: 0;
     gap: 6px;
   }
-  .sprout-chat-input-divider {
-    align-self: center;
-    width: 1px;
-    height: 20px;
-    margin-inline: 6px;
-    background: var(--sprout-line);
-  }
-
-  .sprout-chat-input-bar .sprout-input-group-button[data-variant='ghost'] {
+  :is(.sprout-chat-input-bar, .sprout-chat-input-shell-bar, .sprout-chat-input-footer)
+    .sprout-input-group-button[data-variant='ghost'] {
     color: var(--sprout-muted);
   }
   @media (hover: hover) {
-    .sprout-chat-input-bar .sprout-input-group-button[data-variant='ghost']:hover {
+    :is(.sprout-chat-input-bar, .sprout-chat-input-shell-bar, .sprout-chat-input-footer)
+      .sprout-input-group-button[data-variant='ghost']:hover {
       color: var(--sprout-text);
     }
   }
@@ -124,20 +181,15 @@
       background: color-mix(in oklab, var(--sprout-chat-input-mode) 22%, transparent);
     }
   }
-  .sprout-chat-input-mode-option > :is(svg, .sprout-brand-icon) {
-    color: var(--sprout-chat-input-mode);
+  .sprout-chat-input-mode-icon {
+    display: inline-flex;
   }
 
-  .sprout-dropdown-menu-content.sprout-chat-input-menu {
-    width: 18rem;
-  }
-  .sprout-chat-input-menu :is(.sprout-dropdown-menu-item, .sprout-command-item):has(.sprout-chat-input-option-text) {
+  .sprout-chat-input-menu .sprout-command-item:has(.sprout-chat-input-option-text) {
     align-items: flex-start;
     padding-block: 6px;
   }
-  .sprout-chat-input-menu
-    :is(.sprout-dropdown-menu-item, .sprout-command-item):has(.sprout-chat-input-option-text)
-    > :is(svg, .sprout-brand-icon) {
+  .sprout-chat-input-menu .sprout-command-item:has(.sprout-chat-input-option-text) > :is(svg, .sprout-brand-icon) {
     margin-top: 2px;
   }
   .sprout-chat-input-option-text {
@@ -163,6 +215,51 @@
     bottom: auto;
   }
 
+  .sprout-chat-input-panel .sprout-mention-list {
+    max-height: 22rem;
+    padding: 6px;
+  }
+  .sprout-chat-input-panel .sprout-mention-group:not(:first-child) {
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 0;
+  }
+  .sprout-chat-input-panel .sprout-mention-group-label {
+    padding: 4px 10px 6px;
+  }
+  .sprout-chat-input-panel .sprout-mention-option {
+    padding: 7px 10px;
+  }
+  .sprout-chat-input-panel .sprout-mention-option-text {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .sprout-chat-input-panel .sprout-mention-option-title {
+    flex-shrink: 0;
+    max-width: 100%;
+  }
+  .sprout-chat-input-panel .sprout-mention-option-description {
+    flex: 1;
+    min-width: 0;
+    text-align: right;
+  }
+  .sprout-chat-input-source {
+    display: inline-flex;
+  }
+  /* A phone has room for the name only, so the description stays for screen readers. */
+  .sprout-chat-input[data-narrow] .sprout-chat-input-panel[data-menu='commands'] .sprout-mention-option-title {
+    flex: 1;
+    min-width: 0;
+  }
+  .sprout-chat-input[data-narrow] .sprout-chat-input-panel[data-menu='commands'] .sprout-mention-option-description {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+
   .sprout-chat-input-prompts {
     display: flex;
     flex-wrap: wrap;
@@ -179,20 +276,38 @@
     font-weight: 400;
   }
 
-  @media (pointer: coarse) {
-    .sprout-chat-input-picker-label {
-      max-width: 6rem;
-    }
-    /* Keep the 44px tap target but paint the fill at the desktop 28px size. */
-    .sprout-chat-input .sprout-button.sprout-chat-input-send {
-      border: 8px solid transparent;
-      border-radius: calc(var(--sprout-radius-control) + 8px);
-      background-clip: padding-box;
-    }
+  .sprout-chat-input[data-narrow] .sprout-rich-text-editor-content {
+    padding: 10px 12px 2px;
   }
-  @media (max-width: 480px) {
-    .sprout-chat-input-bar .sprout-chat-input-picker-label {
-      display: none;
+  .sprout-chat-input[data-narrow] .sprout-rich-text-editor-toolbar {
+    min-height: 0;
+    padding: 0 8px 6px;
+    border-top: 0;
+  }
+  .sprout-chat-input[data-narrow] .sprout-button.sprout-input-group-button {
+    --sprout-input-group-button-height: 24px;
+    --sprout-button-icon: 0.875rem;
+  }
+
+  @media (pointer: coarse) {
+    /* iOS zooms the page when a focused field is under 16px. */
+    .sprout-chat-input-editor .sprout-rich-text-editor-content {
+      font-size: 1rem;
+      line-height: 1.5rem;
+    }
+    /* Keep the compact look and grow only the tap target. */
+    .sprout-chat-input .sprout-button.sprout-input-group-button {
+      position: relative;
+      min-width: var(--sprout-input-group-button-height);
+      min-height: var(--sprout-input-group-button-height);
+    }
+    .sprout-chat-input .sprout-button.sprout-input-group-button::after {
+      content: '';
+      position: absolute;
+      inset: -8px -4px;
+    }
+    .sprout-chat-input .sprout-chat-input-footer .sprout-button.sprout-input-group-button::after {
+      inset: -4px -4px -12px;
     }
   }
 

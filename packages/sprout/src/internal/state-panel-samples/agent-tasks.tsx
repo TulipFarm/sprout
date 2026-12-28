@@ -12,7 +12,7 @@ export function AgentTasksSample(props: StatePanelSampleProps) {
         items={[
           {
             leading: agent('sample-collections'),
-            title: 'Send reminders for invoices past 30 days',
+            title: 'Send reminders for bills past 30 days',
             detail: 'Collections assistant · Started 4m ago',
             trailing: badge('warning', 'Needs review'),
           },

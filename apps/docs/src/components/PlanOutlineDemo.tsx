@@ -787,7 +787,7 @@ const longTasks: PlanOutlineTask[] = [
   },
   {
     id: 'long-map',
-    title: 'Map InvoiceReferenceNumberFromLegacyAccountingSystem to a Supplier deliveries field',
+    title: 'Map BillReferenceNumberFromLegacyAccountingSystem to a Supplier deliveries field',
     mark: 'attention',
     label: 'Needs your answer',
     assignee: 'Main agent',
@@ -814,7 +814,7 @@ export function PlanOutlineLongContent() {
       <Canvas tab="Legacy import" narrow>
         <PlanOutline
           title="Move supplier deliveries from the legacy accounting export into Supplier deliveries"
-          brief="Every row from the 2026 Q3 export lands in the new table with its supplier, invoice, and delivery date."
+          brief="Every row from the 2026 Q3 export lands in the new table with its supplier, bill, and delivery date."
           status="Waiting"
           tone="attention"
           progress="1 of 2 done · 1 waiting for input"

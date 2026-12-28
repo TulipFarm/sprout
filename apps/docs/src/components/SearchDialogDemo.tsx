@@ -216,8 +216,8 @@ const calendarEvents: {
     time: '9:30 AM – 9:45 AM',
   },
   {
-    id: 'ev-invoices',
-    title: 'Send April invoices',
+    id: 'ev-bills',
+    title: 'Send April bills',
     kind: 'task',
     time: 'All day',
   },

@@ -39,14 +39,25 @@ import { PromptList } from '@tulipfarm/sprout/prompt-list';
 import { keywordAccounts, type RichTextKeyword, type RichTextValue } from '@tulipfarm/sprout/rich-text-editor';
 import { ToolActivity, type ToolActivityItem } from '@tulipfarm/sprout/tool-activity';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@tulipfarm/sprout/tooltip';
-import { agents, fileSuggestions, icon, models, modes, ready, search, skills, useIntegrations } from './ChatInputDemo';
+import {
+  agents,
+  fileSuggestions,
+  icon,
+  members,
+  models,
+  modes,
+  ready,
+  search,
+  skills,
+  useIntegrations,
+} from './ChatInputDemo';
 import { renderers } from './FileViewerDemo';
 import HeaderTools from './HeaderTools';
 import '../styles/chat-page-demo.css';
 
 type Node = NonNullable<RichTextValue['content']>[number];
 
-const referenceChars: Record<string, string> = { agent: '@', skill: '/', file: '#' };
+const referenceChars: Record<string, string> = { agent: '@', member: '@', skill: '/', file: '#' };
 
 const emptyDoc = (): RichTextValue => ({ type: 'doc', content: [{ type: 'paragraph' }] });
 const text = (value: string): Node => ({ type: 'text', text: value });
@@ -570,6 +581,7 @@ export function ChatPageDemo() {
                 onStop={stop}
                 status={status}
                 agents={search(agents)}
+                members={search(members)}
                 skills={search(skills)}
                 files={search(fileSuggestions)}
                 integrations={integrations.list}
@@ -579,9 +591,9 @@ export function ChatPageDemo() {
                 onRemoveAttachment={id => setAttachments(current => current.filter(file => file.id !== id))}
                 attachActions={[
                   {
-                    id: 'computer',
-                    label: 'Upload from computer',
-                    description: 'Files and images from this device',
+                    id: 'device',
+                    label: 'Upload files',
+                    description: 'Upload files from your device',
                     icon: icon(LaptopIcon),
                     onSelect: () => picker.current?.click(),
                   },

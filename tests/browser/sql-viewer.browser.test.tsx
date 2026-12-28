@@ -63,8 +63,8 @@ const tables: SqlViewerTable[] = [
     uniqueKeys: [{ id: 'deal-key', fieldIds: ['customer', 'title'] }],
   },
   {
-    id: 'invoices',
-    label: 'Invoices',
+    id: 'bills',
+    label: 'Bills',
     owningTeamId: 'billing',
     fields: [link('deal', 'deal_id', 'deals'), link('lines', 'line_ids', 'line_items', 'many')],
   },
@@ -79,7 +79,7 @@ const tables: SqlViewerTable[] = [
     id: 'payments',
     label: 'Payments',
     owningTeamId: 'billing',
-    fields: [link('invoice', 'invoice_id', 'invoices')],
+    fields: [link('bill', 'bill_id', 'bills')],
   },
 ];
 const groups = { sales: 'Sales', billing: 'Billing' };
@@ -148,13 +148,11 @@ describe('SqlViewer in a real browser', () => {
     const controls = document.querySelector('[data-slot="sql-viewer-controls"]')!.getBoundingClientRect();
     expect(bar.right).toBeLessThanOrEqual(controls.left);
 
-    await userEvent.click(page.elementLocator(node('invoices')).getByRole('heading'));
+    await userEvent.click(page.elementLocator(node('bills')).getByRole('heading'));
     await userEvent.hover(page.elementLocator(document.body), {
       position: { x: 1, y: 1 },
     });
-    await expect
-      .poll(() => joinBar()?.textContent)
-      .toBe('Invoices.deal_id = Deals.idLine items.id = ANY(Invoices.line_ids)');
+    await expect.poll(() => joinBar()?.textContent).toBe('Bills.deal_id = Deals.idLine items.id = ANY(Bills.line_ids)');
     await userEvent.keyboard('{Escape}');
     await expect.poll(joinBar).toBeNull();
   });

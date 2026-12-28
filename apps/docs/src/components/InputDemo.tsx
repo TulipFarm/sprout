@@ -68,7 +68,7 @@ const scales: Record<InputScale, { label: string; note: string }> = {
 };
 
 function ScaleSample({ scale }: { scale: InputScale }) {
-  const [name, setName] = useState('Invoice follow-up');
+  const [name, setName] = useState('Bill follow-up');
   if (scale === 'lg') {
     return (
       <div className="input-demo-grid">
@@ -255,7 +255,7 @@ export function InputTypes() {
   );
 }
 
-const tables = ['Customers', 'Invoices', 'Purchase orders', 'Suppliers', 'Support tickets'];
+const tables = ['Customers', 'Bills', 'Purchase orders', 'Suppliers', 'Support tickets'];
 
 export function InputLabels() {
   const [site, setSite] = useState('acme-cloud');

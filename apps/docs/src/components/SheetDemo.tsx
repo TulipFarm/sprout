@@ -27,7 +27,7 @@ import '../styles/sheet-demo.css';
 
 const pendingWork = [
   {
-    title: 'Approve Q3 vendor invoice',
+    title: 'Approve Q3 vendor bill',
     detail: 'Finance approvals · due today',
     tag: 'Approval',
   },
@@ -66,12 +66,12 @@ export function PendingWork() {
 
 const workflows = [
   { name: 'Weekly payroll export', schedule: 'Mondays at 08:00' },
-  { name: 'Invoice reminders', schedule: 'Daily at 17:30' },
+  { name: 'Bill reminders', schedule: 'Daily at 17:30' },
   { name: 'Greenhouse sensor digest', schedule: 'Every 6 hours' },
 ];
 
 function FollowWorkflows() {
-  const [following, setFollowing] = useState<string[]>(['Invoice reminders']);
+  const [following, setFollowing] = useState<string[]>(['Bill reminders']);
   return (
     <ul className="sheet-demo-list">
       {workflows.map(workflow => {
@@ -475,10 +475,10 @@ export function CanvasSheet() {
 export function AgentView() {
   return (
     <div className="sheet-demo-chat" aria-label="Test chat preview" role="group">
-      <p className="sheet-demo-bubble sheet-demo-bubble-user">Which invoices are overdue?</p>
+      <p className="sheet-demo-bubble sheet-demo-bubble-user">Which bills are overdue?</p>
       <p className="sheet-demo-bubble">
-        Three invoices are overdue: Harbor Foods (£1,240), Meadow Co-op (£860), and Northside Florists (£410). In test
-        chat I can’t send reminders.
+        Three bills are overdue: Harbor Foods (£1,240), Meadow Co-op (£860), and Northside Florists (£410). In test chat
+        I can’t send reminders.
       </p>
     </div>
   );
