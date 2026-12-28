@@ -183,6 +183,35 @@ describe('Button in a real browser', () => {
     expect(height(screen.getByRole('button', { name: 'lg' }).element())).toBe(input + 4);
   });
 
+  it('link variant has no inline padding or border so text aligns flush with siblings', async () => {
+    const screen = await render(
+      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', padding: 16 }}>
+        <span>Heading</span>
+        <Button variant="link" size="sm">
+          Edit cap
+        </Button>
+        <Button variant="link" size="md">
+          View details
+        </Button>
+        <Button variant="link" size="sm">
+          <span data-icon="inline-start">
+            <Plus />
+          </span>
+          With icon
+        </Button>
+      </div>,
+    );
+    const headingLeft = screen.getByText('Heading').element().getBoundingClientRect().left;
+    for (const name of ['Edit cap', 'View details', 'With icon']) {
+      const button = screen.getByRole('button', { name }).element();
+      const style = getComputedStyle(button);
+      expect(style.paddingLeft, name).toBe('0px');
+      expect(style.paddingRight, name).toBe('0px');
+      expect(style.borderLeftWidth, name).toBe('0px');
+      expect(button.getBoundingClientRect().left, name).toBeCloseTo(headingLeft, 1);
+    }
+  });
+
   it('does not overflow a 320px viewport', async () => {
     await page.viewport(320, 640);
     await render(<Gallery />);

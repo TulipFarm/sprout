@@ -232,6 +232,19 @@
   .sprout-button-shape-pill.sprout-button-size-sm:has([data-icon='inline-end']) {
     padding-inline-end: 8px;
   }
+  .sprout-button.sprout-button-variant-link:not(
+      .sprout-button-size-icon,
+      .sprout-button-size-icon-xs,
+      .sprout-button-size-icon-sm,
+      .sprout-button-size-icon-lg
+    ) {
+    height: auto;
+    min-width: 24px;
+    min-height: 24px;
+    justify-content: flex-start;
+    padding: 0;
+    border: 0;
+  }
   [data-slot='button-group'] .sprout-button:not(.sprout-button-shape-pill) {
     border-radius: var(--sprout-radius-control);
   }
